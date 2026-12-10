@@ -41,6 +41,7 @@ import {
 import { submitAppointment } from "@/lib/appointment.functions";
 import { useClinicData } from "@/lib/clinicSync";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { trackBookingSuccess } from "@/lib/analytics";
 
 interface OpdBookingFlowProps {
   initialReason?: string;
@@ -188,6 +189,11 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
 
       if (bookingData) {
         setBookingResult(bookingData);
+        trackBookingSuccess({
+          mode: appointmentType,
+          sourceLocation: typeof window !== "undefined" ? window.location.pathname : "/booking",
+          isOfflineFallback: Boolean(bookingData.is_offline_fallback),
+        });
         if (onSuccess) onSuccess(bookingData);
         toast.success(`OPD Token ${bookingData.token_number} generated!`);
         void submitFn({ data: payload }).catch(() => {});
@@ -206,6 +212,11 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
         whatsapp_confirmation: `Namaste ${name}, your appointment request has been recorded with OPD Token: ${fallbackToken}.`,
       };
       setBookingResult(fallbackData);
+      trackBookingSuccess({
+        mode: appointmentType,
+        sourceLocation: typeof window !== "undefined" ? window.location.pathname : "/booking",
+        isOfflineFallback: true,
+      });
       toast.info(`Appointment recorded with Digital Token ${fallbackToken}`);
     } finally {
       setSubmitting(false);
@@ -277,36 +288,35 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
             className="divide-y divide-beige/80"
           >
             {/* Header: Doctor & Consultation Overview */}
-            <div className="bg-gradient-to-r from-teal-50/70 via-ivory to-cream/50 p-6 sm:p-7">
+            <div className="bg-cream p-6 sm:p-7">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0d9488] text-white shadow-sm">
-                    <Stethoscope className="h-6 w-6" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-forest text-ivory">
+                    <Stethoscope className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="font-display text-xl font-bold text-forest">
+                      <h2 className="font-display text-xl font-semibold text-forest">
                         {managedClinic.doctor_name || DEFAULT_DOCTOR.name}
                       </h2>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-100/80 px-2 py-0.5 text-[10px] font-bold text-teal-800">
-                        <Sparkles className="h-2.5 w-2.5 text-[#0d9488]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sage-soft px-2.5 py-0.5 text-[11px] font-semibold text-forest">
                         OPD Token
                       </span>
                     </div>
-                    <p className="text-xs font-semibold text-teal-800">
+                    <p className="text-xs font-medium text-gold-deep">
                       {managedClinic.specialization || DEFAULT_DOCTOR.specialty}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-teal-200/80 bg-white/90 px-4 py-2 sm:justify-end">
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-beige bg-white px-4 py-2 sm:justify-end">
                   <div className="text-left sm:text-right">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Consultation Fee</p>
-                    <p className="text-lg font-black text-[#0d9488]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Consultation Fee</p>
+                    <p className="text-lg font-bold text-forest tabular-nums">
                       ₹{managedClinic.consultation_fee || DEFAULT_DOCTOR.consultationFee}
                     </p>
                   </div>
-                  <span className="rounded-md bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-800">
+                  <span className="rounded-md bg-sage-soft px-2.5 py-1 text-xs font-semibold text-forest">
                     Pay at Clinic
                   </span>
                 </div>
@@ -325,51 +335,51 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
             <div className="space-y-6 p-6 sm:p-7">
               {/* Consultation Mode Selector */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80">
+                <p className="text-xs font-semibold uppercase tracking-wider text-forest">
                   1. Consultation Mode
-                </label>
+                </p>
                 <div className="mt-2.5 grid grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setAppointmentType("offline")}
-                    className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                    className={`flex min-h-[56px] items-center gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                       appointmentType === "offline"
-                        ? "border-[#0d9488] bg-teal-50/80 ring-2 ring-[#0d9488]/20"
-                        : "border-beige bg-ivory/40 text-charcoal hover:bg-ivory"
+                        ? "border-forest bg-sage-soft/60 ring-1 ring-forest"
+                        : "border-beige bg-ivory/60 text-charcoal hover:bg-ivory"
                     }`}
                   >
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        appointmentType === "offline" ? "bg-[#0d9488] text-white" : "bg-white text-muted-foreground"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                        appointmentType === "offline" ? "bg-forest text-ivory" : "bg-white text-muted-foreground"
                       }`}
                     >
-                      <Building2 className="h-4 w-4" />
+                      <Building2 className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-forest">In-Clinic Visit</p>
-                      <p className="text-[11px] text-muted-foreground">Jankipuram, Lucknow</p>
+                      <p className="text-sm font-semibold text-forest">In-Clinic Visit</p>
+                      <p className="text-xs text-muted-foreground">Jankipuram, Lucknow</p>
                     </div>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setAppointmentType("online")}
-                    className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
+                    className={`flex min-h-[56px] items-center gap-3 rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                       appointmentType === "online"
-                        ? "border-[#0d9488] bg-teal-50/80 ring-2 ring-[#0d9488]/20"
-                        : "border-beige bg-ivory/40 text-charcoal hover:bg-ivory"
+                        ? "border-forest bg-sage-soft/60 ring-1 ring-forest"
+                        : "border-beige bg-ivory/60 text-charcoal hover:bg-ivory"
                     }`}
                   >
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        appointmentType === "online" ? "bg-[#0d9488] text-white" : "bg-white text-muted-foreground"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                        appointmentType === "online" ? "bg-forest text-ivory" : "bg-white text-muted-foreground"
                       }`}
                     >
-                      <Video className="h-4 w-4" />
+                      <Video className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-forest">Online Video Consult</p>
-                      <p className="text-[11px] text-muted-foreground">WhatsApp Video Call</p>
+                      <p className="text-sm font-semibold text-forest">Online Video Consult</p>
+                      <p className="text-xs text-muted-foreground">WhatsApp Video Call</p>
                     </div>
                   </button>
                 </div>
@@ -377,9 +387,9 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
 
               {/* Date & Time Slot Picker */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80">
+                <p className="text-xs font-semibold uppercase tracking-wider text-forest">
                   2. Select Date &amp; Slot
-                </label>
+                </p>
 
                 {/* Date Quick Selector */}
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -390,11 +400,11 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                       if (todayHasSlots) setSelectedDate(todayStr);
                     }}
                     title={!todayHasSlots ? "All consultation slots for today have completed" : "Book for Today"}
-                    className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+                    className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                       selectedDate === todayStr
-                        ? "border-[#0d9488] bg-[#0d9488] text-white shadow-xs"
+                        ? "border-forest bg-forest text-ivory"
                         : !todayHasSlots
-                        ? "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed opacity-60"
+                        ? "border-beige bg-cream text-muted-foreground cursor-not-allowed opacity-60"
                         : "border-beige bg-white text-charcoal hover:bg-sage-soft cursor-pointer"
                     }`}
                   >
@@ -403,9 +413,9 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                   <button
                     type="button"
                     onClick={() => setSelectedDate(tomorrowStr)}
-                    className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                    className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       selectedDate === tomorrowStr
-                        ? "border-[#0d9488] bg-[#0d9488] text-white shadow-xs"
+                        ? "border-forest bg-forest text-ivory"
                         : "border-beige bg-white text-charcoal hover:bg-sage-soft"
                     }`}
                   >
@@ -414,6 +424,7 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                   <div className="relative">
                     <input
                       type="date"
+                      aria-label="Choose custom appointment date"
                       min={todayStr}
                       value={selectedDate}
                       onChange={(e) => {
@@ -425,7 +436,7 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                         }
                         setSelectedDate(val);
                       }}
-                      className="rounded-xl border border-beige bg-white px-3 py-1.5 text-xs font-semibold text-charcoal shadow-2xs focus:border-[#0d9488] focus:outline-none"
+                      className="min-h-[40px] rounded-xl border border-beige bg-white px-3 py-1.5 text-xs font-semibold text-charcoal focus:border-forest focus:outline-none"
                     />
                   </div>
                 </div>
@@ -445,7 +456,7 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                         Morning OPD (10:00 AM – 01:00 PM)
                       </p>
                       {selectedDate === todayStr && isSlotInPast(todayStr, "01:00 PM") && (
-                        <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-semibold text-slate-700 bg-slate-200 px-2 py-0.5 rounded-full">
                           Completed for today
                         </span>
                       )}
@@ -461,12 +472,12 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                             disabled={!isBookable}
                             onClick={() => setSelectedTime(slot)}
                             title={!isBookable ? "This slot has already passed for today" : `Select ${slot}`}
-                            className={`rounded-xl border py-2 text-center text-xs font-semibold transition-all ${
+                            className={`min-h-[40px] rounded-xl border py-2 text-center text-xs font-semibold transition-colors ${
                               isSelected
-                                ? "border-[#0d9488] bg-[#0d9488] text-white shadow-xs"
+                                ? "border-forest bg-forest text-ivory"
                                 : isBookable
-                                ? "border-beige bg-ivory/60 text-charcoal hover:border-teal-400 hover:bg-white cursor-pointer"
-                                : "border-slate-200/60 bg-slate-100/70 text-slate-400 line-through cursor-not-allowed select-none opacity-45"
+                                ? "border-beige bg-ivory/60 text-charcoal hover:border-forest hover:bg-white cursor-pointer"
+                                : "border-beige/50 bg-cream text-muted-foreground line-through cursor-not-allowed select-none opacity-50"
                             }`}
                           >
                             {slot}
@@ -485,7 +496,7 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                       {isSunday ? (
                         <span className="text-[10px] font-semibold text-amber-700">Closed Sundays</span>
                       ) : selectedDate === todayStr && isSlotInPast(todayStr, "08:00 PM") ? (
-                        <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-semibold text-slate-700 bg-slate-200 px-2 py-0.5 rounded-full">
                           Completed for today
                         </span>
                       ) : null}
@@ -506,13 +517,13 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                               disabled={!isBookable}
                               onClick={() => setSelectedTime(slot)}
                               title={!isBookable ? "This slot has already passed for today" : `Select ${slot}`}
-                              className={`rounded-xl border py-2 text-center text-xs font-semibold transition-all ${
-                                isSelected
-                                  ? "border-[#0d9488] bg-[#0d9488] text-white shadow-xs"
-                                  : isBookable
-                                  ? "border-beige bg-ivory/60 text-charcoal hover:border-teal-400 hover:bg-white cursor-pointer"
-                                  : "border-slate-200/60 bg-slate-100/70 text-slate-400 line-through cursor-not-allowed select-none opacity-45"
-                              }`}
+                            className={`min-h-[40px] rounded-xl border py-2 text-center text-xs font-semibold transition-colors ${
+                              isSelected
+                                ? "border-forest bg-forest text-ivory"
+                                : isBookable
+                                ? "border-beige bg-ivory/60 text-charcoal hover:border-forest hover:bg-white cursor-pointer"
+                                : "border-beige/50 bg-cream text-muted-foreground line-through cursor-not-allowed select-none opacity-50"
+                            }`}
                             >
                               {slot}
                             </button>
@@ -527,9 +538,9 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
 
             {/* Section 2: Patient Information */}
             <div className="space-y-4 p-6 sm:p-7">
-              <label className="block text-xs font-bold uppercase tracking-wider text-charcoal/80">
+              <p className="text-xs font-semibold uppercase tracking-wider text-forest">
                 3. Patient Details
-              </label>
+              </p>
 
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <div className="space-y-1">
@@ -623,7 +634,7 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0d9488] px-6 text-base font-bold text-white shadow-soft transition-all hover:bg-[#0f766e] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-forest-deep active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -662,21 +673,21 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                 Appointment Confirmed
               </h2>
               <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                Your consultation is registered with Dr. Kamal. Your digital pass is below:
+                Your consultation is registered with Dr. Kamal Kishore. Your digital pass is below:
               </p>
             </div>
 
             {/* The Digital OPD Token Ticket */}
-            <div className="overflow-hidden rounded-3xl border-2 border-dashed border-[#0d9488]/40 bg-gradient-to-b from-teal-50/50 to-white p-6 shadow-sm">
-              <div className="flex items-center justify-between border-b border-teal-100 pb-4">
+            <div className="overflow-hidden rounded-2xl border-2 border-dashed border-forest/30 bg-ivory p-6">
+              <div className="flex items-center justify-between border-b border-beige pb-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#0d9488]">
+                  <span className="text-[11px] font-semibold uppercase tracking-widest text-gold-deep">
                     Digital OPD Pass
                   </span>
-                  <p className="font-display text-lg font-bold text-forest">{bookingResult.clinic_name}</p>
+                  <p className="font-display text-lg font-semibold text-forest">{bookingResult.clinic_name}</p>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-2.5 py-1 text-xs font-bold text-emerald-800">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="flex items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-forest">
+                  <span className="h-2 w-2 rounded-full bg-forest" aria-hidden="true" />
                   Slot Reserved
                 </div>
               </div>
@@ -687,43 +698,44 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                   Your OPD Token Number
                 </p>
                 <div className="mt-1 inline-flex items-center gap-3">
-                  <span className="font-mono text-4xl font-black text-forest sm:text-5xl">
+                  <span className="font-mono text-4xl font-bold text-forest sm:text-5xl">
                     {bookingResult.token_number}
                   </span>
                   <button
                     type="button"
                     onClick={copyToken}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-beige bg-white text-forest hover:bg-cream transition-colors cursor-pointer"
+                    aria-label="Copy OPD Token"
                     title="Copy Token"
                   >
-                    {tokenCopied ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                    {tokenCopied ? <CheckCircle2 className="h-4 w-4 text-forest" /> : <Copy className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
 
               {/* Details Summary Grid */}
-              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-white p-4 text-xs border border-beige sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 rounded-xl bg-white p-4 text-xs border border-beige sm:grid-cols-4">
                 <div>
                   <p className="text-muted-foreground">Patient</p>
-                  <p className="font-bold text-forest mt-0.5">{name}</p>
+                  <p className="font-semibold text-forest mt-0.5">{name}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Doctor</p>
-                  <p className="font-bold text-forest mt-0.5">{bookingResult.doctor_name}</p>
+                  <p className="font-semibold text-forest mt-0.5">{bookingResult.doctor_name}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Date &amp; Time</p>
-                  <p className="font-bold text-forest mt-0.5">{selectedDate} · {selectedTime}</p>
+                  <p className="font-semibold text-forest mt-0.5">{selectedDate} · {selectedTime}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">OPD Fee</p>
-                  <p className="font-bold text-[#0d9488] mt-0.5">₹{managedClinic.consultation_fee} (Pay at Clinic)</p>
+                  <p className="font-semibold text-forest mt-0.5">₹{managedClinic.consultation_fee} (Pay at Clinic)</p>
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground border-t border-teal-100/70 pt-3">
+              <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground border-t border-beige pt-3">
                 <span className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-gold-deep" />
+                  <MapPin className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
                   {managedClinic.address}
                 </span>
                 <a
@@ -732,7 +744,7 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                   rel="noopener noreferrer"
                   className="font-semibold text-gold-deep hover:text-forest inline-flex items-center gap-1 cursor-pointer"
                 >
-                  Map Directions <ExternalLink className="h-3 w-3" />
+                  Map Directions <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -743,9 +755,9 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                 href={getWhatsAppShareUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#20ba5a] cursor-pointer"
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep cursor-pointer"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Open Confirmation on WhatsApp
               </a>
 
@@ -753,9 +765,9 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
                 href={getGoogleCalendarUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-beige bg-white px-5 text-sm font-semibold text-charcoal shadow-xs transition-colors hover:bg-ivory cursor-pointer"
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-beige bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-cream cursor-pointer"
               >
-                <CalendarPlus className="h-4 w-4 text-[#0d9488]" />
+                <CalendarPlus className="h-4 w-4 text-gold-deep" aria-hidden="true" />
                 Add to Google Calendar
               </a>
             </div>
@@ -764,17 +776,17 @@ export function OpdBookingFlow({ initialReason = "", onSuccess, className = "" }
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-forest transition-colors cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-forest transition-colors cursor-pointer"
               >
-                <Printer className="h-4 w-4" /> Print / Save Slip
+                <Printer className="h-4 w-4" aria-hidden="true" /> Print / Save Slip
               </button>
 
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0d9488] hover:underline cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-gold-deep hover:text-forest underline underline-offset-4 cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Book Another Consultation
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Book Another Consultation
               </button>
             </div>
           </motion.div>

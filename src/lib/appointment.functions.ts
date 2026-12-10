@@ -62,7 +62,9 @@ async function submitToAppointmentService(data: AppointmentFormData): Promise<{
             token_number: parsed.data.token_number || generateLocalOpdToken(),
             clinic_name: parsed.data.clinic_name || "Sanidhya Naturopathy Center",
             doctor_name: parsed.data.doctor_name || DEFAULT_DOCTOR.name,
-            whatsapp_confirmation: parsed.data.whatsapp_confirmation || undefined,
+            ...(parsed.data.whatsapp_confirmation
+              ? { whatsapp_confirmation: parsed.data.whatsapp_confirmation }
+              : {}),
             is_offline_fallback: false,
           },
         };

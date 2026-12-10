@@ -1,211 +1,201 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, HeartHandshake, Leaf, MessageCircle, Phone, Sparkles, Stethoscope, ShieldCheck } from "lucide-react";
-import practitionerPortrait from "@/assets/clinic-practitioner-portrait.jpg";
+import { ArrowRight, HeartHandshake, Leaf, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import practitionerPortrait from "@/assets/clinic-practitioner-portrait.webp";
+import practitionerPortraitMobile from "@/assets/clinic-practitioner-portrait-mobile.webp";
 import { clinic, whatsappLink } from "@/lib/clinic";
 import { useClinicData } from "@/lib/clinicSync";
 import { DEFAULT_DOCTOR } from "@/lib/appointment";
-import { LeafSprig, Reveal } from "@/components/site/primitives";
+import { buildBreadcrumbSchema, buildPageMeta, buildPhysicianSchema, getRequestOrigin } from "@/lib/seo";
+import { Reveal } from "@/components/site/primitives";
 
-const PAGE_TITLE = "Doctor & Care Team | Sanidhya Naturopathy Center Lucknow";
+const PAGE_TITLE = "Dr. Kamal Kishore | Naturopathy Specialist in Jankipuram, Lucknow";
 const PAGE_DESCRIPTION =
-  "Meet Dr. Kamal and the care team at Sanidhya Naturopathy Center in Jankipuram, Lucknow. Learn about our listening-first approach and enquire directly about a consultation.";
+  "Meet Dr. Kamal Kishore at Sanidhya Naturopathy Center, Jankipuram, Lucknow. 45–60 minute constitutional consultations (₹600 OPD fee paid at clinic) with instant digital OPD token booking.";
 
 export const Route = createFileRoute("/doctor")({
-  head: () => ({
-    meta: [
-      { title: PAGE_TITLE },
-      { name: "description", content: PAGE_DESCRIPTION },
-      { property: "og:title", content: PAGE_TITLE },
-      { property: "og:description", content: PAGE_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/doctor" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: PAGE_TITLE },
-      { name: "twitter:description", content: PAGE_DESCRIPTION },
-    ],
-    links: [{ rel: "canonical", href: "/doctor" }],
-  }),
+  loader: () => ({ origin: getRequestOrigin() }),
+  head: ({ loaderData }) => {
+    const origin = loaderData?.origin ?? "";
+    return buildPageMeta({
+      origin,
+      pathname: "/doctor",
+      title: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      type: "profile",
+      keywords:
+        "Dr Kamal Kishore Lucknow, Dr Kamal Lucknow, Naturopath Jankipuram Lucknow, Sanidhya Naturopathy Center doctor, OPD consultation Lucknow",
+      schemas: [
+        buildBreadcrumbSchema(origin, [
+          { name: "Home", path: "/" },
+          { name: "Doctor", path: "/doctor" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          mainEntity: buildPhysicianSchema(origin),
+        },
+      ],
+    });
+  },
   component: DoctorPage,
 });
 
 const CARE_PRACTICES = [
   {
     icon: HeartHandshake,
-    title: "Start with your story",
+    title: "Start with your medical history",
     description:
-      "Share your concerns, daily routine, and the wellbeing goals you would like to discuss.",
+      "Bring existing reports and share your symptoms, sleep quality, and daily schedule in detail.",
   },
   {
     icon: Leaf,
-    title: "Explore considered options",
+    title: "Review non-surgical options",
     description:
-      "Ask about the center’s available natural wellness approaches and whether they may suit your needs.",
+      "Discuss diet changes, hydrotherapy, mud therapy, acupressure, Sujok, or corrective yoga tailored to your case.",
   },
   {
     icon: MessageCircle,
-    title: "Keep the conversation open",
+    title: "Direct follow-up",
     description:
-      "Contact the center directly to ask questions, discuss a visit, or confirm service details.",
+      "Confirm questions before or after visiting by calling the clinic desk or sending a WhatsApp message.",
   },
 ];
 
 function DoctorPage() {
   const managedClinic = useClinicData();
+  const doctorName = managedClinic.doctor_name || DEFAULT_DOCTOR.name;
+  const specialty = managedClinic.specialization || DEFAULT_DOCTOR.specialty;
+  const qualification = managedClinic.qualification || DEFAULT_DOCTOR.qualifications;
+  const fee = managedClinic.consultation_fee || DEFAULT_DOCTOR.consultationFee;
 
   return (
-    <div className="pt-24 sm:pt-28">
-      <section className="relative overflow-hidden bg-gradient-to-b from-cream/80 via-ivory to-cream/40 py-16 sm:py-24 lg:py-28 border-b border-beige/70">
-        <LeafSprig className="absolute -right-8 top-8 h-28 w-56 text-forest/[0.06] pointer-events-none" />
-        <LeafSprig className="absolute bottom-4 left-6 h-20 w-40 -scale-x-100 text-forest/[0.06] pointer-events-none" />
-        <div
-          aria-hidden="true"
-          className="absolute -right-24 top-0 h-96 w-96 rounded-full bg-sage-soft/45 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-beige/60 blur-3xl pointer-events-none"
-        />
+    <div className="pt-20 sm:pt-24">
+      <section className="border-b border-beige bg-ivory py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
+            <Link to="/" className="hover:text-forest">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-forest">Doctor</span>
+          </nav>
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <div className="order-2 lg:order-1">
-            <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-forest shadow-2xs">
-                <Sparkles className="size-3.5 text-gold-deep" />
-                Lead Practitioner &middot; Dr. Kamal
-              </div>
-              <h1 className="mt-5 max-w-xl font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Thoughtful care begins with <em className="italic text-gold-deep">listening.</em>
+          <div className="mt-8 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="order-2 lg:order-1 lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+                Lead Practitioner · {specialty}
+              </p>
+              <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
+                {doctorName}
               </h1>
-              <div className="mt-5 rounded-2xl border border-beige bg-white/95 p-4 shadow-soft">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-xl font-bold text-forest">{managedClinic.doctor_name || DEFAULT_DOCTOR.name}</h2>
-                    <p className="text-xs font-semibold text-gold-deep">{managedClinic.specialization || DEFAULT_DOCTOR.specialty}</p>
-                    <p className="text-xs text-muted-foreground">{managedClinic.qualification || DEFAULT_DOCTOR.qualifications}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">OPD Fee</p>
-                    <p className="text-2xl font-black text-forest">₹{managedClinic.consultation_fee || DEFAULT_DOCTOR.consultationFee}</p>
-                    <p className="text-[10px] text-muted-foreground">Pay at Clinic</p>
-                  </div>
+              <p className="mt-2 text-sm font-medium text-muted-foreground">{qualification}</p>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/90 sm:text-lg">
+                At Sanidhya Naturopathy Center in Sector I, Jankipuram, consultations run 45 to 60
+                minutes so your reports, posture, digestion, and daily habits are evaluated before
+                starting any therapy.
+              </p>
+
+              <dl className="mt-8 grid max-w-lg grid-cols-2 gap-6 border-y border-beige py-5">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    OPD Consultation Fee
+                  </dt>
+                  <dd className="mt-1 font-display text-3xl font-semibold text-forest tabular-nums">
+                    ₹{fee}
+                  </dd>
+                  <dd className="text-xs text-muted-foreground">Paid at clinic</dd>
                 </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Consultation Mode
+                  </dt>
+                  <dd className="mt-1 font-display text-3xl font-semibold text-forest">
+                    In-Clinic &amp; Video
+                  </dd>
+                  <dd className="text-xs text-muted-foreground">Instant digital OPD token</dd>
+                </div>
+              </dl>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link
+                  to="/booking"
+                  preload="render"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
+                >
+                  <span>Book OPD Appointment</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={clinic.phoneHref}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-cream"
+                >
+                  <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+                  <span>Call {clinic.phoneDisplay}</span>
+                </a>
+                <a
+                  href={whatsappLink(
+                    `Hello Sanidhya Naturopathy Center, I would like to consult with ${doctorName}.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 px-3 text-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:text-gold-deep"
+                >
+                  WhatsApp enquiry
+                </a>
               </div>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Meet Dr. Kamal at Sanidhya Naturopathy Center. Every consultation is an unhurried, personalized evaluation designed to understand your constitution and health goals.
-              </p>
-            </Reveal>
 
-            <Reveal delay={0.12} className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                to="/booking"
-                preload="render"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-lift transition-all duration-300 hover:bg-forest-deep active:scale-[0.98]"
-              >
-                Book OPD Appointment
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={whatsappLink(
-                  `Hello Sanidhya Naturopathy Center, I would like to consult with ${managedClinic.doctor_name || DEFAULT_DOCTOR.name}.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-50 px-6 text-sm font-semibold text-emerald-900 shadow-xs transition-colors hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                WhatsApp Enquiry
-              </a>
-              <a
-                href={clinic.phoneHref}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-forest/20 bg-white/85 px-6 text-sm font-semibold text-forest shadow-xs transition-colors hover:bg-white active:scale-[0.98]"
-              >
-                <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                Call {clinic.phoneDisplay}
-              </a>
-            </Reveal>
-
-            <Reveal delay={0.18} className="mt-7 flex items-start gap-3 border-t border-beige pt-4">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-soft text-forest">
-                <ShieldCheck className="h-4 w-4 text-forest" aria-hidden="true" />
-              </span>
-              <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-                Verified practitioner credentials &middot; OPD Token management powered by ClinicX &middot; DPDP Act 2023 Compliant.
-              </p>
-            </Reveal>
-          </div>
-
-          <Reveal className="order-1 relative lg:order-2">
-            <div
-              aria-hidden="true"
-              className="absolute -right-3 -top-3 h-full w-full border border-forest/15 sm:-right-5 sm:-top-5"
-            />
-            <img
-              src={practitionerPortrait}
-              alt="Practitioner at Sanidhya Naturopathy Center in a calm, naturally lit consultation space"
-              width={816}
-              height={816}
-              fetchPriority="high"
-              decoding="async"
-              className="relative aspect-[4/5] w-full object-cover object-center shadow-lift rounded-2xl"
-            />
-            <div className="relative mt-4 flex items-center justify-between gap-4 border-t border-beige pt-4">
-              <div>
-                <p className="font-display text-xl font-semibold text-forest">
-                  Sanidhya Naturopathy Center
-                </p>
-                <p className="mt-1 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                  Jankipuram · Lucknow
-                </p>
+              <div className="mt-7 flex items-center gap-2.5 text-xs text-muted-foreground">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                <span>ClinicX OPD scheduling · DPDP Act 2023 consent</span>
               </div>
-              <LeafSprig className="h-10 w-20 shrink-0 text-gold-deep" />
             </div>
-          </Reveal>
+
+            <div className="order-1 lg:order-2 lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-beige bg-cream">
+                <img
+                  src={practitionerPortrait}
+                  srcSet={`${practitionerPortraitMobile} 480w, ${practitionerPortrait} 720w`}
+                  sizes="(max-width: 1023px) 100vw, 40vw"
+                  alt={`${doctorName} at Sanidhya Naturopathy Center in Jankipuram, Lucknow`}
+                  width={720}
+                  height={720}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="sync"
+                  className="aspect-square w-full object-cover object-center"
+                />
+              </div>
+              <p className="mt-3 text-xs font-medium text-muted-foreground">
+                Sanidhya Naturopathy Center · H-D/98, Sector I Main Road, Jankipuram, Lucknow
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep">
-              Your visit
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+              Your Consultation
             </p>
-            <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-forest sm:text-5xl">
-              A conversation shaped around you.
+            <h2 className="mt-3 font-display text-3xl font-semibold text-forest sm:text-4xl">
+              How a consultation proceeds
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              The center welcomes questions about your needs, available services, and what to
-              expect before you arrange a visit.
-            </p>
-          </Reveal>
+          </div>
 
-          <div className="mt-10 grid gap-0 sm:grid-cols-3 sm:divide-x sm:divide-beige">
-            {CARE_PRACTICES.map(({ icon: Icon, title, description }, index) => (
-              <Reveal key={title} delay={index * 0.08} className="border-t border-beige py-6 sm:px-6 sm:py-5 first:sm:pl-0 last:sm:pr-0">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sage-soft text-forest">
+          <div className="mt-10 grid gap-8 border-t border-beige pt-8 sm:grid-cols-3">
+            {CARE_PRACTICES.map(({ icon: Icon, title, description }) => (
+              <div key={title}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sage-soft text-forest">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-forest">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
-
-          <Reveal className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-beige pt-7 sm:flex-row sm:items-center">
-            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Want to speak with the center before visiting? Call or send a WhatsApp enquiry.
-            </p>
-            <a
-              href={whatsappLink(
-                "Hello Sanidhya Naturopathy Center, I would like to enquire about the care team and a consultation.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-forest/20 bg-white px-6 py-3 text-sm font-semibold text-forest transition-colors hover:bg-sage-soft sm:w-auto"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Enquire on WhatsApp
-            </a>
-          </Reveal>
         </div>
       </section>
     </div>

@@ -1,303 +1,293 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
-  ArrowRight,
-  CheckCircle2,
+  Accessibility,
+  ArrowUpRight,
   Clock,
+  Leaf,
   MapPin,
-  MessageCircle,
+  Pause,
   Phone,
-  ShieldCheck,
-  Sparkles,
+  Play,
   Stethoscope,
 } from "lucide-react";
-import heroMassage from "@/assets/hero-massage.jpg";
-import heroYoga from "@/assets/hero-yoga.jpg";
-import heroHerbs from "@/assets/hero-herbs.jpg";
-import heroAcupressure from "@/assets/hero-acupressure.jpg";
-import practitionerPortrait from "@/assets/clinic-practitioner-portrait.jpg";
-import { clinic, whatsappLink } from "@/lib/clinic";
+import heroMassage from "@/assets/hero-massage.webp";
+import heroMassageMobile from "@/assets/hero-massage-mobile.webp";
+import heroHerbs from "@/assets/hero-herbs.webp";
+import heroAcupressure from "@/assets/hero-acupressure.webp";
+import heroWellness from "@/assets/hero-wellness.webp";
+import { clinic } from "@/lib/clinic";
 import { useClinicData } from "@/lib/clinicSync";
 import { DEFAULT_DOCTOR } from "@/lib/appointment";
-import { EASE, FloatingLeaf, LeafSprig, fadeUp, staggerContainer } from "./primitives";
+import { cn } from "@/lib/utils";
 import { Stars } from "./Stars";
-import { openBookingModal } from "@/lib/bookingModal";
 
-const HERO_SLIDES = [heroMassage, heroYoga, heroHerbs, heroAcupressure];
-const SLIDE_INTERVAL_MS = 6500;
+const HERO_SLIDES = [
+  {
+    src: heroMassage,
+    mobileSrc: heroMassageMobile,
+    alt: "Naturopathy practitioner performing herbal lepam therapy with brass bowls and poultice at Sanidhya Naturopathy Center in Jankipuram, Lucknow",
+    objectPosition: "object-[74%_24%] sm:object-[68%_center]",
+  },
+  {
+    src: heroHerbs,
+    mobileSrc: heroHerbs,
+    alt: "Herbal potli pouches, brass botanical bowls, and natural oils prepared at Sanidhya Naturopathy Center",
+    objectPosition: "object-[70%_center] sm:object-center",
+  },
+  {
+    src: heroAcupressure,
+    mobileSrc: heroAcupressure,
+    alt: "Focused foot reflexology and acupressure session at Sanidhya Naturopathy Center, Jankipuram",
+    objectPosition: "object-[72%_center] sm:object-center",
+  },
+  {
+    src: heroWellness,
+    mobileSrc: heroWellness,
+    alt: "Sunlit natural consultation room surrounded by greenery at Sanidhya Naturopathy Center, Lucknow",
+    objectPosition: "object-center",
+  },
+] as const;
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const [slide, setSlide] = useState(0);
   const managedClinic = useClinicData();
-
-  useEffect(() => {
-    if (reduceMotion || HERO_SLIDES.length < 2) return;
-    const id = window.setInterval(
-      () => setSlide((s) => (s + 1) % HERO_SLIDES.length),
-      SLIDE_INTERVAL_MS,
-    );
-    return () => window.clearInterval(id);
-  }, [reduceMotion]);
-
-  const { scrollY } = useScroll();
-  const bgY = useTransform(scrollY, [0, 800], [0, 90]);
-  const cardY = useTransform(scrollY, [0, 800], [0, -36]);
-
   const doctorName = managedClinic.doctor_name || DEFAULT_DOCTOR.name;
   const consultationFee = managedClinic.consultation_fee || DEFAULT_DOCTOR.consultationFee;
 
+  const [mounted, setMounted] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const mediaY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [0, 56]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], prefersReduced ? [1, 1] : [1.01, 1.07]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted || prefersReduced || paused) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [mounted, prefersReduced, paused]);
+
+  const primarySlide = HERO_SLIDES[0];
+
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-ivory"
-    >
-      {/* Layered background: rotating service photographs + organic overlays */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0" aria-hidden="true">
-        {HERO_SLIDES.map((src, i) => (
-          <motion.img
-            key={src}
-            src={src}
-            alt=""
-            width={1920}
-            height={1280}
-            fetchPriority={i === 0 ? "high" : undefined}
-            animate={{ opacity: i === slide ? 1 : 0, scale: i === slide ? 1 : 1.04 }}
-            initial={false}
-            transition={
-              i === slide
-                ? { opacity: { duration: 1.4, ease: "easeInOut" }, scale: { duration: 8, ease: "linear" } }
-                : { duration: 1.4, ease: "easeInOut" }
-            }
-            className="absolute inset-0 h-[115%] w-full object-cover object-center"
+    <div id="top">
+      {/* Full-Viewport Minimal Sanctuary Hero */}
+      <section
+        ref={sectionRef}
+        className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-forest-deep text-ivory"
+      >
+        {/* Crossfading Naturopathy Photography with Subtle Scroll Parallax */}
+        <motion.div
+          {...(prefersReduced ? {} : { style: { y: mediaY, scale: mediaScale } })}
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
+          {/* Slide 0: Eager SSR LCP image — always in DOM at initial opacity: 1 */}
+          <img
+            src={primarySlide.src}
+            srcSet={`${primarySlide.mobileSrc} 760w, ${primarySlide.src} 1280w`}
+            sizes="100vw"
+            alt={primarySlide.alt}
+            width={1280}
+            height={854}
+            fetchPriority="high"
+            loading="eager"
+            decoding="sync"
+            className={cn(
+              "hero-image-settle absolute inset-0 h-full w-full object-cover",
+              primarySlide.objectPosition,
+              prefersReduced
+                ? "opacity-100"
+                : cn(
+                    "transition-[opacity,transform] duration-[1400ms] ease-out",
+                    activeSlide === 0 ? "opacity-100 scale-100" : "opacity-0 scale-[1.03]",
+                  ),
+            )}
           />
-        ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-ivory via-ivory/90 to-ivory/30" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory/80 via-transparent to-ivory" />
-      </motion.div>
 
-      {/* Soft organic shapes */}
-      <div
-        aria-hidden="true"
-        className="absolute -left-40 top-24 h-[26rem] w-[26rem] rounded-full bg-sage-soft/45 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-8 right-1/4 h-80 w-80 rounded-full bg-beige/70 blur-3xl"
-      />
+          {/* Slides 1–3: Loaded post-hydration so initial LCP pays zero extra network cost */}
+          {mounted &&
+            !prefersReduced &&
+            HERO_SLIDES.slice(1).map((slide, idx) => {
+              const index = idx + 1;
+              const isActive = activeSlide === index;
+              return (
+                <img
+                  key={slide.src}
+                  src={slide.src}
+                  alt=""
+                  aria-hidden="true"
+                  width={1280}
+                  height={854}
+                  loading="lazy"
+                  decoding="async"
+                  className={cn(
+                    "absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1400ms] ease-out",
+                    slide.objectPosition,
+                    isActive ? "opacity-100 scale-100" : "opacity-0 scale-[1.03]",
+                  )}
+                />
+              );
+            })}
+        </motion.div>
 
-      {/* Gentle floating leaves */}
-      <FloatingLeaf className="left-[7%] top-[20%] h-10 w-10 text-sage" />
-      <FloatingLeaf
-        className="right-[10%] top-[22%] hidden h-8 w-8 text-gold md:block"
-        duration={11}
-        delay={1.4}
-      />
-      <FloatingLeaf
-        className="bottom-[14%] left-[42%] h-7 w-7 text-sage"
-        duration={8}
-        delay={0.6}
-      />
+        {/* Directional Deep-Forest Contrast Scrim (No Glassmorphism) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,27,20,0.82)_0%,rgba(10,27,20,0.68)_52%,rgba(10,27,20,0.92)_100%)] lg:bg-[linear-gradient(96deg,rgba(10,27,20,0.92)_0%,rgba(12,31,23,0.78)_45%,rgba(12,31,23,0.28)_100%)]"
+        />
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-20 pt-28 sm:px-6 lg:pb-24 lg:pt-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="show"
-            className="max-w-2xl"
-          >
-            {/* Location Pill & Verified Clinic Indicator */}
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-white/80 px-3.5 py-1 text-xs font-semibold text-forest shadow-xs backdrop-blur-sm">
-                <MapPin className="h-3 w-3 text-gold-deep" aria-hidden="true" />
-                Sector I, Jankipuram, Lucknow
+        {/* Minimal Asymmetric Editorial Hero Content */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-28 sm:px-6 sm:py-32">
+          <div className="hero-text-settle max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest-deep px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+              <Leaf className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Sector I · Jankipuram, Lucknow</span>
+            </p>
+
+            <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.03] tracking-tight text-ivory text-balance sm:text-6xl lg:text-[4.35rem]">
+              Reconnect with Nature.{" "}
+              <span className="mt-1 block italic font-medium text-gold">
+                Rediscover Your Wellbeing.
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50/90 px-3 py-1 text-xs font-semibold text-teal-800 shadow-xs">
-                <Sparkles className="h-3 w-3 text-[#0d9488]" aria-hidden="true" />
-                Instant Digital OPD Tokens
-              </span>
-            </motion.div>
+            </h1>
 
-            {/* Main Headline */}
-            <motion.h1
-              variants={fadeUp}
-              className="mt-5 font-display text-4xl font-medium leading-[1.08] text-forest sm:text-6xl xl:text-[4.2rem]"
-            >
-              Reconnect With <em className="font-medium italic text-gold-deep">Nature</em>.
-              <br />
-              Rediscover Lasting <em className="font-medium italic text-gold-deep">Wellbeing</em>.
-            </motion.h1>
+            <h2 className="mt-4 font-display text-xl font-medium tracking-wide text-ivory/95 sm:text-2xl">
+              Naturopathy Centre in Jankipuram, Lucknow
+            </h2>
 
-            {/* Sub-headline */}
-            <motion.p
-              variants={fadeUp}
-              className="mt-4 max-w-xl text-base leading-relaxed text-charcoal/85 sm:text-lg"
-            >
-              Physician-supervised natural healthcare at Sanidhya Naturopathy Center. Dedicated care for chronic pain, cervical spondylosis, scoliosis, sciatica, varicose veins, and holistic detoxification.
-            </motion.p>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-ivory/85 sm:text-lg">
+              Consult {doctorName} for 45–60 minute OPD evaluations, hydrotherapy, mud packs,
+              acupressure, Sujok, yoga, and Usui Reiki.
+            </p>
 
-            {/* Primary Conversion CTA Cluster */}
-            <motion.div
-              variants={fadeUp}
-              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
-            >
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
               <Link
                 to="/booking"
                 preload="render"
-                className="group relative inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lift transition-all duration-300 hover:bg-forest-deep active:scale-95 sm:w-auto"
+                className="group inline-flex min-h-[50px] items-center justify-between gap-4 rounded-full bg-ivory pl-6 pr-2 py-1.5 text-sm font-semibold text-forest-deep transition-colors duration-150 hover:bg-cream active:scale-[0.98] sm:justify-center"
               >
                 <span>Book OPD Appointment</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                <span className="absolute -top-2.5 -right-2 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-forest-deep shadow-sm">
-                  Zero Queue
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest-deep text-ivory transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Link>
 
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={whatsappLink(
-                    `Hello Sanidhya Naturopathy Center, I would like to book an appointment with ${doctorName}.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-50 px-5 text-sm font-semibold text-emerald-950 shadow-soft transition-all duration-300 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] active:scale-95 sm:flex-initial"
-                  aria-label="Chat on WhatsApp"
-                >
-                  <MessageCircle className="h-4 w-4 text-emerald-600" />
-                  <span>WhatsApp</span>
-                </a>
-
-                <a
-                  href={clinic.phoneHref}
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-forest/20 bg-white/80 px-5 text-sm font-semibold text-forest shadow-soft transition-all duration-300 hover:bg-forest hover:text-ivory active:scale-95 sm:flex-initial"
-                  aria-label={`Call ${clinic.phoneDisplay}`}
-                >
-                  <Phone className="h-4 w-4 text-gold-deep" />
-                  <span>Call Now</span>
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Quick condition chips for instant relevancy */}
-            <motion.div variants={fadeUp} className="mt-6">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-forest/70">
-                Frequently Consulted Conditions:
-              </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {[
-                  { label: "Spine & Back Pain", query: "Back Pain & Spine Alignment" },
-                  { label: "Cervical Spondylosis", query: "Cervical Spondylosis" },
-                  { label: "Sciatica & Slip Disc", query: "Sciatica & Slip Disc" },
-                  { label: "Varicose Veins", query: "Varicose Veins Relief" },
-                  { label: "Digestive Detox", query: "Digestive Concerns & Detox" },
-                  { label: "Reiki Courses", query: "Reiki Training & Healing" },
-                ].map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => openBookingModal()}
-                    className="rounded-full border border-forest/15 bg-white/70 px-3 py-1 text-xs font-medium text-forest transition-colors hover:border-forest/40 hover:bg-forest hover:text-ivory"
-                  >
-                    + {item.label}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Trust Proof Bar */}
-            <motion.div
-              variants={fadeUp}
-              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-beige/80 pt-6"
-            >
               <a
-                href={clinic.reviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full transition-colors hover:text-gold-deep"
+                href={clinic.phoneHref}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-ivory/35 bg-forest-deep px-6 text-sm font-semibold text-ivory transition-colors duration-150 hover:border-ivory hover:bg-ivory hover:text-forest-deep active:scale-[0.98]"
               >
-                <Stars rating={clinic.rating} starClass="h-4 w-4" />
-                <span className="text-sm font-bold text-forest">{clinic.rating}</span>
-                <span className="text-xs text-muted-foreground">
-                  · {clinic.reviewCount} Google reviews
-                </span>
+                <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>Call {clinic.phoneDisplay}</span>
               </a>
-
-              <span aria-hidden="true" className="hidden h-4 w-px bg-border sm:block" />
-
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-forest">
-                <Stethoscope className="h-4 w-4 text-[#0d9488]" />
-                <span>{doctorName} · OPD Fee ₹{consultationFee}</span>
-              </div>
-
-              <span aria-hidden="true" className="hidden h-4 w-px bg-border sm:block" />
-
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Clock className="h-3.5 w-3.5 text-gold-deep" />
-                <span>Mon–Sat 10 AM–9:30 PM · Sun 10 AM–2 PM</span>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Practitioner portrait & Trust Highlights */}
-          <motion.div style={{ y: cardY }} className="relative lg:justify-self-end">
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-              className="relative w-full max-w-sm mx-auto"
-            >
-              <LeafSprig className="absolute -right-4 -top-8 z-10 hidden h-14 w-28 text-sage md:block" />
-
-              <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white shadow-lift">
-                <img
-                  src={practitionerPortrait}
-                  alt={`Practitioner at Sanidhya Naturopathy Center`}
-                  width={816}
-                  height={816}
-                  fetchPriority="high"
-                  className="aspect-[4/5] w-full object-cover object-center"
-                />
-
-                {/* Floating Consultation Badge */}
-                <div className="absolute bottom-3 inset-x-3 rounded-2xl border border-white/80 bg-white/95 p-3.5 shadow-md backdrop-blur-md">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                        Chief Practitioner
-                      </p>
-                      <p className="font-display text-base font-bold text-forest">
-                        {doctorName}
-                      </p>
-                      <p className="text-[11px] text-teal-800 font-semibold">
-                        General Physician &amp; Naturopath
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                        ₹{consultationFee}
-                      </span>
-                      <p className="text-[10px] text-muted-foreground mt-0.5">Pay at Clinic</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Quick Link to Philosophy */}
-              <div className="mt-3 flex items-center justify-between text-xs px-2">
-                <span className="text-muted-foreground font-medium">H-D/98 Sector I, Jankipuram</span>
-                <Link
-                  to="/doctor"
-                  className="font-semibold text-gold-deep hover:text-forest transition-colors"
-                >
-                  Doctor Profile &rarr;
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+
+        {/* Minimal Slide Controls (WCAG Pause + Slide Selectors, Hidden under Reduced Motion) */}
+        {mounted && !prefersReduced && (
+          <div className="absolute right-4 bottom-20 z-20 flex items-center gap-2 sm:right-6 sm:bottom-8">
+            <div className="flex items-center" role="group" aria-label="Hero photography slides">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`View clinic photograph ${idx + 1} of ${HERO_SLIDES.length}`}
+                  aria-current={activeSlide === idx ? "true" : undefined}
+                  className="flex min-h-[36px] min-w-[28px] items-center justify-center px-1"
+                >
+                  <span
+                    className={cn(
+                      "block h-1.5 rounded-full transition-all duration-300",
+                      activeSlide === idx ? "w-6 bg-gold" : "w-2 bg-ivory/45 hover:bg-ivory/80",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Resume background transitions" : "Pause background transitions"}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/25 bg-forest-deep text-ivory/90 transition-colors hover:border-ivory/50 hover:text-gold"
+            >
+              {paused ? (
+                <Play className="h-3 w-3" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3 w-3" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Minimal Trust Bar Directly Below Hero */}
+      <section aria-label="Clinic trust summary" className="border-b border-beige bg-cream">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7">
+          <div className="grid gap-5 divide-y divide-beige sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+            <a
+              href={clinic.reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-1 pt-1 sm:pt-0 lg:pr-6"
+            >
+              <div className="flex items-center gap-2">
+                <Stars rating={clinic.rating} starClass="h-3.5 w-3.5" />
+                <span className="text-sm font-bold text-forest transition-colors group-hover:text-gold-deep tabular-nums">
+                  {clinic.rating} / 5.0
+                </span>
+              </div>
+              <span className="text-xs text-muted-foreground">
+                {clinic.reviewCount} verified Google reviews
+              </span>
+            </a>
+
+            <div className="flex flex-col gap-1 pt-4 sm:pt-0 lg:px-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-forest">
+                <Stethoscope className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                <span className="tabular-nums">₹{consultationFee} OPD Consultation</span>
+              </div>
+              <span className="text-xs text-muted-foreground">
+                45–60 min evaluation · Paid at clinic
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1 pt-4 sm:pt-0 lg:px-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-forest">
+                <Clock className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                <span>Mon–Sat 10 AM – 9:30 PM</span>
+              </div>
+              <span className="text-xs text-muted-foreground">
+                Sunday 10:00 AM – 2:00 PM
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1 pt-4 sm:pt-0 lg:pl-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-forest">
+                <MapPin className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                <span>H-D/98, Sector I, Jankipuram</span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Accessibility className="h-3.5 w-3.5 shrink-0 text-forest" aria-hidden="true" />
+                <span>Wheelchair-accessible ground floor</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

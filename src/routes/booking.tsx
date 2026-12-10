@@ -1,19 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Clock,
-  HelpCircle,
+  ExternalLink,
+  FileText,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
-  Sparkles,
-  ExternalLink,
-  FileText,
 } from "lucide-react";
 import { OpdBookingFlow } from "@/components/site/OpdBookingFlow";
 import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
 import { useClinicData } from "@/lib/clinicSync";
-import { LeafSprig, Reveal } from "@/components/site/primitives";
+import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin, resolveAbsoluteUrl } from "@/lib/seo";
 import {
   Accordion,
   AccordionContent,
@@ -22,37 +20,42 @@ import {
 } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/booking")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    reason: typeof search.reason === "string" ? search.reason : undefined,
-    service: typeof search.service === "string" ? search.service : undefined,
-    concern: typeof search.concern === "string" ? search.concern : undefined,
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { reason?: string; service?: string; concern?: string } => ({
+    ...(typeof search["reason"] === "string" ? { reason: search["reason"] } : {}),
+    ...(typeof search["service"] === "string" ? { service: search["service"] } : {}),
+    ...(typeof search["concern"] === "string" ? { concern: search["concern"] } : {}),
   }),
-  head: () => ({
-    meta: [
-      {
-        title: "Doctor OPD Appointment Booking | Sanidhya Naturopathy Center Lucknow",
-      },
-      {
-        name: "description",
-        content:
-          "Book Doctor OPD Appointment & Digital Token with Dr. Kamal (General Physician & Naturopath) at Sanidhya Naturopathy Center, Jankipuram, Lucknow. DPDP Act 2023 Compliant.",
-      },
-      {
-        name: "keywords",
-        content:
-          "Doctor OPD appointment Lucknow, Dr. Kamal consultation, Naturopathy booking Lucknow, DPDP Act 2023 compliant appointment, Sanidhya clinic appointment Jankipuram",
-      },
-      {
-        property: "og:title",
-        content: "Doctor OPD Appointment Booking | Sanidhya Naturopathy Center Lucknow",
-      },
-      {
-        property: "og:description",
-        content:
-          "Instant Digital OPD Token for Dr. Kamal at Sanidhya Naturopathy Center. Choose In-Clinic OPD or Online Video Consultation.",
-      },
-    ],
-  }),
+  loader: () => ({ origin: getRequestOrigin() }),
+  head: ({ loaderData }) => {
+    const origin = loaderData?.origin ?? "";
+    return buildPageMeta({
+      origin,
+      pathname: "/booking",
+      title: "Book OPD Appointment & Digital Token | Sanidhya Naturopathy Center",
+      description:
+        "Book an OPD appointment with Dr. Kamal Kishore at Sanidhya Naturopathy Center, Jankipuram, Lucknow. ₹600 fee paid at clinic, instant digital OPD token, DPDP Act 2023 compliant.",
+      keywords:
+        "Doctor OPD appointment Lucknow, Dr Kamal Kishore booking, Dr Kamal booking, Naturopathy appointment Jankipuram, Digital OPD token Lucknow",
+      schemas: [
+        buildBreadcrumbSchema(origin, [
+          { name: "Home", path: "/" },
+          { name: "Booking", path: "/booking" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "MedicalWebPage",
+          name: "OPD Appointment Booking — Sanidhya Naturopathy Center",
+          potentialAction: {
+            "@type": "ReserveAction",
+            target: resolveAbsoluteUrl(origin, "/booking"),
+            name: "Book OPD Appointment",
+          },
+        },
+      ],
+    });
+  },
   pendingMs: 80,
   pendingComponent: BookingPagePending,
   component: BookingPage,
@@ -60,48 +63,22 @@ export const Route = createFileRoute("/booking")({
 
 function BookingPagePending() {
   return (
-    <div className="pt-24 sm:pt-28">
-      {/* Hero Header Skeleton */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-cream/80 via-ivory to-cream/40 py-16 sm:py-24 border-b border-beige/70">
-        <LeafSprig className="absolute -right-8 top-8 h-28 w-56 text-forest/[0.06] pointer-events-none" />
-        <LeafSprig className="absolute bottom-4 left-6 h-20 w-40 -scale-x-100 text-forest/[0.06] pointer-events-none" />
-        <div
-          aria-hidden="true"
-          className="absolute -right-24 top-0 h-96 w-96 rounded-full bg-sage-soft/45 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-beige/60 blur-3xl pointer-events-none"
-        />
-
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-forest shadow-2xs">
-            <Sparkles className="h-3.5 w-3.5 text-gold-deep" />
-            Doctor OPD Appointments · Jankipuram, Lucknow
-          </span>
-
-          <h1 className="mt-6 font-display text-4xl font-semibold leading-tight text-forest sm:text-5xl lg:text-6xl">
-            Book Your <br />
-            <em className="italic text-gold-deep">Doctor Consultation</em>
-          </h1>
-
-          <p className="mt-4 mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Opening Doctor OPD booking portal...
+    <div className="pt-20 sm:pt-24">
+      <section className="border-b border-beige bg-cream py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+            Doctor OPD Scheduling
           </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold text-forest sm:text-5xl">
+            Book Doctor Consultation
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">Preparing live OPD slots...</p>
         </div>
       </section>
-
-      {/* Main Booking Flow Card Skeleton */}
-      <section className="bg-ivory pb-16 pt-10 sm:pb-20 sm:pt-12">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="min-h-[460px] rounded-3xl border border-beige bg-white p-8 shadow-soft flex flex-col items-center justify-center text-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-soft text-forest">
-              <Sparkles className="h-7 w-7 text-gold-deep animate-pulse" />
-            </div>
-            <div>
-              <p className="font-display text-2xl font-bold text-forest">Preparing Doctor OPD Flow</p>
-              <p className="mt-1 text-sm text-muted-foreground">Securing your direct token reservation...</p>
-            </div>
+      <section className="bg-ivory py-12">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="min-h-[420px] rounded-2xl border border-beige bg-white p-8 flex items-center justify-center">
+            <p className="font-display text-2xl font-semibold text-forest">Loading booking slots...</p>
           </div>
         </div>
       </section>
@@ -111,24 +88,24 @@ function BookingPagePending() {
 
 const FAQS = [
   {
-    q: "Do I need a doctor's referral or advance payment?",
-    a: "No referral is needed, and no advance payment is required. You can schedule online to reserve your slot and pay the ₹600 consultation fee directly at the clinic after meeting the doctor.",
+    q: "Do I need a referral or advance payment?",
+    a: "No referral or online advance is required. Reserve your time slot online and pay the ₹600 consultation fee at the clinic after meeting Dr. Kamal Kishore.",
   },
   {
-    q: "How long does a consultation take?",
-    a: "Consultations are completely unhurried, typically lasting 45 to 60 minutes. Dr. Kamal evaluates your medical reports, constitutional health, daily routine, and personal goals thoroughly.",
+    q: "How long is a typical consultation?",
+    a: "First consultations run 45 to 60 minutes so Dr. Kamal Kishore can review past reports, digestion, posture, sleep, and daily schedule.",
   },
   {
     q: "How does the Digital OPD Token work?",
-    a: "Your token is generated immediately upon submitting this form and sent to your WhatsApp. When you arrive at our Jankipuram center, your slot is already reserved, so you bypass waiting queues.",
+    a: "Once you submit the booking form, a digital OPD token is issued immediately and can be shared to WhatsApp or saved to Google Calendar.",
   },
   {
-    q: "Can I book specialized therapies like Hydrotherapy or Steam?",
-    a: "Yes. Following your initial physician evaluation, our clinical team will schedule tailored sessions in our specialized therapy suites based on your diagnosis.",
+    q: "Can I book therapies like hydrotherapy or herbal steam baths?",
+    a: "Yes. Following your initial consultation, the clinic schedules specific therapy suites suited to your evaluation.",
   },
   {
-    q: "What if I need to cancel or reschedule?",
-    a: "Rescheduling is simple and free. Just call us at +91 94150 26684 or send a WhatsApp message anytime before your slot so we can accommodate you.",
+    q: "How do I reschedule or cancel?",
+    a: "Call +91 94150 26684 or message on WhatsApp before your slot to move your appointment.",
   },
 ];
 
@@ -138,188 +115,140 @@ function BookingPage() {
   const prefilledReason = search.reason || search.service || search.concern || "";
 
   return (
-    <div className="pt-24 sm:pt-28">
-      {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-cream/80 via-ivory to-cream/40 py-16 sm:py-24 border-b border-beige/70">
-        <LeafSprig className="absolute -right-8 top-8 h-28 w-56 text-forest/[0.06] pointer-events-none" />
-        <LeafSprig className="absolute bottom-4 left-6 h-20 w-40 -scale-x-100 text-forest/[0.06] pointer-events-none" />
-        <div
-          aria-hidden="true"
-          className="absolute -right-24 top-0 h-96 w-96 rounded-full bg-sage-soft/45 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-beige/60 blur-3xl pointer-events-none"
-        />
+    <div className="pt-20 sm:pt-24">
+      <section className="border-b border-beige bg-cream py-12 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
+            <Link to="/" className="hover:text-forest">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-forest">Booking</span>
+          </nav>
 
-        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-forest shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-gold-deep" />
-              Doctor OPD Appointments · Jankipuram, Lucknow
-            </span>
-          </Reveal>
-
-          <Reveal delay={0.08} className="mt-6">
-            <h1 className="font-display text-4xl font-semibold leading-tight text-forest sm:text-5xl lg:text-6xl">
-              Book Your <br />
-              <em className="italic text-gold-deep">Doctor Consultation</em>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.14} className="mt-4">
-            <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Consult with Dr. Kamal &middot; ₹{managedClinic.consultation_fee || 600} Fee (Pay at Clinic) &middot; Instant Digital OPD Token
-            </p>
-          </Reveal>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+            Jankipuram, Lucknow · Instant OPD Token
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl">
+            Book Doctor <span className="italic text-gold-deep">OPD Consultation</span>
+          </h1>
+          <p className="mt-3 text-base text-muted-foreground">
+            {managedClinic.doctor_name || "Dr. Kamal Kishore"} · ₹{managedClinic.consultation_fee || 600} fee (pay at clinic) · In-clinic or
+            WhatsApp video consultation.
+          </p>
         </div>
       </section>
 
-      {/* Main Minimal Booking Flow Card */}
-      <section className="bg-ivory pb-16 pt-10 sm:pb-20 sm:pt-12">
+      <section className="bg-ivory py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <Reveal delay={0.06}>
-            <OpdBookingFlow initialReason={prefilledReason} />
-          </Reveal>
+          <OpdBookingFlow initialReason={prefilledReason} />
         </div>
       </section>
 
-      {/* Minimal Supporting Context: Clinic Information & FAQs in Clean 2-Column Grid */}
-      <section className="border-t border-beige/80 bg-cream/40 py-16 sm:py-20">
+      <section className="border-t border-beige bg-cream py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: Essential Visit Guidance (5 cols) */}
-            <div className="lg:col-span-5 space-y-6">
-              <Reveal>
-                <h2 className="font-display text-2xl font-bold text-forest">
-                  Visiting Sanidhya
-                </h2>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Helpful information for your in-clinic consultation at our center.
-                </p>
-              </Reveal>
+            <div className="space-y-5 lg:col-span-5">
+              <h2 className="font-display text-2xl font-semibold text-forest">
+                Before your visit
+              </h2>
 
-              <Reveal delay={0.05} className="space-y-4">
-                {/* Location */}
-                <div className="rounded-2xl border border-beige bg-white p-4 shadow-2xs">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
-                      <MapPin className="h-4 w-4 text-gold-deep" />
-                    </span>
-                    <div className="text-xs">
-                      <p className="font-bold text-forest">Clinic Address</p>
-                      <p className="mt-0.5 text-muted-foreground">{fullAddress}</p>
-                      <a
-                        href={clinic.mapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1 font-semibold text-gold-deep hover:text-forest transition-colors"
-                      >
-                        Open Google Maps <ExternalLink className="h-3 w-3" />
-                      </a>
-                    </div>
+              <div className="space-y-4 border-t border-beige pt-5">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <div className="text-xs">
+                    <p className="font-semibold text-forest">Clinic Address</p>
+                    <p className="mt-0.5 leading-relaxed text-muted-foreground">{fullAddress}</p>
+                    <a
+                      href={clinic.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 font-semibold text-gold-deep hover:text-forest"
+                    >
+                      <span>Open Google Maps</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
 
-                {/* Timings */}
-                <div className="rounded-2xl border border-beige bg-white p-4 shadow-2xs">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
-                      <Clock className="h-4 w-4 text-gold-deep" />
-                    </span>
-                    <div className="text-xs">
-                      <p className="font-bold text-forest">OPD Working Hours</p>
-                      <p className="mt-0.5 text-muted-foreground">
-                        Mon–Sat: 10:00 AM – 9:30 PM
-                        <br />
-                        Sunday: 10:00 AM – 2:00 PM
-                      </p>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <div className="text-xs">
+                    <p className="font-semibold text-forest">OPD Working Hours</p>
+                    <p className="mt-0.5 text-muted-foreground">
+                      Mon–Sat: 10:00 AM – 9:30 PM
+                      <br />
+                      Sunday: 10:00 AM – 2:00 PM
+                    </p>
                   </div>
                 </div>
 
-                {/* First Visit Tips */}
-                <div className="rounded-2xl border border-beige bg-white p-4 shadow-2xs">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
-                      <FileText className="h-4 w-4 text-gold-deep" />
-                    </span>
-                    <div className="text-xs">
-                      <p className="font-bold text-forest">What to Bring</p>
-                      <p className="mt-0.5 text-muted-foreground leading-relaxed">
-                        Recent blood work, MRI/X-ray reports, or ongoing prescriptions. Wear comfortable, loose clothing.
-                      </p>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <FileText className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <div className="text-xs">
+                    <p className="font-semibold text-forest">What to Bring</p>
+                    <p className="mt-0.5 leading-relaxed text-muted-foreground">
+                      Recent blood work, MRI/X-ray reports, and current prescriptions. Wear loose,
+                      comfortable clothing.
+                    </p>
                   </div>
                 </div>
 
-                {/* Direct Helpdesk */}
-                <div className="flex items-center justify-between rounded-2xl border border-teal-200/80 bg-teal-50/60 p-4 text-xs">
+                <div className="flex items-center justify-between border-t border-beige pt-4 text-xs">
                   <div>
-                    <p className="font-bold text-teal-900">Need Immediate Assistance?</p>
-                    <p className="text-teal-800/80">Call or message our desk directly</p>
+                    <p className="font-semibold text-forest">Need help booking?</p>
+                    <p className="text-muted-foreground">{clinic.phoneDisplay}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <a
                       href={clinic.phoneHref}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-forest shadow-2xs hover:bg-forest hover:text-white transition-colors"
-                      title="Call Clinic"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-beige bg-white text-forest hover:bg-ivory"
+                      aria-label={`Call ${clinic.phoneDisplay}`}
                     >
-                      <Phone className="h-4 w-4" />
+                      <Phone className="h-4 w-4" aria-hidden="true" />
                     </a>
                     <a
                       href={whatsappLink("Hello Sanidhya, I have a question regarding my appointment.")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-2xs hover:bg-emerald-700 transition-colors"
-                      title="Chat on WhatsApp"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-ivory hover:bg-forest-deep"
+                      aria-label="Chat on WhatsApp"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             </div>
 
-            {/* Right Column: Clean Accordion FAQs (7 cols) */}
             <div className="lg:col-span-7">
-              <Reveal delay={0.08}>
-                <div className="flex items-center gap-2">
-                  <HelpCircle className="h-5 w-5 text-gold-deep" />
-                  <h2 className="font-display text-2xl font-bold text-forest">
-                    Frequently Asked Questions
-                  </h2>
-                </div>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Quick answers about booking, consultations, and tokens.
-                </p>
+              <h2 className="font-display text-2xl font-semibold text-forest">
+                Booking questions
+              </h2>
 
-                <div className="mt-6">
-                  <Accordion type="single" collapsible defaultValue="faq-0" className="w-full space-y-2.5">
-                    {FAQS.map((faq, index) => (
-                      <AccordionItem
-                        key={faq.q}
-                        value={`faq-${index}`}
-                        className="rounded-2xl border border-beige bg-white px-5 shadow-2xs transition-colors data-[state=open]:border-teal-300"
-                      >
-                        <AccordionTrigger className="text-left font-display text-base font-semibold text-forest hover:no-underline py-4">
-                          {faq.q}
-                        </AccordionTrigger>
-                        <AccordionContent className="text-xs leading-relaxed text-muted-foreground pb-4">
-                          {faq.a}
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </div>
+              <div className="mt-4">
+                <Accordion type="single" collapsible defaultValue="faq-0" className="w-full divide-y divide-beige border-y border-beige">
+                  {FAQS.map((faq, index) => (
+                    <AccordionItem
+                      key={faq.q}
+                      value={`faq-${index}`}
+                      className="border-0 bg-transparent"
+                    >
+                      <AccordionTrigger className="py-4 text-left font-display text-lg font-semibold text-forest hover:no-underline">
+                        {faq.q}
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
+                        {faq.a}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
 
-                <div className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
-                  <ShieldCheck className="h-4 w-4 text-gold-deep shrink-0" />
-                  <span>
-                    Your appointment information is protected under DPDP Act 2023 regulations.
-                  </span>
-                </div>
-              </Reveal>
+              <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                <span>Appointment data is protected under DPDP Act 2023 regulations.</span>
+              </div>
             </div>
           </div>
         </div>

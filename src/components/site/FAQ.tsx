@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, HelpCircle, Phone } from "lucide-react";
+import { ChevronDown, Phone } from "lucide-react";
 import { clinic } from "@/lib/clinic";
 import { cn } from "@/lib/utils";
-import { EASE, Reveal, SectionHeading } from "./primitives";
+import { SectionHeading } from "./primitives";
 
 interface FAQItem {
   question: string;
@@ -12,185 +11,130 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: "What is naturopathy?",
+    question: "What is naturopathy and what happens in a consultation?",
     answer:
-      "Naturopathy is a holistic, non-invasive discipline of healthcare focused on supporting the body's natural vitality through gentle lifestyle habits, nutrition guidance, stress management, and natural wellness approaches. At Sanidhya Naturopathy Center, consultations are centered on understanding your daily routine and discussing natural wellness principles tailored to your personal goals.",
+      "Naturopathy is a non-invasive system of care using nutrition, hydrotherapy, mud packs, steam baths, acupressure, and therapeutic yoga. At Sanidhya Naturopathy Center, Dr. Kamal Kishore reviews your health history, digestion, sleep, and daily schedule for 45 to 60 minutes before recommending clinic sessions or home habits.",
   },
   {
-    question: "How can I enquire about a consultation?",
+    question: "What is the OPD consultation fee and how do I book?",
     answer: (
       <span>
-        You can request an appointment through our online enquiry form, reach out directly via
-        WhatsApp, or call the centre at{" "}
+        The standard OPD consultation fee is ₹600, paid directly at the clinic with no online
+        prepayment required. You can reserve an instant digital OPD token on our{" "}
+        <a
+          href="/booking"
+          className="font-semibold text-forest underline decoration-gold-deep underline-offset-4 hover:text-gold-deep"
+        >
+          booking page
+        </a>{" "}
+        or call{" "}
         <a
           href={clinic.phoneHref}
           className="font-semibold text-forest underline decoration-gold-deep underline-offset-4 hover:text-gold-deep"
         >
           {clinic.phoneDisplay}
         </a>
-        . Our team will share available time slots and guide you through scheduling your visit.
+        .
       </span>
     ),
   },
   {
     question: "What should I bring to my first visit?",
     answer:
-      "For your first visit, we recommend bringing any current health records, routine lifestyle details, and a brief note of the wellness topics or goals you would like to discuss with the practitioner. This helps ensure an unhurried, comprehensive consultation.",
+      "Bring recent blood reports, MRI or X-ray findings, and a list of any ongoing prescriptions. Wear loose, comfortable clothing if you expect to try acupressure, spinal alignment, or yoga guidance.",
   },
   {
     question: "Where is Sanidhya Naturopathy Center located?",
     answer:
-      "The centre is situated at H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram, Lucknow, Uttar Pradesh 226021, India. It is easily accessible from all major parts of Lucknow, with landmark directions available upon request.",
+      "The clinic is at H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram, Lucknow, Uttar Pradesh 226021, with a wheelchair-accessible ground-floor entrance and visitor parking.",
   },
   {
-    question: "What are the clinic's opening hours?",
+    question: "What are the clinic timings on weekdays and Sundays?",
     answer:
-      "Sanidhya Naturopathy Center is open Monday through Saturday from 10:00 AM to 9:30 PM, and on Sundays from 10:00 AM to 2:00 PM (Asia/Kolkata time). Prior appointment enquiry is recommended to secure your preferred consultation slot.",
+      "Sanidhya Naturopathy Center is open Monday to Saturday from 10:00 AM to 9:30 PM, and on Sunday from 10:00 AM to 2:00 PM (IST).",
   },
   {
-    question: "How can I contact the center?",
-    answer: (
-      <span>
-        You can call us directly on{" "}
-        <a
-          href={clinic.phoneHref}
-          className="font-semibold text-forest underline decoration-gold-deep underline-offset-4 hover:text-gold-deep"
-        >
-          {clinic.phoneDisplay}
-        </a>
-        , message us on WhatsApp, or visit the clinic in Jankipuram during opening hours. We are
-        always happy to answer your questions before you book.
-      </span>
-    ),
-  },
-  {
-    question: "Is wheelchair-accessible entry available?",
+    question: "Do you offer Reiki Level I and Level II certification courses?",
     answer:
-      "Yes. In accordance with our commitment to accessible healthcare for every visitor, Sanidhya Naturopathy Center features a wheelchair-accessible entrance and convenient parking space.",
+      "Yes. The clinic conducts structured Usui Reiki Level I (self-healing, attunement, hand placements) and Level II (sacred symbols, distance healing, practitioner protocols) certificate courses.",
   },
   {
-    question: "What natural therapies and facilities are available at the center?",
+    question: "Can I consult for cervical spondylosis, sciatica, or diabetes support?",
     answer:
-      "Our center is equipped for a wide range of traditional natural modalities including Hydrotherapy (hip baths, spinal sprays), solar-prepared Mud Therapy, herbal Steam Baths, Acupressure, Sujok reflexology, therapeutic Yoga, Yoga Nidra, and guided Meditation sessions.",
-  },
-  {
-    question: "Do you offer certified Reiki training courses?",
-    answer:
-      "Yes. We offer authentic Usui Reiki Level I (basic self-healing, attunement, energy sensing) and Level II (sacred symbols, distance healing, practitioner protocols) certificate courses. Official certificates of completion are awarded upon finishing the training.",
-  },
-  {
-    question: "Can I consult for chronic issues like cervical spondylosis, back pain, or diabetes?",
-    answer:
-      "Yes. We welcome consultations for cervical spondylosis, lumbar back pain, slip disc, sciatica, digestive imbalances, high/low blood pressure, and diabetes lifestyle support. Our natural therapies and dietary protocols serve as complementary lifestyle and yogic care to restore systemic balance alongside your conventional medical treatments.",
+      "Yes. Patients regularly visit for cervical spondylosis, lumbar back pain, slip disc, sciatica, varicose veins, digestive imbalance, blood pressure, and blood sugar lifestyle management alongside their regular medical care.",
   },
 ];
 
 export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const toggle = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
   return (
-    <section id="faq" className="relative overflow-hidden bg-ivory py-24 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="absolute -right-36 top-1/3 h-96 w-96 rounded-full bg-beige/60 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
+    <section id="faq" className="border-t border-beige bg-cream py-20 sm:py-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Questions & Answers"
+          align="left"
+          eyebrow="Common Questions"
           title={
             <>
-              Frequently Asked <em className="italic text-gold-deep">Questions</em>
+              Visiting &amp; <span className="italic text-gold-deep">consultation</span> answers
             </>
           }
-          description="Clear, straightforward information about our consultations, visiting guidelines, and holistic wellness approaches."
+          description="Timings, fees, first-visit preparation, and available clinic modalities."
         />
 
-        <div className="mt-14 space-y-4">
+        <div className="mt-10 divide-y divide-beige border-y border-beige">
           {FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             const itemId = `faq-item-${index}`;
             const headerId = `faq-header-${index}`;
 
             return (
-              <Reveal key={index} delay={index * 0.05}>
-                <div
-                  className={cn(
-                    "overflow-hidden rounded-3xl border transition-all duration-300",
-                    isOpen
-                      ? "border-forest/20 bg-white shadow-soft"
-                      : "border-beige bg-white/70 hover:border-forest/15 hover:bg-white",
-                  )}
+              <div key={faq.question}>
+                <button
+                  type="button"
+                  id={headerId}
+                  aria-expanded={isOpen}
+                  aria-controls={itemId}
+                  onClick={() => setOpenIndex((prev) => (prev === index ? null : index))}
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-gold-deep"
                 >
-                  <button
-                    type="button"
-                    id={headerId}
-                    aria-expanded={isOpen}
-                    aria-controls={itemId}
-                    onClick={() => toggle(index)}
-                    className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors sm:p-7"
-                  >
-                    <span className="flex items-center gap-3.5">
-                      <span
-                        className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors",
-                          isOpen ? "bg-forest text-primary-foreground" : "bg-sage-soft text-forest",
-                        )}
-                      >
-                        <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-display text-xl font-semibold text-forest sm:text-2xl">
-                        {faq.question}
-                      </span>
-                    </span>
-                    <motion.span
-                      animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={{ duration: 0.3, ease: EASE }}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory text-forest"
-                      aria-hidden="true"
-                    >
-                      <ChevronDown className="h-4 w-4" />
-                    </motion.span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={itemId}
-                        role="region"
-                        aria-labelledby={headerId}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: EASE }}
-                      >
-                        <div className="border-t border-beige/60 px-6 pb-6 pt-4 text-base leading-relaxed text-muted-foreground sm:px-7 sm:pb-7">
-                          {faq.answer}
-                        </div>
-                      </motion.div>
+                  <span className="font-display text-xl font-semibold text-forest sm:text-2xl">
+                    {faq.question}
+                  </span>
+                  <ChevronDown
+                    className={cn(
+                      "h-5 w-5 shrink-0 text-forest transition-transform duration-200",
+                      isOpen && "rotate-180",
                     )}
-                  </AnimatePresence>
-                </div>
-              </Reveal>
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={itemId}
+                    role="region"
+                    aria-labelledby={headerId}
+                    className="pb-6 pr-6 text-sm leading-relaxed text-muted-foreground sm:text-base"
+                  >
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
 
-        <Reveal delay={0.2} className="mt-12 text-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-beige bg-white/80 px-6 py-4 shadow-soft">
-            <span className="text-sm text-charcoal/80">Have an unaddressed question?</span>
-            <a
-              href={clinic.phoneHref}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest transition-colors hover:text-gold-deep"
-            >
-              <Phone className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
-              Speak directly with our clinic team
-            </a>
-          </div>
-        </Reveal>
+        <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <span>Need a quick answer before visiting?</span>
+          <a
+            href={clinic.phoneHref}
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-forest underline decoration-gold-deep underline-offset-4 hover:text-gold-deep"
+          >
+            <Phone className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+            <span>Call {clinic.phoneDisplay}</span>
+          </a>
+        </div>
       </div>
     </section>
   );

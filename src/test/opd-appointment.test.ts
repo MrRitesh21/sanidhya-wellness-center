@@ -16,7 +16,7 @@ import {
 describe("Doctor OPD Appointment System & DPDP Act 2023 Compliance", () => {
   it("has correct clinic and lead doctor configuration", () => {
     expect(BOOKING_CLINIC_SLUG).toBe("sanidhya-naturopathy-center");
-    expect(DEFAULT_DOCTOR.name).toBe("Dr. Kamal");
+    expect(DEFAULT_DOCTOR.name).toBe("Dr. Kamal Kishore");
     expect(DEFAULT_DOCTOR.consultationFee).toBe(600);
     expect(DEFAULT_DOCTOR.feeDisplay).toBe("₹600");
   });

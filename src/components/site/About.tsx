@@ -1,117 +1,89 @@
 import { Link } from "@tanstack/react-router";
-import { Accessibility, ArrowRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import aboutImg from "@/assets/about-clinic.jpg";
-import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
-import { LeafSprig, Reveal, SectionHeading } from "./primitives";
-import { openBookingModal } from "@/lib/bookingModal";
+import { Accessibility, ArrowRight, Clock, MapPin, Phone } from "lucide-react";
+import aboutImg from "@/assets/about-clinic.webp";
+import { clinic, fullAddress } from "@/lib/clinic";
+import { Reveal, SectionHeading } from "./primitives";
 
-const FACTS = [
-  { icon: MapPin, label: "Sector I, Jankipuram, Lucknow" },
-  { icon: Clock, label: "Mon–Sat 10 AM–9:30 PM · Sun 10 AM–2 PM" },
-  { icon: Accessibility, label: "Wheelchair-accessible entrance & parking" },
-  { icon: Phone, label: "Easy phone-based appointment enquiries" },
+const CLINIC_FACTS = [
+  { icon: MapPin, label: "Location", value: "Sector I Main Road, Jankipuram, Lucknow" },
+  { icon: Clock, label: "Clinic Hours", value: "Mon–Sat 10 AM–9:30 PM · Sun 10 AM–2 PM" },
+  { icon: Accessibility, label: "Accessibility", value: "Wheelchair-accessible entrance and parking" },
+  { icon: Phone, label: "Direct Desk", value: clinic.phoneDisplay },
 ];
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-ivory py-24 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="absolute -right-48 top-16 h-[30rem] w-[30rem] rounded-full bg-beige/50 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
-          <Reveal className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute -left-5 -top-5 h-full w-full rounded-4xl border border-sage/40"
-            />
-            <img
-              src={aboutImg}
-              alt="A calm, plant-filled corner of the Sanidhya Naturopathy Center consultation space"
-              width={1104}
-              height={1408}
-              loading="lazy"
-              decoding="async"
-              className="relative aspect-[4/5] w-full rounded-4xl object-cover shadow-lift"
-            />
-            <LeafSprig className="absolute -bottom-7 left-8 h-14 w-28 text-gold" />
+    <section id="about" className="bg-cream py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-beige bg-ivory">
+              <img
+                src={aboutImg}
+                alt="Consultation space with indoor plants at Sanidhya Naturopathy Center"
+                width={960}
+                height={1225}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover object-center"
+              />
+            </div>
           </Reveal>
 
-          <div>
+          <div className="lg:col-span-7">
             <SectionHeading
               align="left"
-              eyebrow="About the centre"
+              eyebrow="About the Clinic"
               title={
                 <>
-                  A More Thoughtful Approach to <em className="italic text-gold-deep">Wellbeing</em>
-                  .
+                  Natural care grounded in <span className="italic text-gold-deep">listening</span>
                 </>
               }
             />
-            <Reveal delay={0.1}>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                At Sanidhya Naturopathy Center, discover a welcoming space to learn about natural
-                wellness approaches and discuss your individual health and wellbeing goals with the
-                clinic.
+            <Reveal delay={0.08}>
+              <p className="mt-5 text-base leading-relaxed text-charcoal/90 sm:text-lg">
+                Sanidhya Naturopathy Center serves residents across Jankipuram, Aliganj, and greater
+                Lucknow from a quiet ground-floor clinic in Janki Vihar Colony.
               </p>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                Every visit begins with listening — to your concerns, your routine and what you
-                would like to change — so any guidance can be shaped around you, one conversation at
-                a time.
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                Every visit begins with your symptoms, sleep patterns, digestion, and daily
+                schedule. From there, Dr. Kamal Kishore recommends diet adjustments and natural clinic
+                therapies suited to your routine.
               </p>
             </Reveal>
 
-            <Reveal delay={0.18} className="mt-8 grid gap-3 sm:grid-cols-2">
-              {FACTS.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-3 rounded-2xl border border-beige bg-white/70 px-4 py-3"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-sm font-medium text-charcoal">{label}</span>
-                </div>
-              ))}
+            <Reveal delay={0.12}>
+              <ul className="mt-8 grid gap-x-8 gap-y-5 border-t border-beige pt-6 sm:grid-cols-2">
+                {CLINIC_FACTS.map(({ icon: Icon, label, value }) => (
+                  <li key={label} className="flex items-start gap-3">
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        {label}
+                      </p>
+                      <p className="mt-0.5 text-sm font-medium text-forest">{value}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
 
-            <Reveal delay={0.26} className="mt-10 flex flex-wrap gap-3.5 sm:gap-4">
-              <Link
-                to="/booking"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground shadow-soft transition-colors duration-300 hover:bg-forest-deep active:scale-[0.98]"
-              >
-                Request an Appointment
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={whatsappLink(
-                  "Hello Sanidhya Naturopathy Center, I would like to enquire about treatments and consultations.",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-50 px-6 py-3.5 text-base font-semibold text-emerald-900 transition-colors hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                WhatsApp
-              </a>
-              <a
-                href={clinic.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white/70 px-6 py-3.5 text-base font-semibold text-forest transition-colors hover:bg-forest hover:text-ivory active:scale-[0.98]"
-              >
-                <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                Call {clinic.phoneDisplay}
-              </a>
+            <Reveal delay={0.16} className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-forest/20 px-6 py-3.5 text-base font-semibold text-forest transition-colors duration-300 hover:border-forest/40 active:scale-[0.98]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
               >
-                Our Philosophy & Centre &rarr;
+                Read clinic philosophy
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
+              >
+                Directions &amp; timings
               </Link>
             </Reveal>
-            <Reveal delay={0.3}>
-              <p className="mt-4 text-xs text-muted-foreground">{fullAddress}</p>
-            </Reveal>
+            <p className="mt-4 text-xs text-muted-foreground">{fullAddress}</p>
           </div>
         </div>
       </div>

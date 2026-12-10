@@ -1,94 +1,87 @@
 import { Accessibility, Armchair, MapPin, MessagesSquare, NotebookPen, Phone } from "lucide-react";
-import approachImg from "@/assets/approach-detail.jpg";
-import { LeafSprig, Reveal, SectionHeading } from "./primitives";
+import approachImg from "@/assets/approach-detail.webp";
+import { Reveal, SectionHeading } from "./primitives";
 
-const VALUES = [
+const CLINIC_PRINCIPLES = [
   {
     icon: MessagesSquare,
-    title: "Personalised conversations",
-    text: "Every visit starts with your wellness goals, in your own words.",
+    title: "Structured intake conversation",
+    text: "Consultations begin with your medical history, sleep quality, and daily schedule before recommending any therapy.",
   },
   {
     icon: Armchair,
-    title: "A calm, welcoming space",
-    text: "An unhurried consultation environment, designed to put you at ease.",
+    title: "Private therapy rooms",
+    text: "Separate suites for hydrotherapy, solar-prepared mud packs, herbal steam baths, and one-on-one evaluations.",
   },
   {
     icon: NotebookPen,
-    title: "Clear explanations",
-    text: "Available wellness approaches explained simply, before anything begins.",
+    title: "Written home routine",
+    text: "Patients leave with clear meal timings, breathing exercises, and posture instructions suited to Indian home kitchens.",
   },
   {
     icon: MapPin,
-    title: "Convenient location",
-    text: "Sector I, Jankipuram — easy to reach from across Lucknow.",
+    title: "Accessible Jankipuram address",
+    text: "Located on Sector I Main Road near Janki Vihar Colony, within 10–12 minutes of Tedhi Pulia and Engineering College.",
   },
   {
     icon: Phone,
-    title: "Easy phone enquiries",
-    text: "Appointments can be arranged with a quick call to the centre.",
+    title: "Direct clinic scheduling",
+    text: "Reserve a digital OPD token online or call +91 94150 26684 to confirm morning or evening availability.",
   },
   {
     icon: Accessibility,
-    title: "Accessible for visitors",
-    text: "A wheelchair-accessible entrance and parking are available.",
+    title: "Step-free visitor access",
+    text: "Wheelchair-accessible ground-floor entrance and parking for seniors and patients with limited mobility.",
   },
 ];
 
 export function Approach() {
   return (
-    <section id="approach" className="relative overflow-hidden bg-primary py-24 sm:py-32">
-      {/* Soft botanical texture */}
-      <LeafSprig className="absolute -right-8 top-10 h-24 w-48 text-ivory/10" />
-      <LeafSprig className="absolute bottom-8 left-8 h-16 w-32 -scale-x-100 text-ivory/10" />
-      <div
-        aria-hidden="true"
-        className="absolute right-1/3 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-forest-deep/60 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <Reveal className="relative order-2 lg:order-1">
-            <img
-              src={approachImg}
-              alt="A calm consultation table with herbal tea and botanicals at Sanidhya Naturopathy Center"
-              width={1104}
-              height={1312}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[5/6] w-full rounded-4xl border border-ivory/15 object-cover shadow-lift"
-            />
-            <LeafSprig className="absolute -bottom-6 -right-4 h-12 w-24 text-gold" />
-          </Reveal>
-
-          <div className="order-1 lg:order-2">
+    <section id="approach" className="border-b border-beige bg-ivory py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
             <SectionHeading
               align="left"
-              tone="light"
-              eyebrow="Our approach"
+              eyebrow="How Care Works"
               title={
                 <>
-                  Wellness That Starts With <em className="italic text-gold">Listening</em>.
+                  What to expect during a <span className="italic text-gold-deep">visit</span>
                 </>
               }
-              description="The way we intend to care for every visitor who walks through our door."
+              description="Six practical commitments that shape every consultation and therapy session at our Lucknow centre."
             />
-            <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
-              {VALUES.map(({ icon: Icon, title, text }, i) => (
-                <Reveal key={title} delay={0.08 * (i % 2)}>
-                  <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ivory/10 text-gold">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+
+            <Reveal delay={0.1}>
+              <div className="mt-8 grid gap-x-8 gap-y-6 border-t border-beige pt-7 sm:grid-cols-2">
+                {CLINIC_PRINCIPLES.map(({ icon: Icon, title, text }) => (
+                  <div key={title} className="flex items-start gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-semibold text-ivory">{title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-ivory/70">{text}</p>
+                      <h3 className="text-sm font-semibold text-forest">{title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
                     </div>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
+
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-beige bg-cream">
+              <img
+                src={approachImg}
+                alt="Herbal infusion and consultation setting at Sanidhya Naturopathy Center"
+                width={960}
+                height={1141}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[5/6] w-full object-cover object-center"
+              />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

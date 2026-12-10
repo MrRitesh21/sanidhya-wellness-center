@@ -11,9 +11,9 @@ import {
   Phone,
   Send,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { trackBookingSuccess } from "@/lib/analytics";
 import { prettyDate, submitLead, timeLabel } from "@/lib/leadCapture";
 import {
   submitAppointmentDirectlyToClinicX,
@@ -77,6 +77,9 @@ const schema = z
       .trim()
       .max(500, "Additional message must not exceed 500 characters")
       .optional(),
+    consent: z
+      .boolean()
+      .refine((val) => val === true, "Please confirm DPDP Act 2023 consent to submit."),
   })
   .superRefine((data, ctx) => {
     const today = kolkataToday();
@@ -112,7 +115,7 @@ const schema = z
 type FormData = z.infer<typeof schema>;
 
 const inputCls =
-  "mt-1.5 w-full rounded-2xl border border-input bg-ivory/60 px-4 py-3 text-base text-charcoal placeholder:text-muted-foreground/60 transition-colors focus:border-forest/40 focus:outline-none focus:ring-2 focus:ring-gold/40";
+  "mt-1.5 w-full rounded-xl border border-input bg-ivory/70 px-4 py-3 text-base text-charcoal placeholder:text-muted-foreground/70 transition-colors focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/40";
 const errorCls = "mt-1.5 text-xs font-medium text-destructive";
 const labelCls = "block text-sm font-semibold text-forest";
 
@@ -137,7 +140,10 @@ export function Booking() {
     setValue,
     watch,
     formState: { errors },
-  } = useForm<FormData>({ resolver: zodResolver(schema) });
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    defaultValues: { consent: false },
+  });
 
   const chosenDate = watch("date");
 
@@ -168,12 +174,10 @@ export function Booking() {
         consent: true,
       };
 
-      // 1. Direct browser fetch to ClinicX API (CORS enabled, immediate transmission)
       const directRes = await submitAppointmentDirectlyToClinicX(payload);
       const token = directRes.data.token_number;
       setTokenNumber(token);
 
-      // 2. Background lead logging
       void submitFn({ data: payload }).catch(() => {});
       void submitLead(data).catch(() => {});
 
@@ -189,6 +193,11 @@ export function Booking() {
       ];
       if (data.message) lines.push(`Message: ${data.message}`);
       setWaLink(whatsappLink(lines.join("\n")));
+      trackBookingSuccess({
+        mode: "offline",
+        sourceLocation: window.location.pathname || "/",
+        isOfflineFallback: Boolean(directRes.data.is_offline_fallback),
+      });
       setStatus("ready");
     } catch {
       try {
@@ -205,181 +214,142 @@ export function Booking() {
         `Preferred time: ${timeLabel(data.time)}`,
       ];
       setWaLink(whatsappLink(lines.join("\n")));
+      trackBookingSuccess({
+        mode: "offline",
+        sourceLocation: window.location.pathname || "/",
+        isOfflineFallback: true,
+      });
       setStatus("ready");
     }
   };
 
   const startNew = () => {
-    reset();
+    reset({ consent: false });
     setWaLink("");
     setSubmitError("");
     setStatus("idle");
   };
 
   return (
-    <section id="appointment" className="relative overflow-hidden bg-ivory py-24 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="absolute -left-40 top-10 h-[24rem] w-[24rem] rounded-full bg-sage-soft/40 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Appointment enquiry & OPD Token"
-          title={
-            <>
-              Book Doctor OPD <em className="italic text-gold-deep">Consultation</em>
-            </>
-          }
-          description="Instant Digital Token generation with Dr. Kamal. Pay ₹600 at the clinic on arrival with zero queue waiting. DPDP Act 2023 Compliant."
-        />
+    <section id="appointment" className="border-t border-beige bg-cream py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Guidance Column */}
+          <Reveal className="lg:col-span-5">
+            <SectionHeading
+              align="left"
+              eyebrow="OPD Booking"
+              title={
+                <>
+                  Book a consultation with{" "}
+                  <span className="italic text-gold-deep">Dr. Kamal Kishore</span>
+                </>
+              }
+              description="Submit your preferred date and time window to receive an instant digital OPD token. Pay the ₹600 fee at the clinic when you arrive."
+            />
 
-        <div className="mt-14 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          {/* Reassurance column (shown after form on mobile, on left on desktop) */}
-          <Reveal className="order-2 flex flex-col gap-4 lg:order-1">
-            <div className="rounded-3xl border border-beige bg-white p-6 shadow-soft">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-soft text-forest">
-                <Phone className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-forest">
-                Prefer to call?
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Phone enquiries are the quickest way to arrange a visit.
-              </p>
-              <a
-                href={clinic.phoneHref}
-                className="mt-3 inline-block font-semibold text-forest transition-colors hover:text-gold-deep"
-              >
-                {clinic.phoneDisplay}
-              </a>
-            </div>
-
-            <div className="rounded-3xl border border-beige bg-white p-6 shadow-soft">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-soft text-forest">
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-forest">
-                Enquire on WhatsApp
-              </h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Send a message directly with the clinic's available timings.
-              </p>
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-forest transition-colors hover:text-gold-deep"
-              >
-                Open WhatsApp chat
-                <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="rounded-3xl border border-beige bg-white p-6 shadow-soft">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-soft text-forest">
-                <Sparkles className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-forest">
-                Brochure Focus Areas
-              </h3>
-              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Consultations, holistic guidance, and certificate courses available for:
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {[
-                  "Cervical Spondylosis",
-                  "Back Pain & Sciatica",
-                  "Slip Disc",
-                  "Digestive Concerns",
-                  "High & Low BP",
-                  "Diabetes Support",
-                  "Parkinson's Support",
-                  "Polio-related Support",
-                  "Numbness & Tingling",
-                  "Mental Wellbeing",
-                  "Hydrotherapy & Steam",
-                  "Reiki Training (Level I & II)",
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full bg-ivory px-2.5 py-1 text-[0.7rem] font-medium text-forest border border-beige"
+            <div className="mt-8 space-y-5 border-t border-beige pt-6">
+              <div>
+                <h3 className="text-sm font-semibold text-forest">Speak with the clinic desk</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Prefer calling directly? Call during clinic hours (Mon–Sat 10 AM–9:30 PM, Sun
+                  10 AM–2 PM).
+                </p>
+                <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold">
+                  <a
+                    href={clinic.phoneHref}
+                    className="inline-flex min-h-[44px] items-center gap-2 text-forest underline decoration-gold-deep underline-offset-4 hover:text-gold-deep"
                   >
-                    {item}
-                  </span>
-                ))}
+                    <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+                    <span>{clinic.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-forest underline decoration-forest/30 underline-offset-4 hover:text-gold-deep"
+                  >
+                    <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
+                    <span>WhatsApp enquiry</span>
+                  </a>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-3 rounded-3xl border border-gold/30 bg-gold/10 p-5">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" aria-hidden="true" />
-              <p className="text-xs leading-relaxed text-charcoal/80">
-                Your enquiry is sent securely to the centre's appointment inbox, where the team
-                reviews every request personally. An appointment is confirmed only when the clinic
-                confirms it with you directly.
-              </p>
+              <div className="border-t border-beige pt-5">
+                <h3 className="text-sm font-semibold text-forest">Common consultation reasons</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                  Cervical spondylosis, back pain, slip disc, sciatica, numbness or tingling,
+                  digestive concerns, blood pressure or sugar lifestyle support, hydrotherapy,
+                  steam bath, and Usui Reiki training.
+                </p>
+              </div>
+
+              <div className="flex items-start gap-2.5 border-t border-beige pt-5 text-xs leading-relaxed text-muted-foreground">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                <span>
+                  Requests go directly to the Sanidhya Naturopathy Center OPD queue (DPDP Act 2023
+                  compliant).
+                </span>
+              </div>
             </div>
           </Reveal>
 
-          {/* Form column (shown first on mobile, on right on desktop) */}
-          <Reveal delay={0.1} className="order-1 lg:order-2">
-            <div className="rounded-4xl border border-beige bg-white p-6 shadow-lift sm:p-8">
+          {/* Right Form Column */}
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <div className="rounded-2xl border border-beige bg-white p-6 sm:p-8">
               <AnimatePresence mode="wait" initial={false}>
                 {status === "ready" ? (
                   <motion.div
                     key="success"
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.4, ease: EASE }}
-                    className="flex min-h-[28rem] flex-col items-center justify-center text-center"
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: EASE }}
+                    className="flex min-h-[24rem] flex-col items-center justify-center text-center"
                   >
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sage-soft">
-                      <CheckCircle2 className="h-8 w-8 text-forest" aria-hidden="true" />
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sage-soft text-forest">
+                      <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 font-display text-3xl font-semibold text-forest">
-                      Enquiry &amp; OPD Token Issued
+                    <h3 className="mt-4 font-display text-3xl font-semibold text-forest">
+                      OPD Token Issued
                     </h3>
                     {tokenNumber && (
-                      <div className="mt-4 w-full max-w-xs rounded-2xl border-2 border-dashed border-[#0d9488] bg-teal-50/70 p-4">
-                        <p className="text-[11px] font-bold uppercase tracking-widest text-[#0d9488]">
+                      <div className="mt-4 rounded-xl border border-forest/25 bg-ivory px-6 py-4">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-gold-deep">
                           Digital OPD Token
                         </p>
-                        <p className="font-mono text-3xl font-black text-forest mt-0.5">
+                        <p className="mt-1 font-mono text-3xl font-bold text-forest">
                           {tokenNumber}
-                        </p>
-                        <p className="text-[11px] text-emerald-700 font-medium mt-1">
-                          ✓ Reserved in ClinicX OPD queue
                         </p>
                       </div>
                     )}
-                    <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                      Thank you — the centre has received your request and will confirm your
-                      appointment with you personally. For a quicker reply, call the clinic or
-                      follow up on WhatsApp.
+                    <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+                      Your consultation request is recorded in the clinic OPD queue. Call or share
+                      on WhatsApp if you need to adjust your slot.
                     </p>
-                    <div className="mt-7 flex w-full max-w-sm flex-col gap-3">
+                    <div className="mt-6 flex w-full max-w-sm flex-col gap-3">
                       <a
                         href={clinic.phoneHref}
-                        className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground shadow-soft transition-colors hover:bg-forest-deep active:scale-[0.98]"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
                       >
                         <Phone className="h-4 w-4" aria-hidden="true" />
-                        Call {clinic.phoneDisplay}
+                        <span>Call {clinic.phoneDisplay}</span>
                       </a>
                       <a
                         href={waLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-forest/20 px-6 text-base font-semibold text-forest transition-colors hover:border-forest/40 active:scale-[0.98]"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-cream"
                       >
-                        <MessageCircle className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                        Follow up on WhatsApp
+                        <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
+                        <span>Send summary on WhatsApp</span>
                       </a>
                       <button
                         type="button"
                         onClick={startNew}
-                        className="mt-1 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-forest hover:underline"
+                        className="mt-1 min-h-[40px] text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-forest"
                       >
-                        Start a new enquiry
+                        Start another request
                       </button>
                     </div>
                   </motion.div>
@@ -388,8 +358,8 @@ export function Booking() {
                     key="form"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.4, ease: EASE }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2, ease: EASE }}
                     onSubmit={handleSubmit(onSubmit)}
                     noValidate
                     className="grid gap-5"
@@ -397,10 +367,7 @@ export function Booking() {
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="name" className={labelCls}>
-                          Full name{" "}
-                          <span aria-hidden="true" className="text-gold-deep">
-                            *
-                          </span>
+                          Full name <span className="text-gold-deep">*</span>
                         </label>
                         <input
                           id="name"
@@ -420,17 +387,14 @@ export function Booking() {
                       </div>
                       <div>
                         <label htmlFor="mobile" className={labelCls}>
-                          Mobile number{" "}
-                          <span aria-hidden="true" className="text-gold-deep">
-                            *
-                          </span>
+                          Mobile number <span className="text-gold-deep">*</span>
                         </label>
                         <input
                           id="mobile"
                           type="tel"
                           inputMode="tel"
                           autoComplete="tel"
-                          placeholder="e.g. 94150 26684"
+                          placeholder="10-digit Indian mobile"
                           maxLength={16}
                           {...register("mobile")}
                           className={inputCls}
@@ -446,10 +410,7 @@ export function Booking() {
 
                     <div>
                       <span className={labelCls} id="age-group-label">
-                        Age group{" "}
-                        <span aria-hidden="true" className="text-gold-deep">
-                          *
-                        </span>
+                        Patient age group <span className="text-gold-deep">*</span>
                       </span>
                       <div
                         role="radiogroup"
@@ -464,7 +425,7 @@ export function Booking() {
                         ).map((opt) => (
                           <label
                             key={opt.value}
-                            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center rounded-2xl border border-input bg-ivory/60 px-4 text-sm font-semibold text-charcoal transition-colors has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-primary-foreground"
+                            className="flex min-h-[48px] flex-1 cursor-pointer items-center justify-center rounded-xl border border-input bg-ivory/70 px-4 text-sm font-semibold text-charcoal transition-colors has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-primary-foreground"
                           >
                             <input
                               type="radio"
@@ -485,18 +446,15 @@ export function Booking() {
 
                     <div>
                       <label htmlFor="reason" className={labelCls}>
-                        Reason for consultation{" "}
-                        <span aria-hidden="true" className="text-gold-deep">
-                          *
-                        </span>
+                        Reason for consultation <span className="text-gold-deep">*</span>
                       </label>
                       <textarea
                         id="reason"
                         rows={3}
                         maxLength={500}
-                        placeholder="Briefly, what would you like help with?"
+                        placeholder="Symptoms, health goal, or therapy you want to discuss"
                         {...register("reason")}
-                        className={`${inputCls} resize-none no-scrollbar`}
+                        className={`${inputCls} resize-none`}
                         aria-invalid={!!errors.reason}
                       />
                       {errors.reason && (
@@ -505,25 +463,20 @@ export function Booking() {
                         </p>
                       )}
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        <span className="text-[0.7rem] text-muted-foreground mr-1">
-                          Quick suggestions:
-                        </span>
                         {[
                           "Cervical Spondylosis",
                           "Back Pain",
-                          "Slip Disc",
                           "Sciatica",
                           "Digestive Concerns",
-                          "Reiki Healing & Training",
                           "Hydrotherapy & Steam Bath",
                         ].map((c) => (
                           <button
                             key={c}
                             type="button"
                             onClick={() => setValue("reason", c, { shouldValidate: true })}
-                            className="rounded-full border border-forest/15 bg-ivory/80 px-2.5 py-0.5 text-[0.7rem] font-medium text-forest transition-colors hover:border-forest/40 hover:bg-forest hover:text-ivory"
+                            className="min-h-[32px] rounded-full border border-beige bg-ivory px-3 text-xs font-medium text-forest transition-colors hover:border-forest/40 hover:bg-cream"
                           >
-                            + {c}
+                            {c}
                           </button>
                         ))}
                       </div>
@@ -532,10 +485,7 @@ export function Booking() {
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="date" className={labelCls}>
-                          Preferred date{" "}
-                          <span aria-hidden="true" className="text-gold-deep">
-                            *
-                          </span>
+                          Preferred date <span className="text-gold-deep">*</span>
                         </label>
                         <input
                           id="date"
@@ -553,10 +503,7 @@ export function Booking() {
                       </div>
                       <div>
                         <label htmlFor="time" className={labelCls}>
-                          Preferred time{" "}
-                          <span aria-hidden="true" className="text-gold-deep">
-                            *
-                          </span>
+                          Preferred time <span className="text-gold-deep">*</span>
                         </label>
                         <select
                           id="time"
@@ -566,14 +513,17 @@ export function Booking() {
                           aria-invalid={!!errors.time}
                         >
                           <option value="" disabled>
-                            Select a time
+                            Select a time window
                           </option>
                           {TIME_OPTIONS.map((t) => {
-                            const isPast = chosenDate === kolkataToday() ? isSlotInPast(chosenDate, t.value) : false;
+                            const isPast =
+                              chosenDate === kolkataToday()
+                                ? isSlotInPast(chosenDate, t.value)
+                                : false;
                             return (
                               <option key={t.value} value={t.value} disabled={isPast}>
                                 {t.label}
-                                {isPast ? " (Closed for today)" : ""}
+                                {isPast ? " (Passed for today)" : ""}
                               </option>
                             );
                           })}
@@ -588,20 +538,40 @@ export function Booking() {
 
                     <div>
                       <label htmlFor="message" className={labelCls}>
-                        Additional message{" "}
+                        Additional note{" "}
                         <span className="font-normal text-muted-foreground">(optional)</span>
                       </label>
                       <textarea
                         id="message"
                         rows={2}
                         maxLength={500}
-                        placeholder="Anything else the clinic should know?"
+                        placeholder="Optional context for Dr. Kamal Kishore"
                         {...register("message")}
-                        className={`${inputCls} resize-none no-scrollbar`}
+                        className={`${inputCls} resize-none`}
                       />
-                      {errors.message && (
+                    </div>
+
+                    <div>
+                      <div className="flex items-start gap-3 rounded-xl border border-beige bg-ivory/70 p-3.5">
+                        <input
+                          id="home-dpdp-consent"
+                          type="checkbox"
+                          {...register("consent")}
+                          aria-invalid={!!errors.consent}
+                          className="mt-1 h-4 w-4 shrink-0 rounded border-forest/40 text-forest focus:ring-gold"
+                        />
+                        <label
+                          htmlFor="home-dpdp-consent"
+                          className="cursor-pointer text-xs leading-relaxed text-charcoal"
+                        >
+                          I give voluntary and affirmative consent under Section 6 of the DPDP Act
+                          2023 to Dr. Kamal Kishore and Sanidhya Naturopathy Center to process these details
+                          for OPD token issuance and scheduling.
+                        </label>
+                      </div>
+                      {errors.consent && (
                         <p className={errorCls} role="alert">
-                          {errors.message.message}
+                          {errors.consent.message}
                         </p>
                       )}
                     </div>
@@ -609,7 +579,7 @@ export function Booking() {
                     {submitError && (
                       <div
                         role="alert"
-                        className="rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
+                        className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
                       >
                         {submitError}
                       </div>
@@ -618,55 +588,20 @@ export function Booking() {
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="mt-1 inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-soft transition-all hover:bg-forest-deep active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+                      className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground transition-colors hover:bg-forest-deep disabled:cursor-wait disabled:opacity-75"
                     >
                       {status === "submitting" ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          Sending your enquiry…
+                          <span>Generating OPD token...</span>
                         </>
                       ) : (
                         <>
-                          Request an Appointment
+                          <span>Request OPD Appointment</span>
                           <Send className="h-4 w-4" aria-hidden="true" />
                         </>
                       )}
                     </button>
-
-                    {/* Direct Contact Options: Call & WhatsApp */}
-                    <div className="relative my-1 flex items-center py-1">
-                      <div className="flex-grow border-t border-beige"></div>
-                      <span className="mx-3 shrink-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Or Connect Directly
-                      </span>
-                      <div className="flex-grow border-t border-beige"></div>
-                    </div>
-
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <a
-                        href={clinic.phoneHref}
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-forest/20 bg-forest/5 px-4 text-sm font-semibold text-forest shadow-sm transition-colors hover:bg-forest hover:text-primary-foreground active:scale-[0.98]"
-                      >
-                        <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                        Call {clinic.phoneDisplay}
-                      </a>
-                      <a
-                        href={whatsappLink(
-                          "Hello Sanidhya Naturopathy Center, I would like to book an appointment.",
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-emerald-600/30 bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 shadow-sm transition-colors hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
-                      >
-                        <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                        WhatsApp Us Directly
-                      </a>
-                    </div>
-
-                    <p className="text-center text-xs text-muted-foreground">
-                      Submitting sends your enquiry to the centre's appointment inbox — the clinic
-                      confirms all appointments personally.
-                    </p>
                   </motion.form>
                 )}
               </AnimatePresence>

@@ -1,7 +1,9 @@
 # Sanidhya Naturopathy Center
 
-> Sanidhya Naturopathy Center is a naturopathy centre in Sector I, Jankipuram, Lucknow, Uttar Pradesh, India. It offers natural wellness consultations and traditional natural therapies, with a 4.7/5 rating from 48 Google reviews.
+> Sanidhya Naturopathy Center is a naturopathy clinic at H-D/98, Sector I Main Road, Jankipuram, Lucknow, Uttar Pradesh, India. Led by Dr. Kamal Kishore, it offers 45–60 minute constitutional consultations, traditional naturopathic therapies, therapeutic yoga, and Usui Reiki Level I & II courses. Verified rating: 4.7/5 across 48 Google reviews.
 
+- Practitioner: Dr. Kamal Kishore (Naturopathy & Holistic Medicine)
+- Consultation Fee: ₹600 (paid at clinic; instant digital OPD token online)
 - Address: H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram, Lucknow, Uttar Pradesh 226021, India
 - Phone: +91 94150 26684
 - Opening hours: Monday–Saturday 10:00 AM–9:30 PM; Sunday 10:00 AM–2:00 PM (Asia/Kolkata)
@@ -9,24 +11,28 @@
 - Google Maps: https://www.google.com/maps/place/?q=place_id:ChIJJ80omK1XmTkRSp7MzWn02MU
 - Google Reviews: https://search.google.com/local/reviews?placeid=ChIJJ80omK1XmTkRSp7MzWn02MU
 
-## Services
+## Services & Modalities
 
-- Naturopathy consultations and holistic wellness planning
+- Naturopathy consultations (45–60 minutes) and diet/routine planning
 - Hydrotherapy (hip baths, spinal sprays, compresses)
-- Mud therapy (solar-prepared)
-- Herbal steam bath
-- Acupressure and Sujok reflexology
-- Therapeutic yoga, Yoga Nidra and guided meditation
-- Diet and nutrition guidance
-- Usui Reiki Level I and Level II certificate courses
+- Solar-prepared mud therapy and herbal steam bath
+- Acupressure and Sujok hand-foot reflexology
+- Regular yoga classes, Yoga Nidra, and breathwork (Pranayama)
+- Usui Reiki healing and Level I & II certificate courses
+- Past Life Regression, S.R.T., and stress management guidance
 
 ## Pages
 
 - Home: /
-- About: /about
+- About & Philosophy: /about
+- Doctor & Care Team (Dr. Kamal Kishore): /doctor
 - Services & Therapies: /services
-- Clinical Results: /results
-- Contact & Location: /contact
-- Book an Appointment: /booking
+- Spine, Back Pain, Slip Disc & Sciatica Care: /treatments/spine-back-pain
+- Digestive, Blood Sugar & Blood Pressure Support: /treatments/gut-metabolic-care
+- Therapeutic Yoga, Yoga Nidra & Usui Reiki: /treatments/yoga-reiki-lucknow
+- Lucknow Directions & 23 Service Areas: /lucknow
+- Documented Clinical Results: /results
+- Contact & Directions: /contact
+- OPD Appointment & Digital Token Booking: /booking
 
-Sanidhya Naturopathy Center does not claim to cure diseases and does not replace conventional medical treatment; suitability of any therapy is confirmed directly with the clinic during consultation.
+Sanidhya Naturopathy Center provides complementary naturopathic and lifestyle care. It does not claim to cure diseases and does not replace conventional medical treatment or prescribed medications.

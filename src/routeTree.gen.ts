@@ -14,8 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DoctorRouteImport } from './routes/doctor'
+import { Route as LucknowRouteImport } from './routes/lucknow'
 import { Route as ResultsRouteImport } from './routes/results'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TreatmentsGutMetabolicCareRouteImport } from './routes/treatments/gut-metabolic-care'
+import { Route as TreatmentsSpineBackPainRouteImport } from './routes/treatments/spine-back-pain'
+import { Route as TreatmentsYogaReikiLucknowRouteImport } from './routes/treatments/yoga-reiki-lucknow'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -42,9 +48,19 @@ const DoctorRoute = DoctorRouteImport.update({
   path: '/doctor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LucknowRoute = LucknowRouteImport.update({
+  id: '/lucknow',
+  path: '/lucknow',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResultsRoute = ResultsRouteImport.update({
   id: '/results',
   path: '/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -52,6 +68,28 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatmentsGutMetabolicCareRoute =
+  TreatmentsGutMetabolicCareRouteImport.update({
+    id: '/treatments/gut-metabolic-care',
+    path: '/treatments/gut-metabolic-care',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TreatmentsSpineBackPainRoute = TreatmentsSpineBackPainRouteImport.update({
+  id: '/treatments/spine-back-pain',
+  path: '/treatments/spine-back-pain',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatmentsYogaReikiLucknowRoute =
+  TreatmentsYogaReikiLucknowRouteImport.update({
+    id: '/treatments/yoga-reiki-lucknow',
+    path: '/treatments/yoga-reiki-lucknow',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,8 +97,14 @@ export interface FileRoutesByFullPath {
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/doctor': typeof DoctorRoute
+  '/lucknow': typeof LucknowRoute
   '/results': typeof ResultsRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
+  '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
+  '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,8 +112,14 @@ export interface FileRoutesByTo {
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/doctor': typeof DoctorRoute
+  '/lucknow': typeof LucknowRoute
   '/results': typeof ResultsRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
+  '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
+  '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,8 +128,14 @@ export interface FileRoutesById {
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/doctor': typeof DoctorRoute
+  '/lucknow': typeof LucknowRoute
   '/results': typeof ResultsRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
+  '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
+  '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -89,8 +145,14 @@ export interface FileRouteTypes {
     | '/booking'
     | '/contact'
     | '/doctor'
+    | '/lucknow'
     | '/results'
+    | '/robots.txt'
     | '/services'
+    | '/sitemap.xml'
+    | '/treatments/gut-metabolic-care'
+    | '/treatments/spine-back-pain'
+    | '/treatments/yoga-reiki-lucknow'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -98,8 +160,14 @@ export interface FileRouteTypes {
     | '/booking'
     | '/contact'
     | '/doctor'
+    | '/lucknow'
     | '/results'
+    | '/robots.txt'
     | '/services'
+    | '/sitemap.xml'
+    | '/treatments/gut-metabolic-care'
+    | '/treatments/spine-back-pain'
+    | '/treatments/yoga-reiki-lucknow'
   id:
     | '__root__'
     | '/'
@@ -107,8 +175,14 @@ export interface FileRouteTypes {
     | '/booking'
     | '/contact'
     | '/doctor'
+    | '/lucknow'
     | '/results'
+    | '/robots.txt'
     | '/services'
+    | '/sitemap.xml'
+    | '/treatments/gut-metabolic-care'
+    | '/treatments/spine-back-pain'
+    | '/treatments/yoga-reiki-lucknow'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -117,8 +191,14 @@ export interface RootRouteChildren {
   BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
   DoctorRoute: typeof DoctorRoute
+  LucknowRoute: typeof LucknowRoute
   ResultsRoute: typeof ResultsRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TreatmentsGutMetabolicCareRoute: typeof TreatmentsGutMetabolicCareRoute
+  TreatmentsSpineBackPainRoute: typeof TreatmentsSpineBackPainRoute
+  TreatmentsYogaReikiLucknowRoute: typeof TreatmentsYogaReikiLucknowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -158,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lucknow': {
+      id: '/lucknow'
+      path: '/lucknow'
+      fullPath: '/lucknow'
+      preLoaderRoute: typeof LucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/results': {
       id: '/results'
       path: '/results'
@@ -165,11 +252,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments/gut-metabolic-care': {
+      id: '/treatments/gut-metabolic-care'
+      path: '/treatments/gut-metabolic-care'
+      fullPath: '/treatments/gut-metabolic-care'
+      preLoaderRoute: typeof TreatmentsGutMetabolicCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments/spine-back-pain': {
+      id: '/treatments/spine-back-pain'
+      path: '/treatments/spine-back-pain'
+      fullPath: '/treatments/spine-back-pain'
+      preLoaderRoute: typeof TreatmentsSpineBackPainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments/yoga-reiki-lucknow': {
+      id: '/treatments/yoga-reiki-lucknow'
+      path: '/treatments/yoga-reiki-lucknow'
+      fullPath: '/treatments/yoga-reiki-lucknow'
+      preLoaderRoute: typeof TreatmentsYogaReikiLucknowRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -181,8 +303,14 @@ const rootRouteChildren: RootRouteChildren = {
   BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
   DoctorRoute: DoctorRoute,
+  LucknowRoute: LucknowRoute,
   ResultsRoute: ResultsRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TreatmentsGutMetabolicCareRoute: TreatmentsGutMetabolicCareRoute,
+  TreatmentsSpineBackPainRoute: TreatmentsSpineBackPainRoute,
+  TreatmentsYogaReikiLucknowRoute: TreatmentsYogaReikiLucknowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -39,4 +39,24 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/contact");
     expect(matches.at(-1)?.routeId).toBe("/contact");
   });
+
+  it("matches a page for /lucknow", () => {
+    const matches = router.matchRoutes("/lucknow");
+    expect(matches.at(-1)?.routeId).toBe("/lucknow");
+  });
+
+  it("matches a page for /treatments/spine-back-pain", () => {
+    const matches = router.matchRoutes("/treatments/spine-back-pain");
+    expect(matches.at(-1)?.routeId).toBe("/treatments/spine-back-pain");
+  });
+
+  it("matches a page for /treatments/gut-metabolic-care", () => {
+    const matches = router.matchRoutes("/treatments/gut-metabolic-care");
+    expect(matches.at(-1)?.routeId).toBe("/treatments/gut-metabolic-care");
+  });
+
+  it("matches a page for /treatments/yoga-reiki-lucknow", () => {
+    const matches = router.matchRoutes("/treatments/yoga-reiki-lucknow");
+    expect(matches.at(-1)?.routeId).toBe("/treatments/yoga-reiki-lucknow");
+  });
 });

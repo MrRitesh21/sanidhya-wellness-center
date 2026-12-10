@@ -1,82 +1,33 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Award,
-  Brain,
-  CalendarCheck,
-  Compass,
-  Droplets,
-  Flame,
-  Flower2,
-  Hand,
-  HeartHandshake,
-  History,
-  Layers,
-  Leaf,
-  Moon,
-  Salad,
-  Shield,
-  MessageCircle,
-  Phone,
-  Smile,
-  Sparkles,
-  Sprout,
-  Sun,
-  Wind,
-  type LucideIcon,
-} from "lucide-react";
-import { clinic, services, whatsappLink } from "@/lib/clinic";
+import { ArrowRight } from "lucide-react";
+import { services } from "@/lib/clinic";
 import { Reveal, SectionHeading } from "./primitives";
 import { cn } from "@/lib/utils";
-import { openBookingModal } from "@/lib/bookingModal";
-
-const ICONS: Record<string, LucideIcon> = {
-  leaf: Leaf,
-  sprout: Sprout,
-  heart: HeartHandshake,
-  flower: Flower2,
-  salad: Salad,
-  wind: Wind,
-  compass: Compass,
-  calendar: CalendarCheck,
-  droplets: Droplets,
-  layers: Layers,
-  flame: Flame,
-  hand: Hand,
-  sparkles: Sparkles,
-  sun: Sun,
-  moon: Moon,
-  brain: Brain,
-  award: Award,
-  history: History,
-  shield: Shield,
-  "heart-handshake": HeartHandshake,
-  smile: Smile,
-};
 
 const HOME_CATEGORIES = [
-  { id: "all", label: "All Services" },
   { id: "naturopathy", label: "Naturopathy Therapies" },
-  { id: "yoga", label: "Yoga & Relaxation" },
-  { id: "reiki", label: "Reiki & Spiritual" },
-  { id: "consultation", label: "Consultation & Diet" },
+  { id: "consultation", label: "Consultations & Diet" },
+  { id: "yoga", label: "Yoga & Meditation" },
+  { id: "reiki", label: "Reiki & Courses" },
 ] as const;
 
 const SERVICE_CATEGORY_MAP: Record<string, string> = {
   consultation: "consultation",
   "wellness-guidance": "consultation",
   "lifestyle-counselling": "consultation",
-  "yoga-relaxation": "yoga",
   "diet-nutrition": "consultation",
-  "stress-mindfulness": "yoga",
   "holistic-planning": "consultation",
   followups: "consultation",
+  "mental-wellbeing": "consultation",
+  "stress-management": "consultation",
   hydrotherapy: "naturopathy",
   "mud-therapy": "naturopathy",
   "steam-bath": "naturopathy",
   acupressure: "naturopathy",
   sujok: "naturopathy",
+  "yoga-relaxation": "yoga",
+  "stress-mindfulness": "yoga",
   "yoga-classes": "yoga",
   "yoga-nidra": "yoga",
   meditation: "yoga",
@@ -85,129 +36,110 @@ const SERVICE_CATEGORY_MAP: Record<string, string> = {
   "past-life-regression": "reiki",
   srt: "reiki",
   "spiritual-therapy": "reiki",
-  "mental-wellbeing": "consultation",
-  "stress-management": "consultation",
 };
 
 export function Services() {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [activeCategory, setActiveCategory] = useState<string>("naturopathy");
 
-  const filteredServices =
-    activeCategory === "all"
-      ? services
-      : services.filter((s) => SERVICE_CATEGORY_MAP[s.id] === activeCategory);
+  const visibleServices = services.filter((s) => SERVICE_CATEGORY_MAP[s.id] === activeCategory);
 
   return (
-    <section id="services" className="relative overflow-hidden bg-cream py-24 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="absolute -left-40 bottom-0 h-[24rem] w-[24rem] rounded-full bg-sage-soft/40 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Services & wellness areas"
-          title={
-            <>
-              Care, Shaped Around <em className="italic text-gold-deep">You</em>.
-            </>
-          }
-          description="Wellness areas the centre can guide you through — each beginning with a conversation about what you need."
-        />
+    <section id="services" className="bg-cream py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading
+            align="left"
+            eyebrow="Services & Modalities"
+            title={
+              <>
+                Clinic therapies &amp; <span className="italic text-gold-deep">consultations</span>
+              </>
+            }
+            description="Select a discipline below to view available therapies, or open the full guide to search all 23 offerings by symptom."
+          />
+          <Link
+            to="/services"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-forest/25 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-ivory lg:self-auto"
+          >
+            <span>Explore all {services.length} services</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
 
-        {/* Filter categories */}
-        <Reveal delay={0.08} className="mt-8 flex flex-wrap justify-center gap-2">
-          {HOME_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setActiveCategory(cat.id)}
-              className={cn(
-                "rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300",
-                activeCategory === cat.id
-                  ? "bg-primary text-primary-foreground shadow-soft"
-                  : "border border-forest/15 bg-white/70 text-forest hover:bg-white",
-              )}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredServices.map((service, i) => {
-            const Icon = ICONS[service.icon] ?? Leaf;
+        {/* Category Filter */}
+        <div
+          role="tablist"
+          aria-label="Therapy categories"
+          className="mt-10 flex flex-wrap gap-2 border-b border-beige pb-4"
+        >
+          {HOME_CATEGORIES.map((cat) => {
+            const selected = activeCategory === cat.id;
             return (
-              <Reveal key={service.id} delay={(i % 4) * 0.08}>
-                <article className="group flex h-full flex-col rounded-3xl border border-beige bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-soft text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-ivory">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 font-display text-[1.35rem] font-semibold leading-snug text-forest">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {service.description}
-                  </p>
-                  <Link
-                    to="/booking"
-                    search={{ reason: service.title }}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep transition-colors hover:text-forest"
-                    aria-label={`Enquire about ${service.title}`}
-                  >
-                    Book consultation for this
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </article>
-              </Reveal>
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveCategory(cat.id)}
+                className={cn(
+                  "min-h-[44px] rounded-full px-5 text-sm font-semibold transition-colors",
+                  selected
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-beige bg-white text-forest hover:bg-ivory",
+                )}
+              >
+                {cat.label}
+              </button>
             );
           })}
         </div>
 
-        <Reveal delay={0.12}>
-          <div className="mt-12 flex flex-wrap justify-center gap-3.5 sm:gap-4">
-            <Link
-              to="/booking"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-soft transition-colors duration-300 hover:bg-forest-deep active:scale-[0.98]"
-            >
-              <Sparkles className="h-4 w-4 text-gold" />
-              Book Consultation &amp; OPD Token
-            </Link>
-            <a
-              href={whatsappLink(
-                "Hello Sanidhya Naturopathy Center, I would like to consult regarding therapies.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-50 px-7 py-3.5 text-sm font-semibold text-emerald-900 shadow-soft transition-colors hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
-            >
-              <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-              WhatsApp Us
-            </a>
-            <a
-              href={clinic.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white/80 px-7 py-3.5 text-sm font-semibold text-forest shadow-soft transition-colors hover:bg-forest hover:text-ivory active:scale-[0.98]"
-            >
-              <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-              Call {clinic.phoneDisplay}
-            </a>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white/80 px-7 py-3.5 text-sm font-semibold text-forest shadow-soft transition-colors duration-300 hover:border-forest/40 hover:bg-white active:scale-[0.98]"
-            >
-              Explore Full Therapies Guide &rarr;
-            </Link>
+        {/* Clean Ruled Directory */}
+        <Reveal className="mt-2">
+          <div className="grid gap-x-12 md:grid-cols-2">
+            {visibleServices.map((service) => (
+              <article
+                key={service.id}
+                className="flex flex-col justify-between gap-3 border-b border-beige py-6 sm:flex-row sm:items-start"
+              >
+                <div className="max-w-md">
+                  <h3 className="font-display text-2xl font-semibold text-forest">
+                    {service.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {service.description}
+                  </p>
+                </div>
+                <Link
+                  to="/booking"
+                  search={{ reason: service.title }}
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 self-start text-sm font-semibold text-gold-deep transition-colors hover:text-forest"
+                >
+                  <span>Book OPD</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
           </div>
         </Reveal>
 
-        <Reveal delay={0.15}>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">
-            Service availability is confirmed directly with the clinic during your enquiry — this
-            list is indicative and may vary.
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-beige pt-6">
+          <p className="text-xs text-muted-foreground">
+            Suitability and session frequency for each therapy are confirmed during your initial
+            consultation with Dr. Kamal Kishore.
           </p>
-        </Reveal>
+          <div className="flex flex-wrap gap-4 text-xs font-semibold text-forest">
+            <Link to="/treatments/spine-back-pain" className="underline underline-offset-4 hover:text-gold-deep">
+              Spine &amp; Sciatica
+            </Link>
+            <Link to="/treatments/gut-metabolic-care" className="underline underline-offset-4 hover:text-gold-deep">
+              Digestion, Sugar &amp; BP
+            </Link>
+            <Link to="/treatments/yoga-reiki-lucknow" className="underline underline-offset-4 hover:text-gold-deep">
+              Yoga &amp; Usui Reiki
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

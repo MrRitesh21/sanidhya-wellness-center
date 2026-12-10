@@ -31,7 +31,15 @@ export interface ManagedClinicData {
   };
 }
 
-const CACHE_KEY = `clinicx_config_${BOOKING_CLINIC_SLUG}`;
+const CACHE_KEY = `clinicx_config_${BOOKING_CLINIC_SLUG}_v2`;
+
+function normalizeDoctorName(raw?: string | null): string {
+  const trimmed = raw?.trim();
+  if (!trimmed || /^dr\.?\s*kamal$/i.test(trimmed)) {
+    return DEFAULT_DOCTOR.name;
+  }
+  return trimmed;
+}
 
 const INITIAL_DATA: ManagedClinicData = {
   slug: BOOKING_CLINIC_SLUG,
@@ -70,12 +78,23 @@ export async function fetchLiveClinicConfig(): Promise<ManagedClinicData> {
     if (!res.ok) return INITIAL_DATA;
     const json = await res.json();
     if (json && json.success) {
+      const merged: ManagedClinicData = {
+        ...INITIAL_DATA,
+        ...json,
+        clinic_name: json.clinic_name || INITIAL_DATA.clinic_name,
+        doctor_name: normalizeDoctorName(json.doctor_name),
+        specialization: json.specialization || INITIAL_DATA.specialization,
+        qualification: json.qualification || INITIAL_DATA.qualification,
+        consultation_fee: json.consultation_fee || INITIAL_DATA.consultation_fee,
+        phone: json.phone || INITIAL_DATA.phone,
+        address: json.address || INITIAL_DATA.address,
+      };
       if (typeof window !== "undefined") {
         try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(json));
+          localStorage.setItem(CACHE_KEY, JSON.stringify(merged));
         } catch {}
       }
-      return json;
+      return merged;
     }
   } catch {}
   return INITIAL_DATA;
@@ -94,7 +113,11 @@ export function useClinicData(): ManagedClinicData {
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && typeof parsed === "object") {
-            setData(parsed);
+            setData({
+              ...INITIAL_DATA,
+              ...parsed,
+              doctor_name: normalizeDoctorName(parsed.doctor_name),
+            });
           }
         }
       }

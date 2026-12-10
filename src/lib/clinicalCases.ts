@@ -17,6 +17,8 @@ export interface CaseImage {
   stage: "before" | "after" | "procedure" | "progress";
   stageLabel: string;
   description: string;
+  width: number;
+  height: number;
   aspect?: string;
 }
 
@@ -62,6 +64,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Initial Standing Posture (Before)",
         stage: "before",
         stageLabel: "Before Treatment",
+        width: 576,
+        height: 1280,
         description:
           "Severe lateral trunk deviation to the right with prominent lumbar spinal curvature and pelvic tilt.",
       },
@@ -70,14 +74,18 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Standing Realignment (After)",
         stage: "after",
         stageLabel: "After Realignment",
+        width: 576,
+        height: 1280,
         description:
-          "Significant spinal straightening achieved — trunk is centered squarely over the pelvis with balanced shoulders.",
+          "Significant spinal straightening achieved; trunk is centered over the pelvis with balanced shoulders.",
       },
       {
         src: scoliosisLumbarPre,
         title: "Lumbar Curvature Pre-Assessment",
         stage: "progress",
         stageLabel: "Pre-Assessment",
+        width: 576,
+        height: 1280,
         description:
           "Oblique view capturing deep lumbar distortion and asymmetrical paraspinal muscle contraction.",
       },
@@ -86,6 +94,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Spinal Adjustment Session",
         stage: "procedure",
         stageLabel: "Doctor Therapy Session",
+        width: 576,
+        height: 1280,
         description:
           "Doctor administering targeted spinal mobilization and therapeutic pressure along affected vertebrae.",
       },
@@ -94,6 +104,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Lower Spine Decompression",
         stage: "procedure",
         stageLabel: "Lumbar Adjustment",
+        width: 576,
+        height: 1280,
         description:
           "Gentle non-invasive decompression technique restoring segmental lumbar mobility and reducing disc strain.",
       },
@@ -102,6 +114,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Flexibility & Rehab Forward Bend",
         stage: "progress",
         stageLabel: "Rehabilitation Assessment",
+        width: 576,
+        height: 1280,
         description:
           "Patient demonstrating restored forward spinal flexion and balanced paraspinal muscular symmetry on yoga mat.",
       },
@@ -133,14 +147,18 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Clinical 15-Day Before & After",
         stage: "after",
         stageLabel: "15-Day Direct Comparison",
+        width: 1280,
+        height: 1280,
         description:
-          "Left: Dark engorged spider veins before treatment. Right: Tremendous clearance and restoration of clear skin tone after 15 days of natural therapy.",
+          "Left: Dark engorged spider veins before treatment. Right: Visible fading and clearer skin tone after 15 days of natural therapy.",
       },
       {
         src: chronicVaricoseBilateral,
         title: "Chronic Bilateral Presentation",
         stage: "before",
         stageLabel: "Bilateral Clinical Case",
+        width: 576,
+        height: 1280,
         description:
           "Elderly patient with extensive bilateral reticular venous congestion undergoing the clinic's venous recovery protocol.",
       },
@@ -172,6 +190,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Bilateral Inward Inversion (CTEV)",
         stage: "before",
         stageLabel: "Clinical Presentation",
+        width: 720,
+        height: 1280,
         description:
           "Severe bilateral inward turning and inversion of both feet prior to manual therapy.",
       },
@@ -180,6 +200,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Doctor Mobilization Session",
         stage: "procedure",
         stageLabel: "Doctor Manual Therapy",
+        width: 720,
+        height: 1280,
         description:
           "Doctor performing precise neuromuscular alignment and ankle joint mobilization on the clinic bed.",
       },
@@ -211,6 +233,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Before & After Recovery",
         stage: "after",
         stageLabel: "Healing Progression",
+        width: 1280,
+        height: 1280,
         description:
           "Left: Acute trauma showing deep red ocular hemorrhage and dark cheek bruise. Right: Cleared sclera, healed cheek tissue, and restored natural appearance.",
       },
@@ -220,10 +244,10 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     id: "pediatric-strabismus-squint",
     category: "pediatric",
     categoryLabel: "Pediatric & Neuro",
-    title: "Pediatric Strabismus (Squint Eye) Holistic Coordination",
+    title: "Pediatric Strabismus (Squint Eye) Coordination",
     hindiTitle: "बच्चों में भेंगापन / आंखों का तिरछापन (Squint) प्राकृतिक उपचार",
     summary:
-      "Holistic non-surgical management of ocular muscular misalignment and squint through targeted acupressure, neuro-reflex therapy, and yogic eye coordination exercises (Trataka).",
+      "Non-surgical management of ocular muscular misalignment and squint through targeted acupressure, neuro-reflex therapy, and yogic eye coordination exercises (Trataka).",
     problem:
       "Ocular divergence / misaligned visual axes affecting binocular single vision and eye coordination in a young patient.",
     therapyApproach:
@@ -231,9 +255,9 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     resultsKey: [
       "Strengthened extraocular muscles naturally",
       "Enhanced binocular tracking and visual focus",
-      "Child-friendly holistic approach without surgery",
+      "Child-friendly non-surgical coordination protocol",
     ],
-    timeline: "Holistic Eye Muscle Care",
+    timeline: "Non-Surgical Eye Muscle Care",
     enquiryMessage:
       "Hello Sanidhya Naturopathy Center, I would like to consult the doctor regarding natural treatment for Squint / Strabismus.",
     images: [
@@ -242,6 +266,8 @@ export const CLINICAL_CASES: ClinicalCase[] = [
         title: "Strabismus Clinical Assessment",
         stage: "before",
         stageLabel: "Clinical Assessment",
+        width: 695,
+        height: 1280,
         description:
           "Pediatric patient presenting with ocular divergence being evaluated for naturopathic neuro-ocular therapy.",
       },

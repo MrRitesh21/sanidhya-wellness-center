@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { trackBookingSuccess } from "@/lib/analytics";
 import { submitLead, timeLabel } from "@/lib/leadCapture";
 import {
   submitAppointmentDirectlyToClinicX,
@@ -22,7 +23,7 @@ import {
   DEFAULT_DOCTOR,
 } from "@/lib/appointment";
 import { EASE, LeafSprig } from "./primitives";
-import { CLINIC_LOGO_SRC } from "./logoAsset";
+import { CLINIC_LOGO_HEIGHT, CLINIC_LOGO_SRC, CLINIC_LOGO_WIDTH } from "./logoAsset";
 import { cn } from "@/lib/utils";
 import {
   Dialog,
@@ -114,26 +115,19 @@ const popupSchema = z
 
 type PopupFormData = z.infer<typeof popupSchema>;
 
-function kolkataToday(): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: clinic.timezone,
-  }).format(new Date());
-}
-
 const inputCls =
   "mt-1 w-full rounded-xl border border-input bg-ivory/60 px-3.5 py-2 text-sm text-charcoal placeholder:text-muted-foreground/60 transition-colors focus:border-forest/40 focus:outline-none focus:ring-2 focus:ring-gold/40";
 const errorCls = "mt-0.5 text-xs font-medium text-destructive";
 const labelCls = "block text-[0.7rem] font-semibold uppercase tracking-wider text-forest";
 
 export function LeadCapturePopup() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [status, setStatus] = useState<"idle" | "submitting" | "ready">("idle");
   const [submitError, setSubmitError] = useState("");
   const [waLink, setWaLink] = useState("");
   const [submittedName, setSubmittedName] = useState("");
   const [submittedTime, setSubmittedTime] = useState("");
   const [tokenNumber, setTokenNumber] = useState("");
-  const [mounted, setMounted] = useState(false);
 
   const {
     register,
@@ -152,67 +146,15 @@ export function LeadCapturePopup() {
 
   const selectedConcern = watch("concern");
 
-  // Mount, Event Listener & Auto-triggers
+  // Listen for explicit modal open events without intrusive auto-popups
   useEffect(() => {
-    setMounted(true);
-
-    // Ensure ClinicX widget script is active for auto-connecting custom forms
-    if (typeof document !== "undefined" && !document.querySelector('script[src*="clinicx.digiwil.com/widget.js"]')) {
-      const script = document.createElement("script");
-      script.src = "https://clinicx.digiwil.com/widget.js";
-      script.setAttribute("data-clinic", "sanidhya-naturopathy-center");
-      script.setAttribute("data-mode", "none");
-      script.async = true;
-      document.body.appendChild(script);
-    }
-
-    // Direct programmatic trigger when visitor clicks "Book Appointment" anywhere
     const handleOpenModal = () => {
       setOpen(true);
     };
     window.addEventListener(OPEN_BOOKING_EVENT, handleOpenModal);
 
-    const isSuppressed = () => {
-      try {
-        if (typeof window === "undefined") return true;
-        if (localStorage.getItem(STORAGE_KEY_SUBMITTED) === "true") return true;
-        const dismissedAt = localStorage.getItem(STORAGE_KEY_DISMISSED);
-        if (dismissedAt) {
-          const elapsed = Date.now() - Number(dismissedAt);
-          if (elapsed < SNOOZE_DURATION_MS) return true;
-        }
-        return false;
-      } catch {
-        return false;
-      }
-    };
-
-    if (isSuppressed()) {
-      return () => {
-        window.removeEventListener(OPEN_BOOKING_EVENT, handleOpenModal);
-      };
-    }
-
-    // 1. Timer Trigger: 12 seconds
-    const timer = setTimeout(() => {
-      if (!isSuppressed()) {
-        setOpen(true);
-      }
-    }, 12000);
-
-    // 2. Desktop Exit Intent Trigger (mouse leaves viewport at top)
-    const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 12 && !isSuppressed()) {
-        setOpen(true);
-      }
-    };
-
-    document.addEventListener("mouseleave", handleMouseLeave);
-
     return () => {
       window.removeEventListener(OPEN_BOOKING_EVENT, handleOpenModal);
-      clearTimeout(timer);
-      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 
@@ -305,6 +247,11 @@ export function LeadCapturePopup() {
         `Preferred time: ${timeLabel(data.time)}`,
       ].filter(Boolean);
       setWaLink(whatsappLink(lines.join("\n")));
+      trackBookingSuccess({
+        mode: "quick_callback",
+        sourceLocation: typeof window !== "undefined" ? window.location.pathname : "/",
+        isOfflineFallback: !opdToken,
+      });
       setStatus("ready");
     } catch {
       setStatus("idle");
@@ -401,6 +348,8 @@ export function LeadCapturePopup() {
                     <img
                       src={CLINIC_LOGO_SRC}
                       alt=""
+                      width={CLINIC_LOGO_WIDTH}
+                      height={CLINIC_LOGO_HEIGHT}
                       aria-hidden="true"
                       className="h-5 w-auto object-contain"
                     />

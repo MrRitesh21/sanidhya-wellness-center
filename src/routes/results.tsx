@@ -2,139 +2,128 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Activity,
   ArrowRight,
-  Award,
-  CheckCircle2,
-  Clock,
   HeartPulse,
-  HelpCircle,
   MessageCircle,
   Phone,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
 } from "lucide-react";
-import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
-import { LeafSprig, Reveal, SectionHeading } from "@/components/site/primitives";
+import { clinic, whatsappLink } from "@/lib/clinic";
+import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import { SectionHeading } from "@/components/site/primitives";
 import { ClinicalCases } from "@/components/site/ClinicalCases";
-import { openBookingModal } from "@/lib/bookingModal";
 
 export const Route = createFileRoute("/results")({
-  head: () => ({
-    meta: [
-      {
-        title: "Clinical Results & Case Studies | Sanidhya Naturopathy Center Lucknow",
-      },
-      {
-        name: "description",
-        content:
-          "Explore authentic clinical results and photographic documentation of patient recoveries at Sanidhya Naturopathy Center, Jankipuram, Lucknow. Natural care for Scoliosis, Varicose Veins, Pediatric Clubfoot, Trauma, and Strabismus.",
-      },
-      {
-        name: "keywords",
-        content:
-          "Sanidhya clinical results, Scoliosis before after Lucknow, Varicose veins natural cure Lucknow, Pediatric clubfoot CTEV Lucknow, Strabismus squint eye therapy, Naturopathy results Lucknow",
-      },
-      {
-        property: "og:title",
-        content: "Clinical Results & Patient Transformations | Sanidhya Naturopathy Center",
-      },
-      {
-        property: "og:description",
-        content:
-          "Documented patient transformations treated with non-surgical naturopathy, spine adjustments, acupressure, and neuromuscular therapies in Jankipuram, Lucknow.",
-      },
-    ],
-  }),
+  loader: () => ({ origin: getRequestOrigin() }),
+  head: ({ loaderData }) => {
+    const origin = loaderData?.origin ?? "";
+    return buildPageMeta({
+      origin,
+      pathname: "/results",
+      title: "Clinical Results & Case Documentation | Sanidhya Naturopathy Center Lucknow",
+      description:
+        "Photographic clinical documentation from Sanidhya Naturopathy Center, Jankipuram, Lucknow covering scoliosis spine alignment, varicose veins, pediatric clubfoot, trauma recovery, and strabismus.",
+      keywords:
+        "Sanidhya clinical results, Scoliosis before after Lucknow, Varicose veins natural care Lucknow, Pediatric clubfoot CTEV Lucknow, Strabismus squint therapy",
+      schemas: [
+        buildBreadcrumbSchema(origin, [
+          { name: "Home", path: "/" },
+          { name: "Results", path: "/results" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Documented Clinical Cases at Sanidhya Naturopathy Center",
+          description:
+            "Before-and-after photographic clinical records treated with non-surgical naturopathy in Jankipuram, Lucknow.",
+        },
+      ],
+    });
+  },
   component: ResultsPage,
 });
 
 const CLINICAL_PILLARS = [
   {
     icon: Stethoscope,
-    title: "Physician-Supervised Care",
-    desc: "Every therapy protocol is personally evaluated, administered, and monitored by the qualified practitioner at Sanidhya Naturopathy Center.",
+    title: "Practitioner-supervised",
+    desc: "Every case was evaluated and treated directly by Dr. Kamal Kishore at our Jankipuram clinic.",
   },
   {
     icon: HeartPulse,
-    title: "100% Non-Surgical Modalities",
-    desc: "Achieving deep structural realignment and vascular recovery through acupressure, Sujok, gentle spinal traction, hydrotherapy, and corrective movement.",
+    title: "Non-surgical modalities",
+    desc: "Manual spinal alignment, acupressure, Sujok, hydrotherapy, and therapeutic exercise.",
   },
   {
     icon: ShieldCheck,
-    title: "Authentic Clinical Records",
-    desc: "Photographs represent real patients treated in our Lucknow clinic with informed patient consent. No cosmetic filters or artificial edits.",
+    title: "Unretouched clinic photos",
+    desc: "Photographs show real patients taken with informed consent without cosmetic edits.",
   },
   {
     icon: Activity,
-    title: "Root-Cause Resolution",
-    desc: "Focusing on neuromuscular balance, circulatory drainage, and visceral vitality rather than masking symptoms with temporary painkillers.",
+    title: "Functional recovery focus",
+    desc: "Protocols target posture, microcirculation, nerve mobility, and tissue healing.",
   },
 ];
 
 const RESULTS_FAQS = [
   {
-    q: "How soon do patients typically notice visible improvement?",
-    a: "Acute trauma and vascular cases often show dramatic improvement rapidly (such as our 15-day varicose vein transformation). Chronic musculoskeletal conditions like scoliosis or clubfoot progress steadily over structured in-clinic sessions and home exercises.",
+    q: "How soon do patients notice visible improvement?",
+    a: "Acute trauma and vascular cases can show rapid visible improvement, such as our documented 15-day spider vein case. Chronic musculoskeletal conditions like scoliosis or clubfoot progress gradually over structured clinic sessions and guided home exercises.",
   },
   {
-    q: "Can severe scoliosis or spinal tilt be corrected without surgery?",
-    a: "Yes. In functional and sciatic scoliosis, severe muscle spasm, facet joint fixation, and pelvic tilt pull the spine out of alignment. Through naturopathic spinal mobilization, Sujok reflex stimulation, and targeted rehabilitative asanas, the body naturally restores its vertical posture.",
+    q: "Can functional or sciatic scoliosis improve without surgery?",
+    a: "In functional and sciatic scoliosis, severe paraspinal muscle spasm and pelvic tilt pull the spine off its vertical axis. Manual spinal mobilization, Sujok reflex therapy, and corrective asanas help release spasm and restore posture.",
   },
   {
-    q: "Are these treatments safe for young children (e.g. Clubfoot / Strabismus)?",
-    a: "Completely safe. Pediatric treatments use gentle manual neuromuscular realignment, soft-tissue mobilization, and reflexology without violent force or surgical trauma, making it comforting and stress-free for the child.",
+    q: "Are pediatric therapies gentle for young children?",
+    a: "Yes. Pediatric protocols for clubfoot (CTEV) and strabismus use gentle passive joint mobilization, soft-tissue release, and reflexology without surgical trauma.",
   },
   {
-    q: "How can I get my case evaluated by the doctor?",
-    a: "You can book an in-person assessment at our Sector I Jankipuram clinic or reach out via WhatsApp with your medical reports and photographs for an initial conversation.",
+    q: "How do I get my case evaluated by Dr. Kamal Kishore?",
+    a: "Book an in-clinic OPD consultation on our booking page or contact the clinic on WhatsApp or +91 94150 26684 with your reports.",
   },
 ];
 
 function ResultsPage() {
   return (
-    <div className="bg-ivory pt-24 sm:pt-28">
-      {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-cream/80 via-ivory to-cream/40 py-16 sm:py-24 border-b border-beige/70">
-        <LeafSprig className="absolute -right-8 top-8 h-28 w-56 text-forest/[0.06] pointer-events-none" />
-        <LeafSprig className="absolute bottom-4 left-6 h-20 w-40 -scale-x-100 text-forest/[0.06] pointer-events-none" />
-        <div
-          aria-hidden="true"
-          className="absolute -right-24 top-0 h-96 w-96 rounded-full bg-sage-soft/45 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-beige/60 blur-3xl pointer-events-none"
-        />
+    <div className="pt-20 sm:pt-24">
+      <section className="border-b border-beige bg-cream py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
+            <Link to="/" className="hover:text-forest">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-forest">Results</span>
+          </nav>
 
-        <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-forest shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-gold-deep" />
-              Documented Clinical Transformations
-            </span>
-          </Reveal>
+          <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+                Clinical Case Documentation
+              </p>
+              <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
+                Documented patient{" "}
+                <span className="italic text-gold-deep">case records</span>
+              </h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Photographic records from Sanidhya Naturopathy Center, Jankipuram covering spine
+                alignment, vascular recovery, pediatric care, and tissue healing.
+              </p>
+            </div>
+          </div>
 
-          <Reveal delay={0.08} className="mt-6">
-            <h1 className="font-display text-4xl font-semibold leading-tight text-forest sm:text-5xl lg:text-6xl">
-              Proven Clinical Results &amp; <br />
-              <em className="italic text-gold-deep">Real Patient Transformations</em>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.14} className="mt-5">
-            <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Explore authentic cases treated by our doctor at Sanidhya Naturopathy Center, Jankipuram, Lucknow — restoring spinal alignment, vascular health, pediatric mobility, and tissue vitality without invasive surgery.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.2} className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/booking"
               preload="render"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-lift transition-all duration-300 hover:bg-forest-deep active:scale-[0.98]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
             >
-              Book Doctor Consultation
-              <ArrowRight className="h-4 w-4" />
+              <span>Book OPD Consultation</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href={whatsappLink(
@@ -142,106 +131,89 @@ function ResultsPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-50 px-6 text-sm font-semibold text-emerald-900 shadow-xs transition-colors hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-600" />
-              Chat with Doctor on WhatsApp
+              <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
+              <span>Discuss your reports on WhatsApp</span>
             </a>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Trust & Methodology Pillars */}
-      <section className="border-b border-beige bg-cream/50 py-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {CLINICAL_PILLARS.map((p, i) => {
+      <section className="border-b border-beige bg-ivory py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {CLINICAL_PILLARS.map((p) => {
               const Icon = p.icon;
               return (
-                <Reveal key={p.title} delay={i * 0.08}>
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-beige bg-white p-5 shadow-xs">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
-                      <Icon className="h-5 w-5 text-gold-deep" />
-                    </span>
-                    <div>
-                      <h3 className="font-semibold text-forest text-sm">{p.title}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
-                    </div>
+                <div key={p.title} className="flex items-start gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-forest">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-semibold text-forest">{p.title}</h2>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
                   </div>
-                </Reveal>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Main Clinical Cases Interactive Gallery */}
       <ClinicalCases />
 
-      {/* Clinical FAQs Section */}
-      <section className="bg-cream/40 py-20 sm:py-28 border-t border-beige">
+      <section className="border-t border-beige bg-cream py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <SectionHeading
-            eyebrow="Common Questions"
+            align="left"
+            eyebrow="Clinical Questions"
             title={
               <>
-                About Our <em className="italic text-gold-deep">Treatment Outcomes</em>
+                Questions about <span className="italic text-gold-deep">outcomes</span>
               </>
             }
-            description="Important clinical questions answered regarding recovery timeframes, safety protocols, and non-surgical care."
           />
 
-          <div className="mt-12 space-y-4">
-            {RESULTS_FAQS.map((faq, i) => (
-              <Reveal key={faq.q} delay={i * 0.08}>
-                <div className="rounded-3xl border border-beige bg-white p-6 sm:p-7 shadow-soft">
-                  <h3 className="font-display text-lg font-bold text-forest sm:text-xl flex items-start gap-2.5">
-                    <HelpCircle className="h-5 w-5 shrink-0 text-gold-deep mt-0.5" />
-                    {faq.q}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground pl-7.5">
-                    {faq.a}
-                  </p>
-                </div>
-              </Reveal>
+          <div className="mt-10 divide-y divide-beige border-y border-beige">
+            {RESULTS_FAQS.map((faq) => (
+              <div key={faq.q} className="py-6">
+                <h3 className="font-display text-xl font-semibold text-forest sm:text-2xl">
+                  {faq.q}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {faq.a}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Bottom Consultation CTA */}
-      <section className="bg-forest-deep py-20 text-ivory text-center relative overflow-hidden">
-        <LeafSprig className="absolute -left-8 top-10 h-24 w-48 text-ivory/10" />
-        <LeafSprig className="absolute bottom-6 right-6 h-20 w-40 -scale-x-100 text-ivory/10" />
-
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
-          <SectionHeading
-            tone="light"
-            eyebrow="Start Your Recovery"
-            title={
-              <>
-                Ready for a Personal <em className="italic text-gold">Doctor Consultation</em>?
-              </>
-            }
-            description="Discuss your condition, review past reports, and discover how our natural, non-surgical therapies can support your recovery."
-          />
-
-          <Reveal delay={0.12} className="mt-8 flex flex-wrap justify-center gap-4">
+      <section className="bg-forest py-20 text-ivory">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <h2 className="font-display text-3xl font-semibold text-ivory sm:text-4xl">
+            Schedule an in-person case evaluation
+          </h2>
+          <p className="mt-3 text-base text-ivory/85">
+            Bring your diagnostic reports to discuss non-surgical options with Dr. Kamal Kishore.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/booking"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gold px-8 text-sm font-semibold text-forest-deep shadow-lift transition-colors hover:bg-gold-deep hover:text-ivory active:scale-[0.98]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gold px-7 text-sm font-semibold text-forest-deep transition-colors hover:bg-ivory"
             >
-              Book Clinic Appointment
-              <ArrowRight className="h-4 w-4" />
+              <span>Book Clinic Appointment</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href={clinic.phoneHref}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ivory/20 bg-white/10 px-7 text-sm font-semibold text-ivory backdrop-blur-sm transition-colors hover:bg-white/20 active:scale-[0.98]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ivory/30 px-6 text-sm font-semibold text-ivory transition-colors hover:bg-ivory/10"
             >
-              <Phone className="h-4 w-4 text-gold" />
-              Call {clinic.phoneDisplay}
+              <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>Call {clinic.phoneDisplay}</span>
             </a>
-          </Reveal>
+          </div>
         </div>
       </section>
     </div>

@@ -123,162 +123,161 @@ export const services: ServiceItem[] = [
     id: "consultation",
     title: "Naturopathy Consultation",
     description:
-      "A calm, unhurried conversation about your health goals and the natural wellness approaches the centre can guide you through.",
+      "A private evaluation of your sleep, digestion, stress, and medical history to identify underlying lifestyle factors.",
     icon: "leaf",
   },
   {
     id: "wellness-guidance",
     title: "Natural Wellness Guidance",
     description:
-      "Everyday, practical guidance rooted in natural living — rest, routine and gentle habits that support your wellbeing.",
+      "Practical daily guidance rooted in natural living: sleep timing, hydration, sun exposure, and sustainable habits.",
     icon: "sprout",
   },
   {
     id: "lifestyle-counselling",
     title: "Lifestyle & Wellness Counselling",
     description:
-      "Support in understanding how daily choices shape how you feel, with suggestions tailored to your routine.",
+      "Structured support to understand how daily habits affect energy levels, with practical adjustments for your schedule.",
     icon: "heart",
   },
   {
     id: "yoga-relaxation",
     title: "Yoga & Relaxation Guidance",
     description:
-      "Gentle yoga and relaxation practices, introduced at a comfortable pace for your level of experience.",
+      "Gentle yoga postures and guided relaxation practices introduced at a comfortable pace for your physical capacity.",
     icon: "flower",
   },
   {
     id: "diet-nutrition",
     title: "Diet & Nutrition Guidance",
     description:
-      "Thoughtful dietary suggestions centred on fresh, seasonal and balanced eating that fits your lifestyle.",
+      "Seasonal nutritional planning built around fresh, easily digestible Satvik meals suited to everyday Indian kitchens.",
     icon: "salad",
   },
   {
     id: "stress-mindfulness",
     title: "Stress Management & Mindfulness",
     description:
-      "Simple mindfulness and breathing techniques to help you unwind and restore a sense of calm.",
+      "Focused breathing exercises and mindfulness routines to steady an overworked nervous system and improve rest.",
     icon: "wind",
   },
   {
     id: "holistic-planning",
-    title: "Holistic Wellness Planning",
+    title: "Integrated Care Planning",
     description:
-      "A personalised wellness plan that brings together diet, routine, movement and relaxation in one place.",
+      "A structured monthly care plan combining diet, daily routine, joint mobility, and relaxation in one clear schedule.",
     icon: "compass",
   },
   {
     id: "followups",
     title: "Follow-up Consultations",
     description:
-      "Ongoing check-ins to review how you're doing and adjust your wellness plan as your needs evolve.",
+      "Scheduled check-ins to review symptom changes, resolve practical hurdles, and adjust your care protocol.",
     icon: "calendar",
   },
-  // Newly integrated services from clinic brochures:
   {
     id: "hydrotherapy",
     title: "Hydrotherapy",
     description:
-      "Targeted water-based natural applications — hip baths, spinal sprays, and compresses designed to stimulate circulation and metabolic vitality.",
+      "Water-based applications including hip baths, spinal sprays, and cold-warm compresses to stimulate circulation and digestion.",
     icon: "droplets",
   },
   {
     id: "mud-therapy",
     title: "Mud Therapy",
     description:
-      "Therapeutic natural earth and clay applications that absorb excess body heat, cool inflammation, and soothe the skin and digestive tract.",
+      "Solar-prepared clay packs applied locally to cool metabolic heat, soothe acidity, and ease abdominal or joint discomfort.",
     icon: "layers",
   },
   {
     id: "steam-bath",
     title: "Steam Bath",
     description:
-      "Warm herbal and natural perspiration baths that release accumulated toxins, relax tense muscle groups, and invigorate skin pores.",
+      "Individual herbal steam chamber sessions designed to encourage perspiration, ease muscular stiffness, and clear congestion.",
     icon: "flame",
   },
   {
     id: "acupressure",
     title: "Acupressure",
     description:
-      "Gentle manual pressure on reflex meridian points to alleviate localized discomfort, release energy blockages, and promote neuromuscular balance.",
+      "Targeted manual pressure along meridian pathways to relieve cervical stiffness, lumbar pain, and localized muscular tension.",
     icon: "hand",
   },
   {
     id: "sujok",
     title: "Sujok Therapy",
     description:
-      "Oriental micro-reflex therapy utilizing responsive correspondence points on hands and feet to harmonize systemic organ functions.",
+      "Hand and foot correspondence therapy using gentle probes, micro-magnets, and seeds to support joint and nerve relief.",
     icon: "sparkles",
   },
   {
     id: "yoga-classes",
     title: "Regular Yoga Classes",
     description:
-      "Structured group and personal asana practice focusing on joint mobility, gentle spinal stretches, posture alignment, and steady stamina.",
+      "Guided daily asana sessions focused on joint mobility, spinal flexibility, posture alignment, and steady breathing.",
     icon: "sun",
   },
   {
     id: "yoga-nidra",
     title: "Yoga Nidra",
     description:
-      "Guided conscious yogic relaxation that systematically unwinds deep physical, emotional, and mental tensions to restore profound rest.",
+      "Guided conscious relaxation that systematically releases muscular and mental tension to support restorative sleep.",
     icon: "moon",
   },
   {
     id: "meditation",
     title: "Meditation & Breathwork",
     description:
-      "Mindful stillness practices and rhythmic Pranayama designed to clear cognitive clutter, enhance attention, and stabilize emotional balance.",
+      "Classical Pranayama and quiet stillness practices designed to steady respiration, lower mental fatigue, and improve focus.",
     icon: "brain",
   },
   {
     id: "reiki-healing",
     title: "Reiki Healing",
     description:
-      "Gentle, non-invasive bio-field energy harmonization that channels universal life force to dissolve stress, harmonize chakras, and aid recovery.",
+      "Non-invasive energy sessions aimed at easing emotional strain, quietening the nervous system, and supporting recovery.",
     icon: "sparkles",
   },
   {
     id: "reiki-training",
     title: "Reiki Training (Level I & II)",
     description:
-      "Comprehensive certification courses covering traditional attunements, self-healing techniques, hand placements, and practitioner protocols.",
+      "Certified Level I and Level II Usui Reiki training covering traditional attunements, hand positions, and practice protocols.",
     icon: "award",
   },
   {
     id: "past-life-regression",
     title: "Past Life Regression",
     description:
-      "Deeply guided meditative introspection exploring subconscious impressions to gain emotional clarity, resolve deep-seated patterns, and find inner peace.",
+      "Guided meditative sessions exploring subconscious patterns to address persistent fears and gain emotional clarity.",
     icon: "history",
   },
   {
     id: "srt",
     title: "S.R.T. (Spiritual Response Therapy)",
     description:
-      "A systematic spiritual research and energy-clearing modality designed to release recurring subconscious blocks and discordant emotional patterns.",
+      "Structured consultation sessions using chart-guided inquiry to identify and release recurring emotional blocks.",
     icon: "shield",
   },
   {
     id: "spiritual-therapy",
     title: "Spiritual Therapy",
     description:
-      "Holistic soul-level counselling fostering deeper self-awareness, emotional grounding, harmonious purpose, and inner tranquility.",
+      "Contemplative counselling focused on emotional grounding, personal clarity, and steadier everyday perspective.",
     icon: "heart-handshake",
   },
   {
     id: "mental-wellbeing",
     title: "Mental Wellbeing Consultation",
     description:
-      "A confidential, supportive space exploring anxiety, mental fatigue, and emotional burnout through natural lifestyle coping approaches.",
+      "Confidential consultations addressing anxiety, fatigue, and burnout through practical sleep and lifestyle adjustments.",
     icon: "smile",
   },
   {
     id: "stress-management",
     title: "Stress Management Guidance",
     description:
-      "Personalized daily protocols combining breathing, restorative evening habits, and relaxation techniques to mitigate chronic stress.",
+      "Practical protocols combining brief workplace breathing routines, evening wind-down habits, and sleep hygiene.",
     icon: "wind",
   },
 ];

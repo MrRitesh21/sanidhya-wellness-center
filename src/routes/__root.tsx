@@ -9,31 +9,58 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { LeadCapturePopup } from "@/components/site/LeadCapturePopup";
 import { FloatingContactButtons } from "@/components/site/FloatingContactButtons";
 import { CLINIC_LOGO_SRC } from "@/components/site/logoAsset";
+import { trackDirectionsClick, trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+import { OPEN_BOOKING_EVENT } from "@/lib/bookingModal";
+import {
+  buildClinicSchema,
+  buildWebSiteSchema,
+  getRequestOrigin,
+  OG_IMAGE_PATH,
+  resolveAbsoluteUrl,
+} from "@/lib/seo";
+
+const LeadCapturePopup = lazy(() =>
+  import("@/components/site/LeadCapturePopup").then((m) => ({ default: m.LeadCapturePopup })),
+);
+
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap";
+
+const GA_MEASUREMENT_ID = import.meta.env["VITE_GA_MEASUREMENT_ID"]?.trim() || "";
+const GSC_VERIFICATION = import.meta.env["VITE_GSC_VERIFICATION"]?.trim() || "";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-24">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+          Error 404
         </p>
-        <div className="mt-6">
+        <h1 className="mt-3 font-display text-5xl font-semibold text-forest">Page not found</h1>
+        <p className="mt-3 text-base text-muted-foreground">
+          This page has moved or is unavailable. View our services, clinic hours, or book an
+          appointment below.
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
           >
-            Go home
+            Go to Home
+          </Link>
+          <Link
+            to="/booking"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-cream"
+          >
+            Book OPD Appointment
           </Link>
         </div>
       </div>
@@ -49,27 +76,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[70vh] items-center justify-center bg-ivory px-4 py-24">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="font-display text-3xl font-semibold text-forest">This page did not load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          An unexpected error occurred. Try reloading the page or returning home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-forest/20 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-cream"
           >
             Go home
           </a>
@@ -80,119 +106,77 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
-      {
-        name: "description",
-        content:
-          "Find Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow. View location, opening hours, contact details, and appointment enquiry options.",
-      },
-      {
-        name: "keywords",
-        content:
-          "Naturopathy center in Jankipuram Lucknow, Natural wellness clinic in Jankipuram, Naturopathy clinic in Lucknow, Holistic wellness consultation in Lucknow",
-      },
-      { property: "og:title", content: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
-      {
-        property: "og:description",
-        content:
-          "Find Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow. View location, opening hours, contact details, and appointment enquiry options.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "en_IN" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
-      {
-        name: "twitter:description",
-        content:
-          "Find Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow. View location, opening hours, contact details, and appointment enquiry options.",
-      },
-    ],
-    links: [
-      {
-        rel: "preconnect",
-        href: "https://fonts.googleapis.com",
-      },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      {
-        rel: "icon",
-        href: CLINIC_LOGO_SRC,
-        type: "image/png",
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "MedicalBusiness",
-          name: "Sanidhya Naturopathy Center",
-          alternateName: ["Sanidhya Naturopathy Centre", "Sanidhya Naturopathy Center Jankipuram"],
-          description:
-            "Sanidhya Naturopathy Center is a naturopathy centre in Sector I, Jankipuram, Lucknow offering natural wellness consultations and traditional therapies including hydrotherapy, mud therapy, herbal steam bath, acupressure, sujok, yoga and Reiki training.",
-          telephone: "+919415026684",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony",
-            addressLocality: "Jankipuram, Lucknow",
-            addressRegion: "Uttar Pradesh",
-            postalCode: "226021",
-            addressCountry: "IN",
-          },
-          areaServed: [
-            { "@type": "Place", name: "Jankipuram, Lucknow" },
-            { "@type": "City", name: "Lucknow" },
-          ],
-          hasMap: "https://www.google.com/maps/place/?q=place_id:ChIJJ80omK1XmTkRSp7MzWn02MU",
-          sameAs: [
-            "https://www.google.com/maps/place/?q=place_id:ChIJJ80omK1XmTkRSp7MzWn02MU",
-            "https://search.google.com/local/reviews?placeid=ChIJJ80omK1XmTkRSp7MzWn02MU",
-          ],
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.7",
-            reviewCount: "48",
-            bestRating: "5",
-          },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-              opens: "10:00",
-              closes: "21:30",
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Sunday"],
-              opens: "10:00",
-              closes: "14:00",
-            },
-          ],
-        }),
-      },
-      {
-        src: "https://clinicx.digiwil.com/widget.js",
-        async: true,
-        "data-clinic": "sanidhya-naturopathy-center",
-        "data-mode": "none",
-      },
-    ],
-  }),
+  loader: () => ({ origin: getRequestOrigin() }),
+  head: ({ loaderData }) => {
+    const origin = loaderData?.origin ?? "";
+    const ogImage = resolveAbsoluteUrl(origin, OG_IMAGE_PATH);
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+        { name: "theme-color", content: "#FAF8F1" },
+        { title: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
+        {
+          name: "description",
+          content:
+            "Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow. Natural wellness consultations with Dr. Kamal Kishore, hydrotherapy, mud therapy, steam bath, acupressure, Sujok, yoga, and Reiki.",
+        },
+        ...(GSC_VERIFICATION
+          ? [{ name: "google-site-verification", content: GSC_VERIFICATION }]
+          : []),
+        { property: "og:site_name", content: "Sanidhya Naturopathy Center" },
+        { property: "og:title", content: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
+        {
+          property: "og:description",
+          content:
+            "Natural wellness consultations with Dr. Kamal Kishore in Sector I, Jankipuram, Lucknow. View clinic hours, therapies, and OPD token booking.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:locale", content: "en_IN" },
+        { property: "og:image", content: ogImage },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
+        {
+          name: "twitter:description",
+          content:
+            "Natural wellness consultations with Dr. Kamal Kishore in Sector I, Jankipuram, Lucknow.",
+        },
+        { name: "twitter:image", content: ogImage },
+      ],
+      links: [
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.ico", sizes: "any" },
+        { rel: "icon", href: "/sanidhya-logo.png", type: "image/png" },
+        { rel: "apple-touch-icon", href: "/sanidhya-logo.png" },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(buildClinicSchema(origin)),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(buildWebSiteSchema(origin)),
+        },
+        ...(GA_MEASUREMENT_ID
+          ? [
+              {
+                src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`,
+                async: true,
+              },
+              {
+                children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(GA_MEASUREMENT_ID)});`,
+              },
+            ]
+          : []),
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -204,6 +188,15 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en-IN">
       <head>
         <HeadContent />
+        <link rel="preload" as="style" href={GOOGLE_FONTS_HREF} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(GOOGLE_FONTS_HREF)};document.head.appendChild(l);`,
+          }}
+        />
+        <noscript>
+          <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+        </noscript>
       </head>
       <body>
         {children}
@@ -224,26 +217,62 @@ function TopProgressBar() {
     <div
       role="progressbar"
       aria-label="Loading page"
-      className="fixed left-0 top-0 z-[9999] h-1 w-full overflow-hidden bg-forest/20 pointer-events-none"
+      className="fixed left-0 top-0 z-[9999] h-0.5 w-full overflow-hidden bg-forest/15 pointer-events-none"
     >
-      <div className="h-full w-full bg-gradient-to-r from-gold via-emerald-400 to-gold animate-pulse" />
+      <div className="h-full w-full bg-forest animate-pulse" />
     </div>
   );
 }
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [mountModal, setMountModal] = useState(false);
+
+  // Lazy-mount quick-callback modal & track call/WhatsApp/directions conversions
+  useEffect(() => {
+    const onOpen = () => setMountModal(true);
+    const onDocumentClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      const loc = window.location.pathname || "/";
+      if (href.startsWith("tel:")) {
+        trackPhoneClick(loc);
+      } else if (href.includes("wa.me/") || href.includes("api.whatsapp.com")) {
+        trackWhatsAppClick(loc);
+      } else if (href.includes("google.com/maps")) {
+        trackDirectionsClick(loc);
+      }
+    };
+    window.addEventListener(OPEN_BOOKING_EVENT, onOpen);
+    document.addEventListener("click", onDocumentClick, { capture: true });
+    return () => {
+      window.removeEventListener(OPEN_BOOKING_EVENT, onOpen);
+      document.removeEventListener("click", onDocumentClick, { capture: true });
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       <TopProgressBar />
       <div className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal antialiased selection:bg-sage-soft selection:text-forest pb-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] sm:pb-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ivory focus:shadow-md"
+        >
+          Skip to main content
+        </a>
         <Header />
         <main id="main-content" className="flex-1">
           <Outlet />
         </main>
         <Footer />
-        <LeadCapturePopup />
+        {mountModal && (
+          <Suspense fallback={null}>
+            <LeadCapturePopup />
+          </Suspense>
+        )}
         <FloatingContactButtons />
       </div>
     </QueryClientProvider>

@@ -4,17 +4,13 @@ export const BOOKING_CLINIC_SLUG = "sanidhya-naturopathy-center";
 export const APPOINTMENT_BOOKING_ENDPOINT = "https://clinicx.digiwil.com/api/public/submit-booking";
 
 export const DEFAULT_DOCTOR = {
-  name: "Dr. Kamal",
-  title: "Lead Naturopath & General Physician",
-  qualifications: "B.A.M.S, N.D. (Diploma in Naturopathy)",
-  specialty: "General Physician & Naturopathy Specialist",
-  experience: "15+ Years Clinical Practice",
+  name: "Dr. Kamal Kishore",
+  title: "Lead Practitioner",
+  qualifications: "BNYS / BAMS, MD (Naturopathy & Holistic Medicine)",
+  specialty: "Naturopathy & Holistic Medicine",
   consultationFee: 600,
   feeDisplay: "₹600",
-  feeSubtitle: "Standard Consultation",
-  registrationNo: "UP-AY-49102",
-  rating: "4.9",
-  reviewsCount: "1,200+ Consultations",
+  feeSubtitle: "Pay at Clinic",
   avatarUrl: "",
 } as const;
 
@@ -106,7 +102,7 @@ export function parseSlotTimeToMinutes(timeStr: string): number | null {
   if (normalized === "evening") return 21 * 60 + 30; // 9:30 PM (end of evening shift)
 
   const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-  if (!match) return null;
+  if (!match || !match[1] || !match[2] || !match[3]) return null;
   let hours = parseInt(match[1], 10);
   const minutes = parseInt(match[2], 10);
   const period = match[3].toUpperCase();
