@@ -13,18 +13,20 @@ import {
 } from "lucide-react";
 import { CLINICAL_CASES, type CaseImage, type ClinicalCase } from "@/lib/clinicalCases";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { CASES_HI, useLanguage } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "./primitives";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_TABS = [
-  { id: "all", label: "All Cases" },
-  { id: "spine", label: "Spine & Scoliosis" },
-  { id: "veins", label: "Varicose Veins" },
-  { id: "pediatric", label: "Pediatric & Clubfoot" },
-  { id: "trauma", label: "Trauma & Recovery" },
+  { id: "all", labelEn: "All Cases", labelHi: "सभी मामले" },
+  { id: "spine", labelEn: "Spine & Scoliosis", labelHi: "रीढ़ व स्कोलियोसिस" },
+  { id: "veins", labelEn: "Varicose Veins", labelHi: "वेरिकोज़ वेंस" },
+  { id: "pediatric", labelEn: "Pediatric & Clubfoot", labelHi: "बाल अस्थि देखभाल" },
+  { id: "trauma", labelEn: "Trauma & Recovery", labelHi: "चोट व सूजन रिकवरी" },
 ] as const;
 
 export function ClinicalCases({ compact = false }: { compact?: boolean }) {
+  const { pick, isHindi } = useLanguage();
   const [activeTab, setActiveTab] = useState<string>("all");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(CLINICAL_CASES[0]?.id ?? "");
   const [activeImageIndex, setActiveImageIndex] = useState<Record<string, number>>({});
@@ -55,21 +57,29 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             align="left"
-            eyebrow="Clinical Documentation"
+            eyebrow={pick("Clinical Documentation", "क्लिनिकल केस रिकॉर्ड")}
             title={
               <>
-                Patient cases treated at{" "}
-                <span className="italic text-gold-deep">Sanidhya</span>
+                {pick("Patient cases treated at", "रोगियों के उपचार परिणाम —")}{" "}
+                <span className="italic text-gold-deep">{pick("Sanidhya", "सानिध्य")}</span>
               </>
             }
-            description="Photographic case records from Jankipuram, Lucknow using non-surgical spinal alignment, acupressure, Sujok, hydrotherapy, and corrective movement."
+            description={pick(
+              "Photographic case records from Jankipuram, Lucknow using non-surgical spinal alignment, acupressure, Sujok, hydrotherapy, and corrective movement.",
+              "जानकीपुरम, लखनऊ में बिना सर्जरी स्पाइन अलाइनमेंट, एक्यूप्रेशर, सुजोक व जल चिकित्सा द्वारा उपचारित मामलों का विवरण।",
+            )}
           />
           {compact && (
             <Link
               to="/results"
               className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-forest/25 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-cream lg:self-auto"
             >
-              <span>View all {CLINICAL_CASES.length} case records</span>
+              <span>
+                {pick(
+                  `View all ${CLINICAL_CASES.length} case records`,
+                  `सभी ${CLINICAL_CASES.length} केस रिकॉर्ड देखें`,
+                )}
+              </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}
@@ -98,7 +108,7 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                       : "border border-beige bg-white text-forest hover:bg-cream",
                   )}
                 >
-                  {item.categoryLabel}
+                  {pick(item.categoryLabel, CASES_HI[item.id]?.categoryLabel || item.categoryLabel)}
                 </button>
               );
             })}
@@ -125,7 +135,7 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                       : "border border-beige bg-white text-forest hover:bg-cream",
                   )}
                 >
-                  {tab.label}
+                  {pick(tab.labelEn, tab.labelHi)}
                 </button>
               );
             })}
@@ -137,6 +147,7 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
           {filteredCases.map((caseItem) => {
             const currentImg = getCurrentImage(caseItem);
             const currentIdx = activeImageIndex[caseItem.id] ?? 0;
+            const hiCase = CASES_HI[caseItem.id];
 
             return (
               <Reveal key={caseItem.id}>
@@ -209,23 +220,23 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                       <div>
                         <div className="flex flex-wrap items-center gap-3 text-xs">
                           <span className="rounded-full bg-sage-soft px-3 py-1 font-semibold text-forest">
-                            {caseItem.categoryLabel}
+                            {pick(caseItem.categoryLabel, hiCase?.categoryLabel || caseItem.categoryLabel)}
                           </span>
                           <span className="inline-flex items-center gap-1 font-medium text-gold-deep">
                             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                            {caseItem.timeline}
+                            {pick(caseItem.timeline, hiCase?.timeline || caseItem.timeline)}
                           </span>
                         </div>
 
                         <h3 className="mt-3 font-display text-2xl font-semibold leading-snug text-forest sm:text-3xl">
-                          {caseItem.title}
+                          {isHindi ? caseItem.hindiTitle : caseItem.title}
                         </h3>
                         <p className="mt-1 text-sm font-medium text-muted-foreground">
-                          {caseItem.hindiTitle}
+                          {isHindi ? caseItem.title : caseItem.hindiTitle}
                         </p>
 
                         <p className="mt-4 text-sm leading-relaxed text-charcoal/90 sm:text-base">
-                          {caseItem.summary}
+                          {pick(caseItem.summary, hiCase?.summary || caseItem.summary)}
                         </p>
 
                         <dl className="mt-6 space-y-4 border-y border-beige py-5">
@@ -250,10 +261,10 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
 
                         <div className="mt-5">
                           <h4 className="text-xs font-semibold uppercase tracking-wider text-forest">
-                            Observed Outcomes
+                            {pick("Observed Outcomes", "मुख्य परिणाम")}
                           </h4>
                           <ul className="mt-2.5 space-y-2">
-                            {caseItem.resultsKey.map((result) => (
+                            {(isHindi && hiCase ? hiCase.resultsKey : caseItem.resultsKey).map((result) => (
                               <li
                                 key={result}
                                 className="flex items-start gap-2 text-sm text-charcoal"
@@ -275,7 +286,7 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                           search={{ reason: caseItem.title }}
                           className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
                         >
-                          <span>Book Consultation</span>
+                          <span>{pick("Book Consultation", "परामर्श बुक करें")}</span>
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                         <a
@@ -285,7 +296,7 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                           className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-ivory px-5 text-sm font-semibold text-forest transition-colors hover:bg-cream"
                         >
                           <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
-                          <span>Enquire on WhatsApp</span>
+                          <span>{pick("Enquire on WhatsApp", "व्हाट्सएप पर पूछें")}</span>
                         </a>
                       </div>
                     </div>

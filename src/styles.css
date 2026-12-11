@@ -53,8 +53,8 @@
   --color-gold-deep: var(--gold-deep);
   --color-charcoal: var(--charcoal);
 
-  --font-display: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
-  --font-sans: "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant Fallback", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Manrope", "Manrope Fallback", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-soft: 0 10px 40px -12px oklch(0.3361 0.0479 174 / 0.14);
   --shadow-lift: 0 24px 60px -20px oklch(0.3361 0.0479 174 / 0.28);
@@ -154,8 +154,8 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
-    /* Keeps hash anchors clear of the fixed capsule header */
-    scroll-padding-top: 6.25rem;
+    /* Keeps hash anchors clear of the fixed top bar */
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -209,11 +209,19 @@
 }
 
 .hero-image-settle {
-  animation: heroImageSettle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroImageSettle 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-text-settle {
-  animation: heroTextRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroTextRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-settle,
+  .hero-text-settle {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* Hide scrollbars completely across all browsers while retaining scroll functionality */

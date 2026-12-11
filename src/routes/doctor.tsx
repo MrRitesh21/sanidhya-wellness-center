@@ -3,10 +3,11 @@ import { ArrowRight, HeartHandshake, Leaf, MessageCircle, Phone, ShieldCheck } f
 import practitionerPortrait from "@/assets/clinic-practitioner-portrait.webp";
 import practitionerPortraitMobile from "@/assets/clinic-practitioner-portrait-mobile.webp";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { useClinicData } from "@/lib/clinicSync";
 import { DEFAULT_DOCTOR } from "@/lib/appointment";
 import { buildBreadcrumbSchema, buildPageMeta, buildPhysicianSchema, getRequestOrigin } from "@/lib/seo";
-import { Reveal } from "@/components/site/primitives";
+import { ParallaxFrame, Reveal } from "@/components/site/primitives";
 
 const PAGE_TITLE = "Dr. Kamal Kishore | Naturopathy Specialist in Jankipuram, Lucknow";
 const PAGE_DESCRIPTION =
@@ -62,6 +63,7 @@ const CARE_PRACTICES = [
 ];
 
 function DoctorPage() {
+  const { pick } = useLanguage();
   const managedClinic = useClinicData();
   const doctorName = managedClinic.doctor_name || DEFAULT_DOCTOR.name;
   const specialty = managedClinic.specialization || DEFAULT_DOCTOR.specialty;
@@ -74,16 +76,16 @@ function DoctorPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Doctor</span>
+            <span className="text-forest">{pick("Doctor", "चिकित्सक")}</span>
           </nav>
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="order-2 lg:order-1 lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                Lead Practitioner · {specialty}
+                {pick(`Lead Practitioner · ${specialty}`, `प्रमुख चिकित्सक · प्राकृतिक चिकित्सा`)}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
                 {doctorName}
@@ -91,29 +93,34 @@ function DoctorPage() {
               <p className="mt-2 text-sm font-medium text-muted-foreground">{qualification}</p>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/90 sm:text-lg">
-                At Sanidhya Naturopathy Center in Sector I, Jankipuram, consultations run 45 to 60
-                minutes so your reports, posture, digestion, and daily habits are evaluated before
-                starting any therapy.
+                {pick(
+                  "At Sanidhya Naturopathy Center in Sector I, Jankipuram, consultations run 45 to 60 minutes so your reports, posture, digestion, and daily habits are evaluated before starting any therapy.",
+                  "सानिध्य नैचुरोपैथी सेंटर, सेक्टर I जानकीपुरम में प्रत्येक परामर्श 45 से 60 मिनट का होता है ताकि किसी भी थैरेपी से पहले आपकी रिपोर्ट, पोस्चर, पाचन और दिनचर्या को भली-भांति समझा जा सके।",
+                )}
               </p>
 
               <dl className="mt-8 grid max-w-lg grid-cols-2 gap-6 border-y border-beige py-5">
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    OPD Consultation Fee
+                    {pick("OPD Consultation Fee", "OPD परामर्श शुल्क")}
                   </dt>
                   <dd className="mt-1 font-display text-3xl font-semibold text-forest tabular-nums">
                     ₹{fee}
                   </dd>
-                  <dd className="text-xs text-muted-foreground">Paid at clinic</dd>
+                  <dd className="text-xs text-muted-foreground">
+                    {pick("Paid at clinic", "क्लिनिक पर देय")}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Consultation Mode
+                    {pick("Consultation Mode", "परामर्श माध्यम")}
                   </dt>
                   <dd className="mt-1 font-display text-3xl font-semibold text-forest">
-                    In-Clinic &amp; Video
+                    {pick("In-Clinic & Video", "क्लिनिक व वीडियो")}
                   </dd>
-                  <dd className="text-xs text-muted-foreground">Instant digital OPD token</dd>
+                  <dd className="text-xs text-muted-foreground">
+                    {pick("Instant digital OPD token", "तुरंत डिजिटल OPD टोकन")}
+                  </dd>
                 </div>
               </dl>
 
@@ -123,7 +130,7 @@ function DoctorPage() {
                   preload="render"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
                 >
-                  <span>Book OPD Appointment</span>
+                  <span>{pick("Book OPD Appointment", "OPD अपॉइंटमेंट बुक करें")}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
@@ -131,7 +138,7 @@ function DoctorPage() {
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-cream"
                 >
                   <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                  <span>Call {clinic.phoneDisplay}</span>
+                  <span>{pick(`Call ${clinic.phoneDisplay}`, `कॉल ${clinic.phoneDisplay}`)}</span>
                 </a>
                 <a
                   href={whatsappLink(
@@ -152,7 +159,7 @@ function DoctorPage() {
             </div>
 
             <div className="order-1 lg:order-2 lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-beige bg-cream">
+              <ParallaxFrame range={22} className="rounded-2xl border border-beige bg-cream">
                 <img
                   src={practitionerPortrait}
                   srcSet={`${practitionerPortraitMobile} 480w, ${practitionerPortrait} 720w`}
@@ -165,7 +172,7 @@ function DoctorPage() {
                   decoding="sync"
                   className="aspect-square w-full object-cover object-center"
                 />
-              </div>
+              </ParallaxFrame>
               <p className="mt-3 text-xs font-medium text-muted-foreground">
                 Sanidhya Naturopathy Center · H-D/98, Sector I Main Road, Jankipuram, Lucknow
               </p>
@@ -185,7 +192,7 @@ function DoctorPage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-8 border-t border-beige pt-8 sm:grid-cols-3">
+          <Reveal delay={0.08} className="mt-10 grid gap-8 border-t border-beige pt-8 sm:grid-cols-3">
             {CARE_PRACTICES.map(({ icon: Icon, title, description }) => (
               <div key={title}>
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sage-soft text-forest">
@@ -195,7 +202,7 @@ function DoctorPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

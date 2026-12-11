@@ -11,35 +11,56 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
+import { NAV_LABELS_HI, useLanguage } from "@/lib/i18n";
 import { Logo } from "./Header";
 import { EASE } from "./primitives";
 
 const FOOTER_THERAPIES = [
-  "Naturopathy Consultation",
-  "Hydrotherapy",
-  "Mud Therapy",
-  "Herbal Steam Bath",
-  "Acupressure & Sujok",
-  "Regular Yoga & Yoga Nidra",
-  "Diet & Lifestyle Guidance",
-  "Usui Reiki Level I & II Courses",
+  {
+    en: "Naturopathy Consultation",
+    hi: "प्राकृतिक चिकित्सा परामर्श",
+    to: "/doctor" as const,
+  },
+  {
+    en: "Hydrotherapy & Mud Therapy",
+    hi: "जल व मिट्टी चिकित्सा",
+    to: "/treatments/hydrotherapy-mud-therapy" as const,
+  },
+  {
+    en: "Acupressure & Sujok Therapy",
+    hi: "एक्यूप्रेशर व सुजोक थैरेपी",
+    to: "/treatments/acupressure-sujok-lucknow" as const,
+  },
+  {
+    en: "Herbal Steam Bath",
+    hi: "हर्बल स्टीम बाथ",
+    to: "/treatments/hydrotherapy-mud-therapy" as const,
+  },
+  {
+    en: "Diet & Lifestyle Guidance",
+    hi: "आहार व दिनचर्या मार्गदर्शन",
+    to: "/treatments/gut-metabolic-care" as const,
+  },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const { pick } = useLanguage();
 
   return (
     <>
-      <footer className="bg-forest-deep text-ivory border-t border-ivory/10">
+      <footer data-nosnippet="" className="bg-forest-deep text-ivory border-t border-ivory/10">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Column 1: Clinic Identity & Verified NAP */}
             <div className="lg:col-span-5">
               <Logo tone="light" />
               <p className="mt-5 max-w-md text-sm leading-relaxed text-ivory/80">
-                Naturopathy consultations, hydrotherapy, mud therapy, steam baths, acupressure,
-                Sujok, yoga, and Reiki courses in Jankipuram, Lucknow.
+                {pick(
+                  "Naturopathy consultations, hydrotherapy, mud therapy, steam baths, acupressure, Sujok, yoga, and Reiki courses in Jankipuram, Lucknow.",
+                  "जानकीपुरम, लखनऊ में प्राकृतिक चिकित्सा परामर्श, जल व मिट्टी चिकित्सा, हर्बल स्टीम बाथ, एक्यूप्रेशर, सुजोक, योग व रेकी प्रशिक्षण।",
+                )}
               </p>
 
               <div className="mt-6 space-y-3 text-sm text-ivory/85">
@@ -60,7 +81,7 @@ export function Footer() {
                   className="flex items-center gap-3 font-medium text-ivory/90 transition-colors hover:text-gold"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                  <span>WhatsApp Clinic Desk</span>
+                  <span>{pick("WhatsApp Clinic Desk", "व्हाट्सएप क्लिनिक डेस्क")}</span>
                 </a>
 
                 <div className="flex items-start gap-3 text-xs leading-relaxed text-ivory/80">
@@ -70,48 +91,55 @@ export function Footer() {
 
                 <div className="flex items-center gap-3 text-xs text-ivory/80">
                   <Accessibility className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-                  <span>{clinic.accessibility}</span>
+                  <span>
+                    {pick(
+                      clinic.accessibility,
+                      "आगंतुकों के लिए व्हीलचेयर-सुलभ भूतल प्रवेश और पार्किंग उपलब्ध है।",
+                    )}
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* Column 2: Site Links */}
             <div className="sm:col-span-4 lg:col-span-2">
-              <h3 className="font-display text-lg font-semibold text-ivory">Pages</h3>
+              <h3 className="font-display text-lg font-semibold text-ivory">
+                {pick("Pages", "मुख्य पृष्ठ")}
+              </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-ivory/80">
                 <li>
                   <Link to="/" className="transition-colors hover:text-gold">
-                    Home
+                    {pick("Home", NAV_LABELS_HI["/"])}
                   </Link>
                 </li>
                 <li>
                   <Link to="/about" className="transition-colors hover:text-gold">
-                    About the Centre
+                    {pick("About the Centre", NAV_LABELS_HI["/about"])}
                   </Link>
                 </li>
                 <li>
                   <Link to="/doctor" className="transition-colors hover:text-gold">
-                    Dr. Kamal Kishore
+                    {pick("Dr. Kamal Kishore", NAV_LABELS_HI["/doctor"])}
                   </Link>
                 </li>
                 <li>
                   <Link to="/services" className="transition-colors hover:text-gold">
-                    Services &amp; Therapies
+                    {pick("Services & Therapies", NAV_LABELS_HI["/services"])}
                   </Link>
                 </li>
                 <li>
                   <Link to="/results" className="transition-colors hover:text-gold">
-                    Clinical Results
+                    {pick("Clinical Results", NAV_LABELS_HI["/results"])}
                   </Link>
                 </li>
                 <li>
                   <Link to="/contact" className="transition-colors hover:text-gold">
-                    Contact &amp; Map
+                    {pick("Contact & Map", NAV_LABELS_HI["/contact"])}
                   </Link>
                 </li>
                 <li>
                   <Link to="/lucknow" className="transition-colors hover:text-gold">
-                    Lucknow Areas &amp; Directions
+                    {pick("Lucknow Areas & Directions", "लखनऊ के प्रमुख क्षेत्र")}
                   </Link>
                 </li>
                 <li>
@@ -119,7 +147,7 @@ export function Footer() {
                     to="/booking"
                     className="font-semibold text-gold transition-colors hover:text-ivory"
                   >
-                    Book OPD Appointment
+                    {pick("Book OPD Appointment", "OPD अपॉइंटमेंट बुक करें")}
                   </Link>
                 </li>
               </ul>
@@ -127,27 +155,29 @@ export function Footer() {
 
             {/* Column 3: Core Modalities */}
             <div className="sm:col-span-4 lg:col-span-2">
-              <h3 className="font-display text-lg font-semibold text-ivory">Treatments</h3>
+              <h3 className="font-display text-lg font-semibold text-ivory">
+                {pick("Treatments", "विशेष थैरेपी")}
+              </h3>
               <ul className="mt-4 space-y-2 text-xs text-ivory/80">
                 <li>
                   <Link to="/treatments/spine-back-pain" className="font-semibold text-ivory transition-colors hover:text-gold">
-                    Spine, Slip Disc &amp; Sciatica
+                    {pick("Spine, Slip Disc & Sciatica", "रीढ़, स्लिप डिस्क व साइटिका")}
                   </Link>
                 </li>
                 <li>
                   <Link to="/treatments/gut-metabolic-care" className="font-semibold text-ivory transition-colors hover:text-gold">
-                    Gut, Sugar &amp; BP Support
+                    {pick("Gut, Sugar & BP Support", "पाचन, शुगर व बीपी देखभाल")}
                   </Link>
                 </li>
                 <li>
                   <Link to="/treatments/yoga-reiki-lucknow" className="font-semibold text-ivory transition-colors hover:text-gold">
-                    Yoga, Nidra &amp; Usui Reiki
+                    {pick("Yoga, Nidra & Usui Reiki", "योग, योग निद्रा व रेकी")}
                   </Link>
                 </li>
                 {FOOTER_THERAPIES.map((item) => (
-                  <li key={item}>
-                    <Link to="/services" className="transition-colors hover:text-gold">
-                      {item}
+                  <li key={item.en}>
+                    <Link to={item.to} className="transition-colors hover:text-gold">
+                      {pick(item.en, item.hi)}
                     </Link>
                   </li>
                 ))}
@@ -156,14 +186,16 @@ export function Footer() {
 
             {/* Column 4: Hours & Verified Google Profile */}
             <div className="sm:col-span-4 lg:col-span-3">
-              <h3 className="font-display text-lg font-semibold text-ivory">Opening Hours</h3>
+              <h3 className="font-display text-lg font-semibold text-ivory">
+                {pick("Opening Hours", "क्लिनिक समय")}
+              </h3>
               <dl className="mt-4 space-y-2 text-xs text-ivory/85">
                 <div className="flex justify-between gap-2 border-b border-ivory/10 pb-2">
-                  <dt>Mon – Sat</dt>
+                  <dt>{pick("Mon – Sat", "सोमवार – शनिवार")}</dt>
                   <dd className="font-semibold tabular-nums text-ivory">10:00 AM – 9:30 PM</dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-ivory/10 pb-2">
-                  <dt>Sunday</dt>
+                  <dt>{pick("Sunday", "रविवार")}</dt>
                   <dd className="font-semibold tabular-nums text-ivory">10:00 AM – 2:00 PM</dd>
                 </div>
               </dl>
@@ -176,7 +208,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold transition-colors hover:text-ivory"
                 >
-                  <span>Google Maps Directions</span>
+                  <span>{pick("Google Maps Directions", "गूगल मैप्स दिशा-निर्देश")}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
@@ -185,7 +217,12 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-ivory/85 transition-colors hover:text-gold"
                 >
-                  <span>Google Profile ({clinic.rating} / 5 · {clinic.reviewCount} reviews)</span>
+                  <span>
+                    {pick(
+                      `Google Profile (${clinic.rating} / 5 · ${clinic.reviewCount} reviews)`,
+                      `गूगल समीक्षाएं (${clinic.rating} / 5 · ${clinic.reviewCount} रिव्यू)`,
+                    )}
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 </a>
               </div>
@@ -216,14 +253,22 @@ export function Footer() {
                 onClick={() => setPrivacyOpen(true)}
                 className="min-h-[40px] text-ivory/85 underline underline-offset-4 transition-colors hover:text-gold"
               >
-                Privacy &amp; Patient Ethics
+                {pick("Privacy & Patient Ethics", "गोपनीयता व रोगी नीति")}
               </button>
-              <a
-                href="#top"
+              <button
+                type="button"
+                onClick={() =>
+                  window.scrollTo({
+                    top: 0,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "auto"
+                      : "smooth",
+                  })
+                }
                 className="min-h-[40px] inline-flex items-center text-ivory/85 transition-colors hover:text-gold"
               >
-                Back to top
-              </a>
+                {pick("Back to top ↑", "ऊपर जाएं ↑")}
+              </button>
             </div>
           </div>
         </div>

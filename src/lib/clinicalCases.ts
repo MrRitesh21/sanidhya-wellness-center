@@ -1,15 +1,15 @@
-import scoliosisSpineAlignment from "@/assets/scoliosis-spine-alignment-therapy.jpeg";
-import lumbarSpineAdjustment from "@/assets/lumbar-spine-adjustment-treatment.jpeg";
-import scoliosisLumbarPre from "@/assets/scoliosis-lumbar-curvature-pre-treatment.jpeg";
-import scoliosisSevereListBefore from "@/assets/scoliosis-severe-spinal-list-before.jpeg";
-import scoliosisSpinalAfter from "@/assets/scoliosis-spinal-alignment-after.jpeg";
-import spineFlexibilityRehab from "@/assets/spine-flexibility-rehabilitation-exercise.jpeg";
-import varicoseVeinsBeforeAfter from "@/assets/varicose-veins-before-after-15-days.jpeg";
-import eyeHemorrhageHematoma from "@/assets/eye-hemorrhage-hematoma-recovery-case.jpeg";
-import chronicVaricoseBilateral from "@/assets/chronic-varicose-spider-veins-bilateral.jpeg";
-import clubfootCtevInversion from "@/assets/bilateral-clubfoot-ctev-inversion.jpeg";
-import pediatricStrabismusSquint from "@/assets/pediatric-strabismus-squint-treatment.jpeg";
-import clubfootNeuromuscularTherapy from "@/assets/clubfoot-neuromuscular-alignment-therapy.jpeg";
+import scoliosisSpineAlignment from "@/assets/scoliosis-spine-alignment-therapy.webp";
+import lumbarSpineAdjustment from "@/assets/lumbar-spine-adjustment-treatment.webp";
+import scoliosisLumbarPre from "@/assets/scoliosis-lumbar-curvature-pre-treatment.webp";
+import scoliosisSevereListBefore from "@/assets/scoliosis-severe-spinal-list-before.webp";
+import scoliosisSpinalAfter from "@/assets/scoliosis-spinal-alignment-after.webp";
+import spineFlexibilityRehab from "@/assets/spine-flexibility-rehabilitation-exercise.webp";
+import varicoseVeinsBeforeAfter from "@/assets/varicose-veins-before-after-15-days.webp";
+import eyeHemorrhageHematoma from "@/assets/eye-hemorrhage-hematoma-recovery-case.webp";
+import chronicVaricoseBilateral from "@/assets/chronic-varicose-spider-veins-bilateral.webp";
+import clubfootCtevInversion from "@/assets/bilateral-clubfoot-ctev-inversion.webp";
+import pediatricStrabismusSquint from "@/assets/pediatric-strabismus-squint-treatment.webp";
+import clubfootNeuromuscularTherapy from "@/assets/clubfoot-neuromuscular-alignment-therapy.webp";
 
 export interface CaseImage {
   src: string;

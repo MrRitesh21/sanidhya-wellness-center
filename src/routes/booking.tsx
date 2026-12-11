@@ -10,8 +10,10 @@ import {
 } from "lucide-react";
 import { OpdBookingFlow } from "@/components/site/OpdBookingFlow";
 import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { useClinicData } from "@/lib/clinicSync";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin, resolveAbsoluteUrl } from "@/lib/seo";
+import { Reveal } from "@/components/site/primitives";
 import {
   Accordion,
   AccordionContent,
@@ -110,6 +112,7 @@ const FAQS = [
 ];
 
 function BookingPage() {
+  const { pick } = useLanguage();
   const managedClinic = useClinicData();
   const search = Route.useSearch();
   const prefilledReason = search.reason || search.service || search.concern || "";
@@ -120,21 +123,27 @@ function BookingPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Booking</span>
+            <span className="text-forest">{pick("Booking", "OPD बुकिंग")}</span>
           </nav>
 
           <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-            Jankipuram, Lucknow · Instant OPD Token
+            {pick("Jankipuram, Lucknow · Instant OPD Token", "जानकीपुरम, लखनऊ · तुरंत डिजिटल OPD टोकन")}
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl">
-            Book Doctor <span className="italic text-gold-deep">OPD Consultation</span>
+            {pick("Book Doctor", "डॉक्टर")}{" "}
+            <span className="italic text-gold-deep">
+              {pick("OPD Consultation", "OPD परामर्श बुक करें")}
+            </span>
           </h1>
           <p className="mt-3 text-base text-muted-foreground">
-            {managedClinic.doctor_name || "Dr. Kamal Kishore"} · ₹{managedClinic.consultation_fee || 600} fee (pay at clinic) · In-clinic or
-            WhatsApp video consultation.
+            {managedClinic.doctor_name || "Dr. Kamal Kishore"} · ₹{managedClinic.consultation_fee || 600}{" "}
+            {pick(
+              "fee (pay at clinic) · In-clinic or WhatsApp video consultation.",
+              "शुल्क (क्लिनिक पर देय) · क्लिनिक विज़िट या व्हाट्सएप वीडियो परामर्श।",
+            )}
           </p>
         </div>
       </section>
@@ -147,6 +156,7 @@ function BookingPage() {
 
       <section className="border-t border-beige bg-cream py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <Reveal>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-5">
               <h2 className="font-display text-2xl font-semibold text-forest">
@@ -251,6 +261,7 @@ function BookingPage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

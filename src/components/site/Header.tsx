@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowUpRight, Globe, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { NAV_LABELS_HI, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { CLINIC_LOGO_HEIGHT, CLINIC_LOGO_SRC, CLINIC_LOGO_WIDTH } from "./logoAsset";
 
@@ -21,6 +22,7 @@ const NAV: readonly NavItem[] = [
 ];
 
 export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const { pick } = useLanguage();
   if (tone === "light") {
     return (
       <Link
@@ -39,10 +41,10 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
         </span>
         <span className="flex flex-col leading-tight">
           <span className="font-display text-xl font-semibold tracking-wide text-ivory sm:text-[1.35rem]">
-            Sanidhya
+            {pick("Sanidhya", "सानिध्य")}
           </span>
           <span className="mt-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-gold">
-            Naturopathy Center
+            {pick("Naturopathy Center", "नैचुरोपैथी सेंटर")}
           </span>
         </span>
       </Link>
@@ -64,10 +66,10 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
       />
       <span className="flex flex-col leading-tight">
         <span className="font-display text-[1.25rem] font-semibold tracking-wide text-forest sm:text-[1.4rem]">
-          Sanidhya
+          {pick("Sanidhya", "सानिध्य")}
         </span>
         <span className="mt-0.5 text-[0.625rem] font-bold uppercase tracking-[0.2em] text-gold-deep">
-          Naturopathy Center
+          {pick("Naturopathy Center", "नैचुरोपैथी सेंटर")}
         </span>
       </span>
     </Link>
@@ -79,6 +81,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
+  const { lang, setLang, pick } = useLanguage();
 
   useEffect(() => {
     setOpen(false);
@@ -136,7 +139,7 @@ export function Header() {
                       : "text-charcoal hover:text-gold-deep",
                 )}
               >
-                {item.label}
+                {pick(item.label, NAV_LABELS_HI[item.href] || item.label)}
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -150,7 +153,53 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div data-nosnippet="" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <div
+            role="group"
+            aria-label="Language toggle"
+            className={cn(
+              "inline-flex items-center rounded-full border p-0.5 text-[11px] font-semibold",
+              overHero
+                ? "border-ivory/25 bg-forest-deep/70 text-ivory"
+                : "border-beige bg-white text-forest",
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={cn(
+                "min-h-[30px] rounded-full px-2.5 transition-colors",
+                lang === "en"
+                  ? overHero
+                    ? "bg-ivory text-forest-deep"
+                    : "bg-forest text-ivory"
+                  : overHero
+                    ? "text-ivory/80 hover:text-ivory"
+                    : "text-charcoal/70 hover:text-forest",
+              )}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("hi")}
+              aria-pressed={lang === "hi"}
+              className={cn(
+                "min-h-[30px] rounded-full px-2.5 transition-colors",
+                lang === "hi"
+                  ? overHero
+                    ? "bg-ivory text-forest-deep"
+                    : "bg-forest text-ivory"
+                  : overHero
+                    ? "text-ivory/80 hover:text-ivory"
+                    : "text-charcoal/70 hover:text-forest",
+              )}
+            >
+              हिन्दी
+            </button>
+          </div>
+
           <a
             href={clinic.phoneHref}
             className={cn(
@@ -175,7 +224,7 @@ export function Header() {
                 : "bg-primary text-primary-foreground hover:bg-forest-deep",
             )}
           >
-            <span>Book OPD Appointment</span>
+            <span>{pick("Book OPD Appointment", "OPD अपॉइंटमेंट बुक करें")}</span>
             <span
               className={cn(
                 "flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
@@ -212,6 +261,7 @@ export function Header() {
         {open && (
           <motion.div
             id="mobile-menu"
+            data-nosnippet=""
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -232,7 +282,7 @@ export function Header() {
                       isActive ? "font-semibold text-forest" : "text-charcoal hover:text-forest",
                     )}
                   >
-                    <span>{item.label}</span>
+                    <span>{pick(item.label, NAV_LABELS_HI[item.href] || item.label)}</span>
                     {isActive && (
                       <span className="h-2 w-2 rounded-full bg-gold-deep" aria-hidden="true" />
                     )}
@@ -242,13 +292,42 @@ export function Header() {
             </nav>
 
             <div className="mt-8 space-y-3 border-t border-beige pt-6">
+              <div className="flex items-center justify-between rounded-xl border border-beige bg-white px-4 py-2.5">
+                <span className="flex items-center gap-2 text-xs font-semibold text-forest">
+                  <Globe className="h-4 w-4 text-gold-deep" aria-hidden="true" />
+                  <span>{pick("Language / भाषा", "भाषा / Language")}</span>
+                </span>
+                <div className="inline-flex rounded-full border border-beige bg-ivory p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setLang("en")}
+                    className={cn(
+                      "rounded-full px-3 py-1 transition-colors",
+                      lang === "en" ? "bg-forest text-ivory" : "text-charcoal/80",
+                    )}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLang("hi")}
+                    className={cn(
+                      "rounded-full px-3 py-1 transition-colors",
+                      lang === "hi" ? "bg-forest text-ivory" : "text-charcoal/80",
+                    )}
+                  >
+                    हिन्दी
+                  </button>
+                </div>
+              </div>
+
               <Link
                 to="/booking"
                 preload="render"
                 onClick={closeMenu}
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
               >
-                <span>Book OPD Appointment</span>
+                <span>{pick("Book OPD Appointment", "OPD अपॉइंटमेंट बुक करें")}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <div className="grid grid-cols-2 gap-3">
@@ -257,7 +336,7 @@ export function Header() {
                   className="flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-forest/20 bg-white px-4 text-sm font-semibold text-forest transition-colors hover:bg-cream"
                 >
                   <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                  <span>Call Clinic</span>
+                  <span>{pick("Call Clinic", "कॉल करें")}</span>
                 </a>
                 <a
                   href={whatsappLink(
@@ -268,7 +347,7 @@ export function Header() {
                   className="flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-forest/20 bg-white px-4 text-sm font-semibold text-forest transition-colors hover:bg-cream"
                 >
                   <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
-                  <span>WhatsApp</span>
+                  <span>{pick("WhatsApp", "व्हाट्सएप")}</span>
                 </a>
               </div>
               <p className="pt-2 text-xs text-muted-foreground">

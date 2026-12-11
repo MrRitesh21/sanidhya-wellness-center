@@ -9,8 +9,9 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
-import { SectionHeading } from "@/components/site/primitives";
+import { Reveal, SectionHeading } from "@/components/site/primitives";
 import { ClinicalCases } from "@/components/site/ClinicalCases";
 
 export const Route = createFileRoute("/results")({
@@ -86,32 +87,35 @@ const RESULTS_FAQS = [
 ];
 
 function ResultsPage() {
+  const { pick } = useLanguage();
   return (
     <div className="pt-20 sm:pt-24">
       <section className="border-b border-beige bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Results</span>
+            <span className="text-forest">{pick("Results", "क्लिनिकल परिणाम")}</span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                Clinical Case Documentation
+                {pick("Clinical Case Documentation", "प्रलेखित क्लिनिकल केस रिकॉर्ड")}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Documented patient{" "}
-                <span className="italic text-gold-deep">case records</span>
+                {pick("Documented patient", "रोगियों के वास्तविक")}{" "}
+                <span className="italic text-gold-deep">{pick("case records", "सुधार परिणाम")}</span>
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Photographic records from Sanidhya Naturopathy Center, Jankipuram covering spine
-                alignment, vascular recovery, pediatric care, and tissue healing.
+                {pick(
+                  "Photographic records from Sanidhya Naturopathy Center, Jankipuram covering spine alignment, vascular recovery, pediatric care, and tissue healing.",
+                  "जानकीपुरम, लखनऊ में रीढ़ सुधार, वेरिकोज़ वेंस, बाल अस्थि देखभाल और चोट रिकवरी के प्रमाणित फोटो रिकॉर्ड।",
+                )}
               </p>
             </div>
           </div>
@@ -122,7 +126,7 @@ function ResultsPage() {
               preload="render"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
             >
-              <span>Book OPD Consultation</span>
+              <span>{pick("Book OPD Consultation", "OPD परामर्श बुक करें")}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
@@ -134,7 +138,7 @@ function ResultsPage() {
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
             >
               <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
-              <span>Discuss your reports on WhatsApp</span>
+              <span>{pick("Discuss your reports on WhatsApp", "व्हाट्सएप पर रिपोर्ट साझा करें")}</span>
             </a>
           </div>
         </div>
@@ -142,7 +146,7 @@ function ResultsPage() {
 
       <section className="border-b border-beige bg-ivory py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal delay={0.08} className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {CLINICAL_PILLARS.map((p) => {
               const Icon = p.icon;
               return (
@@ -157,7 +161,7 @@ function ResultsPage() {
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -175,7 +179,7 @@ function ResultsPage() {
             }
           />
 
-          <div className="mt-10 divide-y divide-beige border-y border-beige">
+          <Reveal delay={0.08} className="mt-10 divide-y divide-beige border-y border-beige">
             {RESULTS_FAQS.map((faq) => (
               <div key={faq.q} className="py-6">
                 <h3 className="font-display text-xl font-semibold text-forest sm:text-2xl">
@@ -186,7 +190,7 @@ function ResultsPage() {
                 </p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 

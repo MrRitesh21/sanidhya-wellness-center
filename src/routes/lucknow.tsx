@@ -12,8 +12,9 @@ import {
   Video,
 } from "lucide-react";
 import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
-import { SectionHeading } from "@/components/site/primitives";
+import { Reveal, SectionHeading } from "@/components/site/primitives";
 
 const CORRIDORS = [
   {
@@ -113,33 +114,37 @@ export const Route = createFileRoute("/lucknow")({
 });
 
 function LucknowAreasPage() {
+  const { pick } = useLanguage();
   return (
     <div className="pt-20 sm:pt-24">
       <section className="border-b border-beige bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Lucknow Areas</span>
+            <span className="text-forest">{pick("Lucknow Areas", "लखनऊ क्षेत्र")}</span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                One Clinic · Serving All Lucknow Corridors
+                {pick("One Clinic · Serving All Lucknow Corridors", "एक क्लिनिक · पूरे लखनऊ के लिए सुगम सेवा")}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Reaching Sanidhya from{" "}
-                <span className="italic text-gold-deep">anywhere in Lucknow</span>
+                {pick("Reaching Sanidhya from", "लखनऊ के किसी भी क्षेत्र से")}{" "}
+                <span className="italic text-gold-deep">
+                  {pick("anywhere in Lucknow", "सानिध्य क्लिनिक पहुँचें")}
+                </span>
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Sanidhya Naturopathy Center operates from one dedicated ground-floor facility at{" "}
-                <strong>H-D/98, Sector I Main Road, Jankipuram</strong>, with in-clinic therapy
-                suites and video consultations across Lucknow.
+                {pick(
+                  "Sanidhya Naturopathy Center operates from one dedicated ground-floor facility at H-D/98, Sector I Main Road, Jankipuram, with in-clinic therapy suites and video consultations across Lucknow.",
+                  "सानिध्य नैचुरोपैथी सेंटर H-D/98, सेक्टर I मेन रोड, जानकीपुरम में भूतल पर स्थित है, जहाँ इन-क्लिनिक थैरेपी व वीडियो परामर्श उपलब्ध है।",
+                )}
               </p>
             </div>
           </div>
@@ -187,7 +192,7 @@ function LucknowAreasPage() {
             description="Practical road and Metro routes to H-D/98, Sector I Main Road, Janki Vihar Colony, Jankipuram, Lucknow 226021."
           />
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <Reveal delay={0.08} className="mt-12 grid gap-6 lg:grid-cols-2">
             {CORRIDORS.map((corridor) => {
               const Icon = corridor.icon;
               return (
@@ -233,7 +238,7 @@ function LucknowAreasPage() {
                 </article>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 

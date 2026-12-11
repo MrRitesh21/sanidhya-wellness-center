@@ -59,4 +59,14 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/treatments/yoga-reiki-lucknow");
     expect(matches.at(-1)?.routeId).toBe("/treatments/yoga-reiki-lucknow");
   });
+
+  it("matches a page for /treatments/hydrotherapy-mud-therapy", () => {
+    const matches = router.matchRoutes("/treatments/hydrotherapy-mud-therapy");
+    expect(matches.at(-1)?.routeId).toBe("/treatments/hydrotherapy-mud-therapy");
+  });
+
+  it("matches a page for /treatments/acupressure-sujok-lucknow", () => {
+    const matches = router.matchRoutes("/treatments/acupressure-sujok-lucknow");
+    expect(matches.at(-1)?.routeId).toBe("/treatments/acupressure-sujok-lucknow");
+  });
 });

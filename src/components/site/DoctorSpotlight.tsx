@@ -2,30 +2,40 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import practitionerPortrait from "@/assets/clinic-practitioner-portrait.webp";
 import { clinic } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { useClinicData } from "@/lib/clinicSync";
 import { DEFAULT_DOCTOR } from "@/lib/appointment";
-import { Reveal, SectionHeading } from "./primitives";
+import { ParallaxFrame, Reveal, SectionHeading } from "./primitives";
 
 const CONSULTATION_STANDARDS = [
   {
-    title: "45 to 60 minute evaluations",
-    desc: "Detailed review of medical reports, digestion, sleep, posture, and daily habits.",
+    titleEn: "45 to 60 minute evaluations",
+    titleHi: "45 से 60 मिनट का गहन परामर्श",
+    descEn: "Detailed review of medical reports, digestion, sleep, posture, and daily habits.",
+    descHi: "पुरानी मेडिकल रिपोर्ट, पाचन, नींद, रीढ़ की स्थिति और दिनचर्या की विस्तार से समीक्षा।",
   },
   {
-    title: "Non-surgical musculoskeletal focus",
-    desc: "Manual spinal alignment, acupressure, Sujok, hydrotherapy, and corrective movement.",
+    titleEn: "Non-surgical musculoskeletal focus",
+    titleHi: "बिना सर्जरी रीढ़ व जोड़ों की देखभाल",
+    descEn: "Manual spinal alignment, acupressure, Sujok, hydrotherapy, and corrective movement.",
+    descHi: "सौम्य स्पाइन अलाइनमेंट, एक्यूप्रेशर, सुजोक, जल चिकित्सा और सुधारात्मक योगाभ्यास।",
   },
   {
-    title: "Transparent ₹600 OPD fee",
-    desc: "Reserve a digital OPD token online with zero advance payment; pay at the clinic.",
+    titleEn: "Transparent ₹600 OPD fee",
+    titleHi: "पारदर्शी ₹600 OPD शुल्क",
+    descEn: "Reserve a digital OPD token online with zero advance payment; pay at the clinic.",
+    descHi: "ऑनलाइन डिजिटल टोकन निःशुल्क बुक करें; शुल्क सीधे क्लिनिक पर जमा करें।",
   },
   {
-    title: "DPDP Act 2023 consent",
-    desc: "Patient intake records are collected with explicit consent and handled confidentially.",
+    titleEn: "DPDP Act 2023 consent",
+    titleHi: "DPDP एक्ट 2023 रोगी गोपनीयता",
+    descEn: "Patient intake records are collected with explicit consent and handled confidentially.",
+    descHi: "रोगी की जानकारी स्पष्ट सहमति से ली जाती है और पूर्णतः गोपनीय रखी जाती है।",
   },
 ];
 
 export function DoctorSpotlight() {
+  const { pick } = useLanguage();
   const managedClinic = useClinicData();
   const doctorName = managedClinic.doctor_name || DEFAULT_DOCTOR.name;
   const specialty = managedClinic.specialization || DEFAULT_DOCTOR.specialty;
@@ -37,7 +47,7 @@ export function DoctorSpotlight() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-beige bg-cream">
+            <ParallaxFrame range={22} className="rounded-2xl border border-beige bg-cream">
               <img
                 src={practitionerPortrait}
                 alt={`${doctorName} at Sanidhya Naturopathy Center`}
@@ -47,7 +57,7 @@ export function DoctorSpotlight() {
                 decoding="async"
                 className="aspect-square w-full object-cover object-center"
               />
-            </div>
+            </ParallaxFrame>
             <div className="mt-4 flex items-baseline justify-between border-t border-beige pt-3">
               <div>
                 <p className="font-display text-xl font-semibold text-forest">{doctorName}</p>
@@ -63,24 +73,30 @@ export function DoctorSpotlight() {
               eyebrow={specialty}
               title={
                 <>
-                  Consultations led by <span className="italic text-gold-deep">{doctorName}</span>
+                  {pick("Consultations led by", "परामर्श नेतृत्व —")}{" "}
+                  <span className="italic text-gold-deep">{doctorName}</span>
                 </>
               }
-              description="Every consultation pairs physiological assessment with traditional naturopathic therapies tailored to your condition and daily routine."
+              description={pick(
+                "Every consultation pairs physiological assessment with traditional naturopathic therapies tailored to your condition and daily routine.",
+                "प्रत्येक परामर्श में शारीरिक परीक्षण के साथ आपकी स्थिति और दिनचर्या के अनुसार पारंपरिक प्राकृतिक थैरेपी तय की जाती है।",
+              )}
             />
 
             <Reveal delay={0.1}>
               <div className="mt-8 grid gap-x-8 gap-y-5 border-t border-beige pt-6 sm:grid-cols-2">
                 {CONSULTATION_STANDARDS.map((item) => (
-                  <div key={item.title} className="flex items-start gap-3">
+                  <div key={item.titleEn} className="flex items-start gap-3">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-forest"
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="text-sm font-semibold text-forest">{item.title}</h3>
+                      <h3 className="text-sm font-semibold text-forest">
+                        {pick(item.titleEn, item.titleHi)}
+                      </h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        {item.desc}
+                        {pick(item.descEn, item.descHi)}
                       </p>
                     </div>
                   </div>
@@ -94,14 +110,14 @@ export function DoctorSpotlight() {
                 preload="render"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
               >
-                <span>Book OPD with {doctorName}</span>
+                <span>{pick(`Book OPD with ${doctorName}`, `${doctorName} से परामर्श बुक करें`)}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/doctor"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-cream"
               >
-                Doctor profile
+                {pick("Doctor profile", "डॉक्टर प्रोफ़ाइल देखें")}
               </Link>
               <a
                 href={clinic.phoneHref}

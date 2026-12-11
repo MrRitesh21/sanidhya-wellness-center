@@ -9,6 +9,8 @@ const SITEMAP_ROUTES: Array<{ path: string; changefreq: string; priority: string
   { path: "/treatments/spine-back-pain", changefreq: "monthly", priority: "0.9" },
   { path: "/treatments/gut-metabolic-care", changefreq: "monthly", priority: "0.9" },
   { path: "/treatments/yoga-reiki-lucknow", changefreq: "monthly", priority: "0.9" },
+  { path: "/treatments/hydrotherapy-mud-therapy", changefreq: "monthly", priority: "0.9" },
+  { path: "/treatments/acupressure-sujok-lucknow", changefreq: "monthly", priority: "0.9" },
   { path: "/lucknow", changefreq: "monthly", priority: "0.8" },
   { path: "/results", changefreq: "monthly", priority: "0.8" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },

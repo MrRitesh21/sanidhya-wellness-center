@@ -16,6 +16,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingContactButtons } from "@/components/site/FloatingContactButtons";
+import { PageTransition, ScrollProgressBar } from "@/components/site/primitives";
+import { LanguageProvider } from "@/lib/i18n";
 import { CLINIC_LOGO_SRC } from "@/components/site/logoAsset";
 import { trackDirectionsClick, trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 import { OPEN_BOOKING_EVENT } from "@/lib/bookingModal";
@@ -32,7 +34,7 @@ const LeadCapturePopup = lazy(() =>
 );
 
 const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap";
 
 const GA_MEASUREMENT_ID = import.meta.env["VITE_GA_MEASUREMENT_ID"]?.trim() || "";
 const GSC_VERIFICATION = import.meta.env["VITE_GSC_VERIFICATION"]?.trim() || "";
@@ -134,6 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         { property: "og:type", content: "website" },
         { property: "og:locale", content: "en_IN" },
+        { property: "og:locale:alternate", content: "hi_IN" },
         { property: "og:image", content: ogImage },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -150,9 +153,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", href: "/favicon.ico", sizes: "any" },
-        { rel: "icon", href: "/sanidhya-logo.png", type: "image/png" },
-        { rel: "apple-touch-icon", href: "/sanidhya-logo.png" },
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48 32x32 16x16" },
+        { rel: "icon", href: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+        { rel: "icon", href: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+        { rel: "icon", href: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+        { rel: "shortcut icon", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+        { rel: "manifest", href: "/site.webmanifest" },
       ],
       scripts: [
         {
@@ -226,6 +233,7 @@ function TopProgressBar() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [mountModal, setMountModal] = useState(false);
 
   // Lazy-mount quick-callback modal & track call/WhatsApp/directions conversions
@@ -255,26 +263,31 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TopProgressBar />
-      <div className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal antialiased selection:bg-sage-soft selection:text-forest pb-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] sm:pb-0">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ivory focus:shadow-md"
-        >
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main-content" className="flex-1">
-          <Outlet />
-        </main>
-        <Footer />
-        {mountModal && (
-          <Suspense fallback={null}>
-            <LeadCapturePopup />
-          </Suspense>
-        )}
-        <FloatingContactButtons />
-      </div>
+      <LanguageProvider>
+        <ScrollProgressBar />
+        <TopProgressBar />
+        <div className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal antialiased selection:bg-sage-soft selection:text-forest pb-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] sm:pb-0">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ivory focus:shadow-md"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-1">
+            <PageTransition routeKey={pathname}>
+              <Outlet />
+            </PageTransition>
+          </main>
+          <Footer />
+          {mountModal && (
+            <Suspense fallback={null}>
+              <LeadCapturePopup />
+            </Suspense>
+          )}
+          <FloatingContactButtons />
+        </div>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

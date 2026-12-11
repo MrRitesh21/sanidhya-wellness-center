@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, CheckCircle2, Moon, Phone, Sun } from "lucide-react";
 import { clinic, fullAddress } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import { Reveal } from "@/components/site/primitives";
 
 const PROGRAMS = [
   {
@@ -100,36 +102,39 @@ export const Route = createFileRoute("/treatments/yoga-reiki-lucknow")({
 });
 
 function YogaReikiPage() {
+  const { pick } = useLanguage();
   return (
     <div className="pt-20 sm:pt-24">
       <section className="border-b border-beige bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
             <Link to="/services" className="hover:text-forest">
-              Services
+              {pick("Services", "सेवाएं")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Yoga &amp; Reiki</span>
+            <span className="text-forest">{pick("Yoga & Reiki", "योग व रेकी")}</span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                Sector I Practice Hall · Jankipuram, Lucknow
+                {pick("Sector I Practice Hall · Jankipuram, Lucknow", "सेक्टर I अभ्यास कक्ष · जानकीपुरम, लखनऊ")}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Therapeutic Yoga, Yoga Nidra &amp;{" "}
-                <span className="italic text-gold-deep">Usui Reiki</span>
+                {pick("Therapeutic Yoga, Yoga Nidra &", "चिकित्सकीय योग, योग निद्रा एवं")}{" "}
+                <span className="italic text-gold-deep">{pick("Usui Reiki", "उसुई रेकी")}</span>
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Daily mobility classes, breath-led sleep recovery, and in-person Reiki Level I
-                &amp; II certificate batches at Sanidhya Naturopathy Center.
+                {pick(
+                  "Daily mobility classes, breath-led sleep recovery, and in-person Reiki Level I & II certificate batches at Sanidhya Naturopathy Center.",
+                  "दैनिक योगाभ्यास कक्षाएं, गहरी नींद व तनाव से राहत हेतु योग निद्रा और प्रमाणित रेकी लेवल I व II प्रशिक्षण बैच।",
+                )}
               </p>
             </div>
           </div>
@@ -140,7 +145,7 @@ function YogaReikiPage() {
               search={{ reason: "Yoga / Reiki Training" }}
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
             >
-              <span>Enquire for Batches &amp; Sessions</span>
+              <span>{pick("Enquire for Batches & Sessions", "बैच व सत्र की जानकारी लें")}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
@@ -156,7 +161,7 @@ function YogaReikiPage() {
 
       <section className="bg-ivory py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-8 lg:grid-cols-3">
+          <Reveal className="grid gap-8 lg:grid-cols-3">
             {PROGRAMS.map((prog) => {
               const Icon = prog.icon;
               return (
@@ -204,7 +209,7 @@ function YogaReikiPage() {
                 </article>
               );
             })}
-          </div>
+          </Reveal>
 
           <div className="mt-12 flex flex-wrap gap-3">
             <Link

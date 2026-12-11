@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Accessibility, ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { clinic, formatTime, getOpenStatus, hours, whatsappLink } from "@/lib/clinic";
+import { DAYS_HI, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./primitives";
 
@@ -9,6 +10,7 @@ const MAP_EMBED =
   "https://www.google.com/maps?q=Sanidhya%20Naturopathy%20Center%2C%20Sector%20I%2C%20Jankipuram%2C%20Lucknow%2C%20Uttar%20Pradesh%20226021&output=embed";
 
 export function LocationHours() {
+  const { pick } = useLanguage();
   const [today, setToday] = useState<string | null>(null);
   const [status, setStatus] = useState<{ open: boolean; label: string } | null>(null);
 
@@ -27,13 +29,17 @@ export function LocationHours() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           align="left"
-          eyebrow="Location & Hours"
+          eyebrow={pick("Location & Hours", "पता व क्लिनिक समय")}
           title={
             <>
-              Visit Sanidhya in <span className="italic text-gold-deep">Jankipuram</span>
+              {pick("Visit Sanidhya in", "पधारें —")}{" "}
+              <span className="italic text-gold-deep">{pick("Jankipuram", "जानकीपुरम, लखनऊ")}</span>
             </>
           }
-          description="Sector I, Janki Vihar Colony, Lucknow, with step-free entry and visitor parking."
+          description={pick(
+            "Sector I, Janki Vihar Colony, Lucknow, with step-free entry and visitor parking.",
+            "सेक्टर I, जानकी विहार कॉलोनी, लखनऊ — सहज भूतल प्रवेश व पार्किंग सुविधा सहित।",
+          )}
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -69,7 +75,7 @@ export function LocationHours() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
                 >
-                  <span>Get Directions</span>
+                  <span>{pick("Get Directions", "रास्ता देखें")}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
@@ -88,7 +94,7 @@ export function LocationHours() {
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 text-xs font-semibold text-forest transition-colors hover:bg-cream"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
-                  <span>WhatsApp</span>
+                  <span>{pick("WhatsApp", "व्हाट्सएप")}</span>
                 </a>
               </div>
 
@@ -97,20 +103,22 @@ export function LocationHours() {
                   to="/contact"
                   className="text-xs font-semibold text-gold-deep underline underline-offset-4 hover:text-forest"
                 >
-                  Full route guide &amp; enquiry form →
+                  {pick("Full route guide & enquiry form →", "संपर्क फ़ॉर्म व पूरा मार्ग →")}
                 </Link>
                 <Link
                   to="/lucknow"
                   className="text-xs font-semibold text-forest underline underline-offset-4 hover:text-gold-deep"
                 >
-                  Directions across 23 Lucknow areas →
+                  {pick("Directions across 23 Lucknow areas →", "लखनऊ के 23 क्षेत्रों से दूरी →")}
                 </Link>
               </div>
             </div>
 
             <div className="rounded-2xl border border-beige bg-white p-6 sm:p-7">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-xl font-semibold text-forest">Opening Hours</h3>
+                <h3 className="font-display text-xl font-semibold text-forest">
+                  {pick("Opening Hours", "क्लिनिक समय")}
+                </h3>
                 <span className="text-xs font-medium text-muted-foreground">Asia/Kolkata</span>
               </div>
               <ul className="mt-4 divide-y divide-beige">
@@ -125,10 +133,10 @@ export function LocationHours() {
                       )}
                     >
                       <span>
-                        {row.day}
+                        {pick(row.day, DAYS_HI[row.day] || row.day)}
                         {isToday && (
                           <span className="ml-2 rounded-full bg-sage-soft px-2 py-0.5 text-[11px] font-semibold text-forest">
-                            Today
+                            {pick("Today", "आज")}
                           </span>
                         )}
                       </span>
@@ -141,7 +149,12 @@ export function LocationHours() {
               </ul>
               <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
                 <Accessibility className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
-                <span>{clinic.accessibility}</span>
+                <span>
+                  {pick(
+                    clinic.accessibility,
+                    "आगंतुकों के लिए व्हीलचेयर-सुलभ प्रवेश और पार्किंग उपलब्ध है।",
+                  )}
+                </span>
               </p>
             </div>
           </Reveal>

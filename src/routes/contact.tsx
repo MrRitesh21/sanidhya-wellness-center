@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { clinic, formatTime, fullAddress, getOpenStatus, hours, whatsappLink } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { submitLead } from "@/lib/leadCapture";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
 import { Reveal, SectionHeading } from "@/components/site/primitives";
@@ -103,6 +104,7 @@ const DIRECTIONS = [
 ];
 
 function ContactPage() {
+  const { pick } = useLanguage();
   const [today, setToday] = useState<string | null>(null);
   const [status, setStatus] = useState<{ open: boolean; label: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -160,19 +162,20 @@ function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Contact</span>
+            <span className="text-forest">{pick("Contact", "संपर्क")}</span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                Sector I, Jankipuram, Lucknow
+                {pick("Sector I, Jankipuram, Lucknow", "सेक्टर I, जानकीपुरम, लखनऊ")}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Contact &amp; <span className="italic text-gold-deep">directions</span>
+                {pick("Contact &", "संपर्क एवं")}{" "}
+                <span className="italic text-gold-deep">{pick("directions", "क्लिनिक पता")}</span>
               </h1>
             </div>
             <div className="lg:col-span-4">
@@ -240,7 +243,7 @@ function ContactPage() {
       <section className="bg-ivory py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <SectionHeading
                 align="left"
                 eyebrow="Weekly Schedule"
@@ -291,9 +294,9 @@ function ContactPage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7">
+            <Reveal delay={0.08} className="lg:col-span-7">
               <div className="flex h-full min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-beige bg-cream">
                 <iframe
                   title="Map showing Sanidhya Naturopathy Center in Jankipuram, Lucknow"
@@ -318,7 +321,7 @@ function ContactPage() {
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

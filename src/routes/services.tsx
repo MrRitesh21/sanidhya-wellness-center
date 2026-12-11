@@ -33,6 +33,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { clinic, fullAddress, whatsappLink, type ServiceItem } from "@/lib/clinic";
+import { SERVICES_HI, useLanguage } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
 import { Reveal, SectionHeading } from "@/components/site/primitives";
 import { ClinicalCases } from "@/components/site/ClinicalCases";
@@ -701,7 +702,36 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
 });
 
+const SPECIALIZED_GUIDES = [
+  {
+    to: "/treatments/hydrotherapy-mud-therapy" as const,
+    en: "Hydrotherapy, Mud & Steam Bath",
+    hi: "जल चिकित्सा, मिट्टी लेप व स्टीम बाथ",
+  },
+  {
+    to: "/treatments/acupressure-sujok-lucknow" as const,
+    en: "Acupressure & Sujok Therapy",
+    hi: "एक्यूप्रेशर व सुजोक चिकित्सा",
+  },
+  {
+    to: "/treatments/spine-back-pain" as const,
+    en: "Spine, Slip Disc & Sciatica",
+    hi: "रीढ़, स्लिप डिस्क व साइटिका",
+  },
+  {
+    to: "/treatments/gut-metabolic-care" as const,
+    en: "Digestive, Sugar & BP Care",
+    hi: "पाचन, शुगर व बीपी देखभाल",
+  },
+  {
+    to: "/treatments/yoga-reiki-lucknow" as const,
+    en: "Yoga, Nidra & Usui Reiki",
+    hi: "योग, योग निद्रा व रेकी",
+  },
+];
+
 function ServicesPage() {
+  const { pick } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [query, setQuery] = useState("");
 
@@ -725,26 +755,30 @@ function ServicesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">Services</span>
+            <span className="text-forest">{pick("Services", "सेवाएं व थैरेपी")}</span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                23 Natural Modalities · Jankipuram, Lucknow
+                {pick("23 Natural Modalities · Jankipuram, Lucknow", "23 प्राकृतिक थैरेपी व सेवाएं · जानकीपुरम, लखनऊ")}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Therapies, yoga, and{" "}
-                <span className="italic text-gold-deep">clinical consultations</span>
+                {pick("Therapies, yoga, and", "प्राकृतिक चिकित्सा, योग एवं")}{" "}
+                <span className="italic text-gold-deep">
+                  {pick("clinical consultations", "विशेषज्ञ परामर्श")}
+                </span>
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Every treatment begins with an in-person or video evaluation with Dr. Kamal Kishore,
-                pairing traditional naturopathy suites with practical daily habits.
+                {pick(
+                  "Every treatment begins with an in-person or video evaluation with Dr. Kamal Kishore, pairing traditional naturopathy suites with practical daily habits.",
+                  "प्रत्येक उपचार की शुरुआत डॉ. कमल किशोर द्वारा व्यक्तिगत जांच से होती है, जिसमें पारंपरिक थैरेपी और दैनिक दिनचर्या को जोड़ा जाता है।",
+                )}
               </p>
             </div>
           </div>
@@ -755,7 +789,7 @@ function ServicesPage() {
               preload="render"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
             >
-              <span>Book OPD Consultation</span>
+              <span>{pick("Book OPD Consultation", "OPD परामर्श बुक करें")}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
@@ -763,7 +797,7 @@ function ServicesPage() {
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
             >
               <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-              <span>Call {clinic.phoneDisplay}</span>
+              <span>{pick(`Call ${clinic.phoneDisplay}`, `कॉल ${clinic.phoneDisplay}`)}</span>
             </a>
             <a
               href={whatsappLink(
@@ -773,8 +807,26 @@ function ServicesPage() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[46px] items-center px-3 text-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:text-gold-deep"
             >
-              WhatsApp enquiry
+              {pick("WhatsApp enquiry", "व्हाट्सएप पर पूछें")}
             </a>
+          </div>
+
+          <div className="mt-8 border-t border-beige pt-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              {pick("Dedicated Therapy & Condition Guides", "विशेष रोग व थैरेपी मार्गदर्शिका")}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {SPECIALIZED_GUIDES.map((g) => (
+                <Link
+                  key={g.to}
+                  to={g.to}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-forest/20 bg-white px-4 text-xs font-semibold text-forest transition-colors hover:border-forest hover:bg-ivory"
+                >
+                  <span>{pick(g.en, g.hi)}</span>
+                  <ArrowRight className="h-3 w-3 text-gold-deep" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Search & Category Filter Controls */}
@@ -869,9 +921,11 @@ function ServicesPage() {
             <div className="grid gap-6 md:grid-cols-2">
               {filteredServices.map((service) => {
                 const Icon = ICONS[service.icon] ?? Leaf;
+                const hi = SERVICES_HI[service.id];
                 return (
                   <article
                     key={service.id}
+                    id={service.id}
                     className="flex h-full flex-col justify-between rounded-2xl border border-beige bg-white p-6 transition-colors hover:border-forest/30 sm:p-7"
                   >
                     <div>
@@ -886,11 +940,11 @@ function ServicesPage() {
                       </div>
 
                       <h3 className="mt-5 font-display text-2xl font-semibold text-forest">
-                        {service.title}
+                        {pick(service.title, hi?.title || service.title)}
                       </h3>
 
                       <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                        {service.description}
+                        {pick(service.description, hi?.description || service.description)}
                       </p>
 
                       <div className="mt-5 border-t border-beige pt-4">
@@ -922,7 +976,7 @@ function ServicesPage() {
                         search={{ reason: service.title }}
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
                       >
-                        <span>Book Consultation</span>
+                        <span>{pick("Book Consultation", "परामर्श बुक करें")}</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                       <a
@@ -930,7 +984,7 @@ function ServicesPage() {
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 text-sm font-semibold text-forest transition-colors hover:text-gold-deep"
                       >
                         <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                        <span>Ask by Phone</span>
+                        <span>{pick("Ask by Phone", "फ़ोन पर पूछें")}</span>
                       </a>
                     </div>
                   </article>
@@ -1208,7 +1262,7 @@ function ServicesPage() {
             description="Dedicated rooms in Sector I, Jankipuram designed for clean, private sessions across every naturopathy modality."
           />
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal delay={0.08} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {CLINIC_FACILITIES.map((facility) => {
               const Icon = facility.icon;
               return (
@@ -1225,7 +1279,7 @@ function ServicesPage() {
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -1248,7 +1302,7 @@ function ServicesPage() {
             description="Gradual, practical steps built around clear assessment and consistent home routines."
           />
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal delay={0.08} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
               <div key={step.num} className="border-t border-ivory/20 pt-6">
                 <span className="font-display text-4xl font-semibold text-gold tabular-nums">
@@ -1260,7 +1314,7 @@ function ServicesPage() {
                 <p className="mt-2 text-sm leading-relaxed text-ivory/80">{step.desc}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 

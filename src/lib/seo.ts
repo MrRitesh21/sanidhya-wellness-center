@@ -104,7 +104,12 @@ export function buildClinicSchema(origin: string): Record<string, unknown> {
     alternateName: ["Sanidhya Naturopathy Centre", "Sanidhya Naturopathy Center Jankipuram"],
     description:
       "Naturopathy clinic in Sector I, Jankipuram, Lucknow led by Dr. Kamal Kishore offering unhurried consultations, hydrotherapy, mud therapy, herbal steam bath, acupressure, Sujok, therapeutic yoga, and Usui Reiki courses.",
-    logo: resolveAbsoluteUrl(origin || PRODUCTION_ORIGIN, "/sanidhya-logo.png"),
+    logo: {
+      "@type": "ImageObject",
+      url: resolveAbsoluteUrl(origin || PRODUCTION_ORIGIN, "/favicon-512x512.png"),
+      width: 512,
+      height: 512,
+    },
     image: resolveAbsoluteUrl(origin || PRODUCTION_ORIGIN, OG_IMAGE_PATH),
     telephone: "+919415026684",
     priceRange: "₹600 consultation",
@@ -189,7 +194,8 @@ export function buildWebSiteSchema(origin: string): Record<string, unknown> {
     "@type": "WebSite",
     ...(origin ? { "@id": `${origin}/#website`, url: `${origin}/` } : {}),
     name: clinic.name,
-    inLanguage: "en-IN",
+    alternateName: ["Sanidhya Naturopathy", "Sanidhya Naturopathy Centre", "सानिध्य नैचुरोपैथी सेंटर"],
+    inLanguage: ["en-IN", "hi-IN"],
     publisher: origin ? { "@id": `${origin}/#clinic` } : { "@type": "MedicalClinic", name: clinic.name },
   };
 }
@@ -239,6 +245,7 @@ export function buildPageMeta({
     { property: "og:description", content: description },
     { property: "og:type", content: type },
     { property: "og:locale", content: "en_IN" },
+    { property: "og:locale:alternate", content: "hi_IN" },
     ...(canonicalUrl ? [{ property: "og:url", content: canonicalUrl }] : []),
     { property: "og:image", content: imageUrl },
     { property: "og:image:width", content: "1200" },

@@ -28,6 +28,8 @@
 - Doctor & Care Team (Dr. Kamal Kishore): /doctor
 - Services & Therapies: /services
 - Spine, Back Pain, Slip Disc & Sciatica Care: /treatments/spine-back-pain
+- Hydrotherapy, Mud Therapy & Herbal Steam Bath: /treatments/hydrotherapy-mud-therapy
+- Acupressure & Sujok Reflexology: /treatments/acupressure-sujok-lucknow
 - Digestive, Blood Sugar & Blood Pressure Support: /treatments/gut-metabolic-care
 - Therapeutic Yoga, Yoga Nidra & Usui Reiki: /treatments/yoga-reiki-lucknow
 - Lucknow Directions & 23 Service Areas: /lucknow

@@ -16,9 +16,11 @@ import {
 import aboutImg from "@/assets/about-clinic.webp";
 import aboutImgMobile from "@/assets/about-clinic-mobile.webp";
 import approachImg from "@/assets/approach-detail.webp";
+import approachImgMobile from "@/assets/approach-detail-mobile.webp";
+import { useLanguage } from "@/lib/i18n";
 import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
 import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
-import { Reveal, SectionHeading } from "@/components/site/primitives";
+import { ParallaxFrame, Reveal, SectionHeading } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/about")({
   loader: () => ({ origin: getRequestOrigin() }),
@@ -131,6 +133,7 @@ const FACILITY_ITEMS = [
 ];
 
 function AboutPage() {
+  const { pick } = useLanguage();
   return (
     <div className="pt-20 sm:pt-24">
       {/* Architectural Subpage Header */}
@@ -138,26 +141,28 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-muted-foreground">
             <Link to="/" className="hover:text-forest">
-              Home
+              {pick("Home", "होम")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">About</span>
+            <span className="text-forest">{pick("About", "हमारे बारे में")}</span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                About Sanidhya Naturopathy Center
+                {pick("About Sanidhya Naturopathy Center", "सानिध्य नैचुरोपैथी सेंटर का परिचय")}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
-                Naturopathy rooted in{" "}
-                <span className="italic text-gold-deep">daily rhythm</span>
+                {pick("Naturopathy rooted in", "दैनिक जीवनशैली पर आधारित")}{" "}
+                <span className="italic text-gold-deep">{pick("daily rhythm", "प्राकृतिक चिकित्सा")}</span>
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Established in Sector I, Jankipuram, Lucknow to provide direct naturopathic
-                consultations, traditional therapies, and practical health guidance.
+                {pick(
+                  "Established in Sector I, Jankipuram, Lucknow to provide direct naturopathic consultations, traditional therapies, and practical health guidance.",
+                  "सेक्टर I, जानकीपुरम, लखनऊ में प्राकृतिक चिकित्सा परामर्श, पारंपरिक थैरेपी व व्यावहारिक स्वास्थ्य मार्गदर्शन हेतु स्थापित।",
+                )}
               </p>
             </div>
           </div>
@@ -168,14 +173,14 @@ function AboutPage() {
               preload="render"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
             >
-              <span>Book OPD Appointment</span>
+              <span>{pick("Book OPD Appointment", "OPD अपॉइंटमेंट बुक करें")}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/services"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
             >
-              View 23 services
+              {pick("View 23 services", "सभी 23 सेवाएं देखें")}
             </Link>
           </div>
         </div>
@@ -186,7 +191,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-beige bg-cream">
+              <ParallaxFrame range={24} className="rounded-2xl border border-beige bg-cream">
                 <img
                   src={aboutImg}
                   srcSet={`${aboutImgMobile} 540w, ${aboutImg} 960w`}
@@ -199,7 +204,7 @@ function AboutPage() {
                   decoding="sync"
                   className="aspect-[4/5] w-full object-cover"
                 />
-              </div>
+              </ParallaxFrame>
             </div>
 
             <div className="lg:col-span-7">
@@ -263,7 +268,7 @@ function AboutPage() {
             description="Traditional Indian naturopathy organizes diet, water, heat, breath, and rest around five physical elements."
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal delay={0.08} className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {ELEMENTS.map((elem) => {
               const Icon = elem.icon;
               return (
@@ -288,7 +293,7 @@ function AboutPage() {
                 </article>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -305,7 +310,7 @@ function AboutPage() {
               </>
             }
           />
-          <div className="mt-12 grid gap-8 border-t border-ivory/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal delay={0.08} className="mt-12 grid gap-8 border-t border-ivory/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {CARE_STANDARDS.map((item, i) => (
               <div key={item.title}>
                 <p className="font-display text-3xl font-semibold text-gold">0{i + 1}</p>
@@ -315,7 +320,7 @@ function AboutPage() {
                 <p className="mt-2 text-sm leading-relaxed text-ivory/80">{item.desc}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -379,9 +384,11 @@ function AboutPage() {
             </div>
 
             <Reveal className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-beige bg-cream">
+              <ParallaxFrame range={24} className="rounded-2xl border border-beige bg-cream">
                 <img
                   src={approachImg}
+                  srcSet={`${approachImgMobile} 600w, ${approachImg} 960w`}
+                  sizes="(max-width: 1023px) 100vw, 40vw"
                   alt="Herbal infusion and consultation setting at Sanidhya Naturopathy Center"
                   width={960}
                   height={1141}
@@ -389,7 +396,7 @@ function AboutPage() {
                   decoding="async"
                   className="aspect-[5/6] w-full object-cover"
                 />
-              </div>
+              </ParallaxFrame>
               <div className="mt-4 flex items-center justify-between border-t border-beige pt-3 text-sm">
                 <span className="font-semibold text-forest">
                   Verified Google Rating: {clinic.rating} / 5.0

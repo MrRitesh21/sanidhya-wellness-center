@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
+import { useLanguage } from "@/lib/i18n";
 import { trackBookingSuccess } from "@/lib/analytics";
 import { prettyDate, submitLead, timeLabel } from "@/lib/leadCapture";
 import {
@@ -126,6 +127,7 @@ function kolkataToday(): string {
 }
 
 export function Booking() {
+  const { pick } = useLanguage();
   const [status, setStatus] = useState<"idle" | "submitting" | "ready">("idle");
   const [submitError, setSubmitError] = useState("");
   const [tokenNumber, setTokenNumber] = useState("");
@@ -238,22 +240,29 @@ export function Booking() {
           <Reveal className="lg:col-span-5">
             <SectionHeading
               align="left"
-              eyebrow="OPD Booking"
+              eyebrow={pick("OPD Booking", "OPD अपॉइंटमेंट")}
               title={
                 <>
-                  Book a consultation with{" "}
+                  {pick("Book a consultation with", "परामर्श बुक करें —")}{" "}
                   <span className="italic text-gold-deep">Dr. Kamal Kishore</span>
                 </>
               }
-              description="Submit your preferred date and time window to receive an instant digital OPD token. Pay the ₹600 fee at the clinic when you arrive."
+              description={pick(
+                "Submit your preferred date and time window to receive an instant digital OPD token. Pay the ₹600 fee at the clinic when you arrive.",
+                "अपनी पसंदीदा तारीख और समय चुनकर तुरंत डिजिटल OPD टोकन प्राप्त करें। ₹600 शुल्क क्लिनिक पहुँचने पर जमा करें।",
+              )}
             />
 
             <div className="mt-8 space-y-5 border-t border-beige pt-6">
               <div>
-                <h3 className="text-sm font-semibold text-forest">Speak with the clinic desk</h3>
+                <h3 className="text-sm font-semibold text-forest">
+                  {pick("Speak with the clinic desk", "क्लिनिक डेस्क से बात करें")}
+                </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Prefer calling directly? Call during clinic hours (Mon–Sat 10 AM–9:30 PM, Sun
-                  10 AM–2 PM).
+                  {pick(
+                    "Prefer calling directly? Call during clinic hours (Mon–Sat 10 AM–9:30 PM, Sun 10 AM–2 PM).",
+                    "सीधे कॉल करना चाहते हैं? सोम–शनि सुबह 10–रात 9:30 व रवि सुबह 10–दोपहर 2 बजे संपर्क करें।",
+                  )}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold">
                   <a
@@ -367,13 +376,13 @@ export function Booking() {
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="name" className={labelCls}>
-                          Full name <span className="text-gold-deep">*</span>
+                          {pick("Full name", "पूरा नाम")} <span className="text-gold-deep">*</span>
                         </label>
                         <input
                           id="name"
                           type="text"
                           autoComplete="name"
-                          placeholder="Your full name"
+                          placeholder={pick("Your full name", "अपना पूरा नाम लिखें")}
                           maxLength={80}
                           {...register("name")}
                           className={inputCls}
@@ -387,14 +396,14 @@ export function Booking() {
                       </div>
                       <div>
                         <label htmlFor="mobile" className={labelCls}>
-                          Mobile number <span className="text-gold-deep">*</span>
+                          {pick("Mobile number", "मोबाइल नंबर")} <span className="text-gold-deep">*</span>
                         </label>
                         <input
                           id="mobile"
                           type="tel"
                           inputMode="tel"
                           autoComplete="tel"
-                          placeholder="10-digit Indian mobile"
+                          placeholder={pick("10-digit Indian mobile", "10 अंकों का मोबाइल नंबर")}
                           maxLength={16}
                           {...register("mobile")}
                           className={inputCls}
@@ -410,7 +419,7 @@ export function Booking() {
 
                     <div>
                       <span className={labelCls} id="age-group-label">
-                        Patient age group <span className="text-gold-deep">*</span>
+                        {pick("Patient age group", "रोगी वर्ग")} <span className="text-gold-deep">*</span>
                       </span>
                       <div
                         role="radiogroup"
@@ -419,8 +428,8 @@ export function Booking() {
                       >
                         {(
                           [
-                            { value: "adult", label: "Adult" },
-                            { value: "child", label: "Child" },
+                            { value: "adult", label: pick("Adult", "वयस्क (Adult)") },
+                            { value: "child", label: pick("Child", "बच्चा (Child)") },
                           ] as const
                         ).map((opt) => (
                           <label
@@ -446,13 +455,17 @@ export function Booking() {
 
                     <div>
                       <label htmlFor="reason" className={labelCls}>
-                        Reason for consultation <span className="text-gold-deep">*</span>
+                        {pick("Reason for consultation", "परामर्श का कारण / मुख्य समस्या")}{" "}
+                        <span className="text-gold-deep">*</span>
                       </label>
                       <textarea
                         id="reason"
                         rows={3}
                         maxLength={500}
-                        placeholder="Symptoms, health goal, or therapy you want to discuss"
+                        placeholder={pick(
+                          "Symptoms, health goal, or therapy you want to discuss",
+                          "अपनी समस्या, लक्षण या संबंधित थैरेपी लिखें",
+                        )}
                         {...register("reason")}
                         className={`${inputCls} resize-none`}
                         aria-invalid={!!errors.reason}
@@ -485,7 +498,7 @@ export function Booking() {
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="date" className={labelCls}>
-                          Preferred date <span className="text-gold-deep">*</span>
+                          {pick("Preferred date", "पसंदीदा तारीख")} <span className="text-gold-deep">*</span>
                         </label>
                         <input
                           id="date"
@@ -503,7 +516,7 @@ export function Booking() {
                       </div>
                       <div>
                         <label htmlFor="time" className={labelCls}>
-                          Preferred time <span className="text-gold-deep">*</span>
+                          {pick("Preferred time", "पसंदीदा समय")} <span className="text-gold-deep">*</span>
                         </label>
                         <select
                           id="time"
@@ -513,7 +526,7 @@ export function Booking() {
                           aria-invalid={!!errors.time}
                         >
                           <option value="" disabled>
-                            Select a time window
+                            {pick("Select a time window", "समय स्लॉट चुनें")}
                           </option>
                           {TIME_OPTIONS.map((t) => {
                             const isPast =
@@ -593,11 +606,11 @@ export function Booking() {
                       {status === "submitting" ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          <span>Generating OPD token...</span>
+                          <span>{pick("Generating OPD token...", "OPD टोकन बन रहा है...")}</span>
                         </>
                       ) : (
                         <>
-                          <span>Request OPD Appointment</span>
+                          <span>{pick("Request OPD Appointment", "OPD अपॉइंटमेंट बुक करें")}</span>
                           <Send className="h-4 w-4" aria-hidden="true" />
                         </>
                       )}

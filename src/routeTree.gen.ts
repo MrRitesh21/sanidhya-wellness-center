@@ -19,7 +19,9 @@ import { Route as ResultsRouteImport } from './routes/results'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TreatmentsAcupressureSujokLucknowRouteImport } from './routes/treatments/acupressure-sujok-lucknow'
 import { Route as TreatmentsGutMetabolicCareRouteImport } from './routes/treatments/gut-metabolic-care'
+import { Route as TreatmentsHydrotherapyMudTherapyRouteImport } from './routes/treatments/hydrotherapy-mud-therapy'
 import { Route as TreatmentsSpineBackPainRouteImport } from './routes/treatments/spine-back-pain'
 import { Route as TreatmentsYogaReikiLucknowRouteImport } from './routes/treatments/yoga-reiki-lucknow'
 
@@ -73,10 +75,22 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TreatmentsAcupressureSujokLucknowRoute =
+  TreatmentsAcupressureSujokLucknowRouteImport.update({
+    id: '/treatments/acupressure-sujok-lucknow',
+    path: '/treatments/acupressure-sujok-lucknow',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TreatmentsGutMetabolicCareRoute =
   TreatmentsGutMetabolicCareRouteImport.update({
     id: '/treatments/gut-metabolic-care',
     path: '/treatments/gut-metabolic-care',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TreatmentsHydrotherapyMudTherapyRoute =
+  TreatmentsHydrotherapyMudTherapyRouteImport.update({
+    id: '/treatments/hydrotherapy-mud-therapy',
+    path: '/treatments/hydrotherapy-mud-therapy',
     getParentRoute: () => rootRouteImport,
   } as any)
 const TreatmentsSpineBackPainRoute = TreatmentsSpineBackPainRouteImport.update({
@@ -102,7 +116,9 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
+  '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
 }
@@ -117,7 +133,9 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
+  '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
 }
@@ -133,7 +151,9 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
+  '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
 }
@@ -150,7 +170,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/treatments/acupressure-sujok-lucknow'
     | '/treatments/gut-metabolic-care'
+    | '/treatments/hydrotherapy-mud-therapy'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
   fileRoutesByTo: FileRoutesByTo
@@ -165,7 +187,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/treatments/acupressure-sujok-lucknow'
     | '/treatments/gut-metabolic-care'
+    | '/treatments/hydrotherapy-mud-therapy'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
   id:
@@ -180,7 +204,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/treatments/acupressure-sujok-lucknow'
     | '/treatments/gut-metabolic-care'
+    | '/treatments/hydrotherapy-mud-therapy'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
   fileRoutesById: FileRoutesById
@@ -196,7 +222,9 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TreatmentsAcupressureSujokLucknowRoute: typeof TreatmentsAcupressureSujokLucknowRoute
   TreatmentsGutMetabolicCareRoute: typeof TreatmentsGutMetabolicCareRoute
+  TreatmentsHydrotherapyMudTherapyRoute: typeof TreatmentsHydrotherapyMudTherapyRoute
   TreatmentsSpineBackPainRoute: typeof TreatmentsSpineBackPainRoute
   TreatmentsYogaReikiLucknowRoute: typeof TreatmentsYogaReikiLucknowRoute
 }
@@ -273,11 +301,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/treatments/acupressure-sujok-lucknow': {
+      id: '/treatments/acupressure-sujok-lucknow'
+      path: '/treatments/acupressure-sujok-lucknow'
+      fullPath: '/treatments/acupressure-sujok-lucknow'
+      preLoaderRoute: typeof TreatmentsAcupressureSujokLucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/treatments/gut-metabolic-care': {
       id: '/treatments/gut-metabolic-care'
       path: '/treatments/gut-metabolic-care'
       fullPath: '/treatments/gut-metabolic-care'
       preLoaderRoute: typeof TreatmentsGutMetabolicCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments/hydrotherapy-mud-therapy': {
+      id: '/treatments/hydrotherapy-mud-therapy'
+      path: '/treatments/hydrotherapy-mud-therapy'
+      fullPath: '/treatments/hydrotherapy-mud-therapy'
+      preLoaderRoute: typeof TreatmentsHydrotherapyMudTherapyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treatments/spine-back-pain': {
@@ -308,7 +350,10 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TreatmentsAcupressureSujokLucknowRoute:
+    TreatmentsAcupressureSujokLucknowRoute,
   TreatmentsGutMetabolicCareRoute: TreatmentsGutMetabolicCareRoute,
+  TreatmentsHydrotherapyMudTherapyRoute: TreatmentsHydrotherapyMudTherapyRoute,
   TreatmentsSpineBackPainRoute: TreatmentsSpineBackPainRoute,
   TreatmentsYogaReikiLucknowRoute: TreatmentsYogaReikiLucknowRoute,
 }
