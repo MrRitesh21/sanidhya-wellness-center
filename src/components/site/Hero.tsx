@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import {
   Accessibility,
   ArrowUpRight,
@@ -26,6 +26,9 @@ import { useClinicData } from "@/lib/clinicSync";
 import { DEFAULT_DOCTOR } from "@/lib/appointment";
 import { cn } from "@/lib/utils";
 import { Stars } from "./Stars";
+
+export const HERO_PRIMARY_IMAGE = heroMassage;
+export const HERO_PRIMARY_MOBILE_IMAGE = heroMassageMobile;
 
 const HERO_SLIDES = [
   {
@@ -62,25 +65,23 @@ export function Hero() {
 
   const [mounted, setMounted] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [enableCarouselSlides, setEnableCarouselSlides] = useState(false);
   const [paused, setPaused] = useState(false);
-
-  const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const mediaY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [0, 72]);
-  const mediaScale = useTransform(scrollYProgress, [0, 1], prefersReduced ? [1, 1] : [1.02, 1.09]);
-  const contentY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [0, -18]);
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+    if (prefersReduced) return;
+    const warmTimer = window.setTimeout(() => {
+      setEnableCarouselSlides(true);
+    }, 3500);
+    return () => window.clearTimeout(warmTimer);
+  }, [prefersReduced]);
 
   useEffect(() => {
     if (!mounted || prefersReduced || paused) return;
     const timer = window.setInterval(() => {
+      setEnableCarouselSlides(true);
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
     return () => window.clearInterval(timer);
@@ -91,16 +92,9 @@ export function Hero() {
   return (
     <div id="top">
       {/* Full-Viewport Minimal Sanctuary Hero */}
-      <section
-        ref={sectionRef}
-        className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-forest-deep text-ivory"
-      >
-        {/* Crossfading Naturopathy Photography with Subtle Scroll Parallax */}
-        <motion.div
-          {...(prefersReduced ? {} : { style: { y: mediaY, scale: mediaScale } })}
-          className="pointer-events-none absolute inset-0 will-change-transform"
-        >
-          {/* Slide 0: Eager SSR LCP image — always in DOM at initial opacity: 1 */}
+      <section className="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-forest-deep text-ivory">
+        {/* Crossfading Naturopathy Photography — Slide 0 loads alone for fastest LCP */}
+        <div className="pointer-events-none absolute inset-0">
           <img
             src={primarySlide.src}
             srcSet={`${primarySlide.mobileSrc} 760w, ${primarySlide.src} 1280w`}
@@ -123,8 +117,7 @@ export function Hero() {
             )}
           />
 
-          {/* Slides 1–3: Loaded post-hydration so initial LCP pays zero extra network cost */}
-          {mounted &&
+          {enableCarouselSlides &&
             !prefersReduced &&
             HERO_SLIDES.slice(1).map((slide, idx) => {
               const index = idx + 1;
@@ -149,7 +142,7 @@ export function Hero() {
                 />
               );
             })}
-        </motion.div>
+        </div>
 
         {/* Directional Deep-Forest Contrast Scrim (No Glassmorphism) */}
         <div
@@ -158,34 +151,31 @@ export function Hero() {
         />
 
         {/* Minimal Asymmetric Editorial Hero Content */}
-        <motion.div
-          {...(prefersReduced ? {} : { style: { y: contentY } })}
-          className="relative z-10 mx-auto w-full max-w-7xl px-4 py-28 sm:px-6 sm:py-32"
-        >
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-28 sm:px-6 sm:py-32">
           <div className="hero-text-settle max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest-deep px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               <Leaf className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{pick("Sector I · Jankipuram, Lucknow", "सेक्टर I · जानकीपुरम, लखनऊ")}</span>
             </p>
 
-            <h1 className="mt-6 font-display text-[2.5rem] font-semibold leading-[1.03] tracking-tight text-ivory text-balance sm:text-6xl lg:text-[4.35rem]">
-              {pick("Reconnect with Nature.", "प्रकृति से जुड़ें।")}{" "}
-              <span className="mt-1 block italic font-medium text-gold">
-                {pick("Rediscover Your Wellbeing.", "स्वस्थ जीवन पुनः पाएं।")}
+            <h1 className="mt-6 font-display text-[2.4rem] font-semibold leading-[1.05] tracking-tight text-ivory text-balance sm:text-5xl lg:text-[4.1rem]">
+              {pick("Naturopathy Centre in", "जानकीपुरम, लखनऊ में")}{" "}
+              <span className="italic font-medium text-gold">
+                {pick("Jankipuram, Lucknow", "प्राकृतिक चिकित्सा केंद्र")}
               </span>
             </h1>
 
-            <h2 className="mt-4 font-display text-xl font-medium tracking-wide text-ivory/95 sm:text-2xl">
+            <p className="mt-4 font-display text-xl font-medium tracking-wide text-ivory/95 sm:text-2xl">
               {pick(
-                "Naturopathy Centre in Jankipuram, Lucknow",
-                "सानिध्य नैचुरोपैथी सेंटर — जानकीपुरम, लखनऊ",
+                "Sanidhya Naturopathy Center — Reconnect with Nature, Rediscover Your Wellbeing",
+                "सानिध्य नैचुरोपैथी सेंटर — प्रकृति से जुड़ें, स्वस्थ जीवन पुनः पाएं",
               )}
-            </h2>
+            </p>
 
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ivory/85 sm:text-lg">
               {pick(
-                `Consult ${doctorName} for 45–60 minute OPD evaluations, hydrotherapy, mud packs, acupressure, Sujok, yoga, and Usui Reiki.`,
-                `${doctorName} से 45–60 मिनट के विस्तृत OPD परामर्श, जल व मिट्टी चिकित्सा, एक्यूप्रेशर, सुजोक, योग और रेकी प्रशिक्षण का लाभ उठाएं।`,
+                `OPD day-care consultations with ${doctorName} (₹${consultationFee}, paid at clinic) for hydrotherapy, mud therapy, herbal steam bath, acupressure, Sujok, yoga, and Usui Reiki.`,
+                `${doctorName} से 45–60 मिनट के OPD परामर्श (₹${consultationFee} क्लिनिक पर देय) — जल व मिट्टी चिकित्सा, हर्बल स्टीम बाथ, एक्यूप्रेशर, सुजोक, योग और रेकी प्रशिक्षण।`,
               )}
             </p>
 
@@ -210,7 +200,7 @@ export function Hero() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Minimal Slide Controls (WCAG Pause + Slide Selectors, Hidden under Reduced Motion) */}
         {mounted && !prefersReduced && (
@@ -220,7 +210,10 @@ export function Hero() {
                 <button
                   key={slide.src}
                   type="button"
-                  onClick={() => setActiveSlide(idx)}
+                  onClick={() => {
+                    setEnableCarouselSlides(true);
+                    setActiveSlide(idx);
+                  }}
                   aria-label={`View clinic photograph ${idx + 1} of ${HERO_SLIDES.length}`}
                   aria-current={activeSlide === idx ? "true" : undefined}
                   className="flex min-h-[36px] min-w-[28px] items-center justify-center px-1"
@@ -267,21 +260,33 @@ export function Hero() {
                 </span>
               </div>
               <span className="text-xs text-muted-foreground">
-                {pick(`${clinic.reviewCount} verified Google reviews`, `${clinic.reviewCount} सत्यापित गूगल समीक्षाएं`)}
+                {pick(
+                  `${clinic.reviewCount} verified Google reviews`,
+                  `${clinic.reviewCount} सत्यापित गूगल समीक्षाएं`,
+                )}
               </span>
             </a>
 
-            <div className="flex flex-col gap-1 pt-4 sm:pt-0 lg:px-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-forest">
+            <Link
+              to="/consultation-fees"
+              className="group flex flex-col gap-1 pt-4 sm:pt-0 lg:px-6"
+            >
+              <div className="flex items-center gap-2 text-sm font-semibold text-forest group-hover:text-gold-deep">
                 <Stethoscope className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
                 <span className="tabular-nums">
-                  {pick(`₹${consultationFee} OPD Consultation`, `₹${consultationFee} OPD परामर्श शुल्क`)}
+                  {pick(
+                    `₹${consultationFee} OPD Consultation`,
+                    `₹${consultationFee} OPD परामर्श शुल्क`,
+                  )}
                 </span>
               </div>
               <span className="text-xs text-muted-foreground">
-                {pick("45–60 min evaluation · Paid at clinic", "45–60 मिनट परामर्श · क्लिनिक पर देय")}
+                {pick(
+                  "45–60 min evaluation · Paid at clinic",
+                  "45–60 मिनट परामर्श · क्लिनिक पर देय",
+                )}
               </span>
-            </div>
+            </Link>
 
             <div className="flex flex-col gap-1 pt-4 sm:pt-0 lg:px-6">
               <div className="flex items-center gap-2 text-sm font-semibold text-forest">
@@ -300,7 +305,9 @@ export function Hero() {
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Accessibility className="h-3.5 w-3.5 shrink-0 text-forest" aria-hidden="true" />
-                <span>{pick("Wheelchair-accessible ground floor", "भूतल पर सहज प्रवेश व पार्किंग")}</span>
+                <span>
+                  {pick("Wheelchair-accessible ground floor", "भूतल पर सहज प्रवेश व पार्किंग")}
+                </span>
               </span>
             </div>
           </div>

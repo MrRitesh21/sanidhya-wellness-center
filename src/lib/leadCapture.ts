@@ -55,7 +55,9 @@ export function buildLeadPayload(data: LeadInput) {
   const time = timeLabel(data.time);
   const messageParts = [data.reason];
   if (data.appointmentType) {
-    messageParts.push(`Appointment type: ${data.appointmentType === "offline" ? "In-clinic" : "Online"}`);
+    messageParts.push(
+      `Appointment type: ${data.appointmentType === "offline" ? "In-clinic" : "Online"}`,
+    );
   }
   if (data.message) messageParts.push(`Additional note: ${data.message}`);
   return {

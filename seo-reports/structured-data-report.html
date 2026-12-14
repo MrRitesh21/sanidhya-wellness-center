@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Structured Data &amp; Schema.org Report — Sanidhya Naturopathy Center</title>
+    <style>
+      :root {
+        --bg-page: #f4f7f5;
+        --bg-tint: #eaf0ec;
+        --surface: #ffffff;
+        --forest: #163024;
+        --forest-mid: #234736;
+        --gold: #73571f;
+        --gold-soft: #f6eedb;
+        --sage-soft: #e6efe9;
+        --ink: #1a241f;
+        --muted: #526059;
+        --border: #d5dfd9;
+        --warn-bg: #fef6e6;
+        --warn-ink: #8a5200;
+        --warn-border: #f1d39a;
+        --ok-bg: #e7f3ec;
+        --ok-ink: #165134;
+        --ok-border: #b8dac6;
+        --info-bg: #eef3f8;
+        --info-ink: #1f4870;
+        --info-border: #c6d7e9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-page);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      header.hero {
+        background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+        color: #faf8f1;
+        border-radius: 18px;
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 1.75rem;
+        box-shadow: 0 12px 32px rgba(22, 48, 36, 0.12);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e4c98b;
+        margin: 0 0 0.65rem;
+      }
+
+      header.hero h1 {
+        margin: 0;
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        line-height: 1.18;
+        font-weight: 700;
+      }
+
+      header.hero p.subtitle {
+        margin: 0.75rem 0 0;
+        max-width: 78ch;
+        color: #e7e3d6;
+        font-size: 0.98rem;
+      }
+
+      .meta-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.25rem;
+        margin-top: 1.35rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid rgba(250, 248, 241, 0.18);
+        font-size: 0.84rem;
+        color: #e7e3d6;
+      }
+
+      .meta-strip strong {
+        color: #ffffff;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.15rem 1.25rem;
+      }
+
+      .kpi-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .kpi-value {
+        margin-top: 0.35rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--forest);
+        line-height: 1.2;
+      }
+
+      .kpi-note {
+        margin-top: 0.3rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem 1.65rem;
+        margin-bottom: 1.5rem;
+      }
+
+      section.card h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.3rem;
+        color: var(--forest);
+      }
+
+      section.card p.lead {
+        margin: 0 0 1.15rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      h3 {
+        margin: 1.15rem 0 0.5rem;
+        font-size: 1.02rem;
+        color: var(--forest);
+      }
+
+      .graph-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .node-card {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+
+      .node-card.accent {
+        background: #f9f6ee;
+        border-color: #dfd2b5;
+      }
+
+      .node-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .node-title {
+        margin: 0.2rem 0 0.35rem;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--forest);
+      }
+
+      .node-desc {
+        margin: 0;
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        font-size: 0.87rem;
+        text-align: left;
+      }
+
+      thead th {
+        background: var(--bg-tint);
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: #f8fbf9;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.82em;
+        background: var(--bg-tint);
+        color: var(--forest);
+        padding: 0.12rem 0.38rem;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        word-break: break-word;
+      }
+
+      pre.snippet {
+        margin: 0.75rem 0 0;
+        background: #17271f;
+        color: #f4f1e8;
+        padding: 1rem 1.15rem;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .badge-ok {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+        border: 1px solid var(--ok-border);
+      }
+
+      .badge-warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border: 1px solid var(--warn-border);
+      }
+
+      .badge-info {
+        background: var(--info-bg);
+        color: var(--info-ink);
+        border: 1px solid var(--info-border);
+      }
+
+      .callout {
+        background: var(--info-bg);
+        border: 1px solid var(--info-border);
+        border-radius: 10px;
+        padding: 0.95rem 1.15rem;
+        font-size: 0.88rem;
+        margin-top: 1rem;
+      }
+
+      .callout.warn {
+        background: var(--warn-bg);
+        border-color: var(--warn-border);
+      }
+
+      ul.clean {
+        margin: 0.45rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.88rem;
+      }
+
+      ul.clean li {
+        margin-bottom: 0.45rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+      }
+
+      .subcard {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+      }
+
+      .subcard h3 {
+        margin-top: 0;
+      }
+
+      footer.report-footer {
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 1rem 0.85rem 3rem;
+        }
+        header.hero,
+        section.card {
+          padding: 1.2rem 1rem;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        section.card,
+        .kpi,
+        .node-card {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>Sanidhya Naturopathy Center — Structured Data &amp; JSON-LD Report</h1>
+        <p class="subtitle">
+          Verified audit of the sitewide Schema.org JSON-LD entity graph, inter-entity <code>@id</code>
+          referencing, Schema.org specification compliance fixes, and rich-result / AI-grounding policy
+          guardrails implemented in <code>src/lib/seo.ts</code> and route head loaders.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Root Builders:</strong> <code>src/lib/seo.ts</code> &amp; <code>src/routes/__root.tsx</code></span>
+          <span><strong>Origin Anchor:</strong> <code>https://www.sanidhyanaturopathy.in</code></span>
+          <span><strong>Primary Entities:</strong> <code>#website</code>, <code>#clinic</code>, <code>#physician</code></span>
+          <span><strong>Verified Date:</strong> 2026-12-15</span>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Structured Data Summary">
+        <article class="kpi">
+          <div class="kpi-label">Global Root Entities</div>
+          <div class="kpi-value"><code>#clinic</code> + <code>#website</code></div>
+          <div class="kpi-note">Emitted on every SSR route via <code>__root.tsx</code></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-label">Shared Graph Helpers</div>
+          <div class="kpi-value">8 Builders</div>
+          <div class="kpi-note"><code>buildClinicSchema</code>, <code>buildPhysicianSchema</code>, <code>buildArticleSchema</code>, etc.</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-label">Schema Spec Fixes Applied</div>
+          <div class="kpi-value">6 Structural Fixes</div>
+          <div class="kpi-note">Multi-typing, <code>@id</code> refs, <code>CourseInstance</code> <code>Place</code>, unified address</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-label">Fabricated Data Count</div>
+          <div class="kpi-value">0</div>
+          <div class="kpi-note">Only verified GBP rating (4.7/48) &amp; explicit <code>undefined</code> geo guard</div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>1. Full JSON-LD Entity Graph Architecture</h2>
+        <p class="lead">
+          All page-level schemas connect cleanly back to three stable canonical <code>@id</code> anchors
+          using <code>websiteRef(origin)</code>, <code>clinicRef(origin)</code>, and
+          <code>physicianRef(origin)</code> in <code>src/lib/seo.ts</code>.
+        </p>
+
+        <div class="graph-grid">
+          <div class="node-card">
+            <div class="node-id">/#website</div>
+            <div class="node-title">WebSite (<code>buildWebSiteSchema</code>)</div>
+            <p class="node-desc">
+              <code>inLanguage: ["en-IN", "hi-IN"]</code>, <code>alternateName</code> variants, linked via
+              <code>publisher: clinicRef(origin)</code>.
+            </p>
+          </div>
+
+          <div class="node-card">
+            <div class="node-id">/#clinic</div>
+            <div class="node-title">MedicalClinic · LocalBusiness · Organization</div>
+            <p class="node-desc">
+              Emitted by <code>buildClinicSchema()</code> with <code>clinicAddressSchema()</code>,
+              <code>openingHoursSpecification</code>, 10 Lucknow <code>areaServed</code> places,
+              <code>amenityFeature</code>, <code>aggregateRating</code> (4.7 / 48), and <code>ReserveAction</code>.
+            </p>
+          </div>
+
+          <div class="node-card accent">
+            <div class="node-id">/doctor#physician</div>
+            <div class="node-title">Physician · Person (<code>buildPhysicianSchema</code>)</div>
+            <p class="node-desc">
+              Embedded as <code>mainEntity</code> of <code>ProfilePage</code> on <code>/doctor</code>;
+              linked via <code>worksFor: clinicRef(origin)</code> and referenced as <code>author</code> /
+              <code>reviewedBy</code> / <code>performer</code>.
+            </p>
+          </div>
+
+          <div class="node-card">
+            <div class="node-id">&lt;pageUrl&gt;#webpage</div>
+            <div class="node-title">WebPage / MedicalWebPage / CollectionPage / AboutPage / ContactPage</div>
+            <p class="node-desc">
+              Emitted by <code>buildWebPageSchema()</code> with <code>isPartOf: websiteRef</code>,
+              <code>about: clinicRef</code>, and optional <code>reviewedBy: physicianRef</code>.
+            </p>
+          </div>
+
+          <div class="node-card">
+            <div class="node-id">&lt;pageUrl&gt;#breadcrumb</div>
+            <div class="node-title">BreadcrumbList (<code>buildBreadcrumbSchema</code>)</div>
+            <p class="node-desc">
+              1-indexed <code>ListItem</code> hierarchy with absolute URLs across all sub-routes
+              (depth 1 and depth 2).
+            </p>
+          </div>
+
+          <div class="node-card accent">
+            <div class="node-id">&lt;pageUrl&gt;#article</div>
+            <div class="node-title">MedicalWebPage · Article (<code>buildArticleSchema</code>)</div>
+            <p class="node-desc">
+              Used on the 5 patient guides under <code>/health-guides/*</code> with
+              <code>author</code> &amp; <code>reviewedBy: physicianRef</code>, <code>publisher: clinicRef</code>,
+              <code>datePublished</code>, <code>dateModified</code>, <code>lastReviewed</code>, and <code>citation</code>.
+            </p>
+          </div>
+        </div>
+
+        <h3>Specialized Domain Entities Linked into the Graph</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Schema Type(s)</th>
+                <th>Emitted On Route(s)</th>
+                <th>Key Properties &amp; Graph Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Service</code></td>
+                <td><code>/services</code> (23 items in <code>ItemList</code>), <code>/treatments/naturopathy</code>, <code>/treatments/spine-back-pain</code>, <code>/treatments/gut-metabolic-care</code>, <code>/treatments/diet-nutrition</code>, <code>/treatments/yoga-reiki-lucknow</code></td>
+                <td><code>provider: clinicRef(origin)</code>, <code>serviceType</code>, <code>areaServed</code>; <code>/treatments/naturopathy</code> also attaches <code>performer: physicianRef(origin)</code> and <code>Offer</code> (<code>₹600</code> <code>INR</code>).</td>
+              </tr>
+              <tr>
+                <td><code>MedicalTherapy</code> &amp; <code>["MedicalTherapy", "Service"]</code></td>
+                <td><code>/treatments/naturopathy</code> (<code>MedicalTherapy</code>); <code>/treatments/hydrotherapy-mud-therapy</code> &amp; <code>/treatments/acupressure-sujok-lucknow</code> (<code>["MedicalTherapy", "Service"]</code>)</td>
+                <td><code>provider: clinicRef(origin)</code>, <code>areaServed: "Lucknow, Uttar Pradesh"</code>; <code>/treatments/naturopathy</code> adds <code>recognizingAuthority</code> (Ministry of AYUSH) and <code>relevantSpecialty: "Naturopathy"</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Course</code> + <code>CourseInstance</code></td>
+                <td><code>/services</code> (Level I &amp; Level II courses) &amp; <code>/treatments/yoga-reiki-lucknow</code></td>
+                <td><code>provider: clinicRef(origin)</code>, <code>hasCourseInstance</code> with <code>courseMode: "Onsite"</code> and <code>location</code> as <code>Place</code> + <code>clinicAddressSchema()</code>.</td>
+              </tr>
+              <tr>
+                <td><code>FAQPage</code></td>
+                <td><code>/</code> (<code>HOMEPAGE_FAQ_SCHEMA_ITEMS</code>), <code>/faq</code> (<code>FAQ_SCHEMA_ITEMS</code>), <code>/results</code> (<code>RESULTS_FAQS</code>)</td>
+                <td>Emitted by <code>buildFaqSchema()</code> with <code>Question</code> &rarr; <code>acceptedAnswer: Answer</code> pairs matching visible page Q&amp;A.</td>
+              </tr>
+              <tr>
+                <td><code>ReserveAction</code></td>
+                <td>Global <code>#clinic</code> (<code>buildClinicSchema</code>) &amp; <code>/booking</code> (<code>MedicalWebPage.potentialAction</code>)</td>
+                <td>Links appointment intent directly to <code>https://www.sanidhyanaturopathy.in/booking</code> (<code>EntryPoint</code> + <code>Reservation</code> result on <code>#clinic</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre class="snippet" aria-label="Entity Linking Graph Flow">/#website  ──publisher──▶  /#clinic  ◀──worksFor──  /doctor#physician
+   ▲                         ▲    ▲                      ▲   ▲
+   │ isPartOf                │    │ provider             │   │ author / reviewedBy
+   │                         │    └─ Service / Course    │   │
+&lt;url&gt;#webpage ────about──────┘                           │   │
+   │                                                     │   │
+   └──────────────reviewedBy (when includeReviewer)──────┘   │
+&lt;url&gt;#article ────publisher──▶ /#clinic                      │
+   └──────────────author / reviewedBy────────────────────────┘</pre>
+      </section>
+
+      <section class="card">
+        <h2>2. Exact Schema.org Fixes Implemented</h2>
+        <p class="lead">
+          Each structural pattern below was engineered to eliminate validator warnings, prevent entity
+          fragmentation, and comply with current Google Structured Data policies.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fix / Pattern</th>
+                <th>Problem Prevented</th>
+                <th>Verified Implementation</th>
+                <th>Code Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Multi-Type Clinic Node</strong><br /><code>["MedicalClinic", "LocalBusiness", "Organization"]</code></td>
+                <td>Using only <code>MedicalClinic</code> can omit Organization/LocalBusiness properties (like <code>logo</code>, <code>priceRange</code>, or <code>sameAs</code>) in strict parsers.</td>
+                <td><code>buildClinicSchema()</code> sets <code>"@type": ["MedicalClinic", "LocalBusiness", "Organization"]</code> on <code>/#clinic</code> with <code>ImageObject</code> logo (512&times;512), <code>priceRange</code>, <code>medicalSpecialty</code>, <code>amenityFeature</code>, and <code>openingHoursSpecification</code>.</td>
+                <td><code>src/lib/seo.ts</code><br />(<code>buildClinicSchema</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>2. Unified <code>clinicAddressSchema()</code></strong></td>
+                <td>Drifting or inconsistent <code>PostalAddress</code> blocks across clinic, course, and location schemas.</td>
+                <td>Single helper builds <code>PostalAddress</code> directly from <code>clinic.address</code> (<code>H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram</code>, <code>Lucknow</code>, <code>Uttar Pradesh</code>, <code>226021</code>, <code>IN</code>) and is reused in <code>#clinic</code> and <code>CourseInstance.location</code>.</td>
+                <td><code>src/lib/seo.ts</code>, <code>src/routes/services.tsx</code>, <code>src/routes/treatments/yoga-reiki-lucknow.tsx</code></td>
+              </tr>
+              <tr>
+                <td><strong>3. <code>clinicRef(origin)</code> Entity Linking</strong></td>
+                <td>Inline duplicate <code>Organization</code> / <code>MedicalClinic</code> objects across 20+ routes fragmenting knowledge-graph identity.</td>
+                <td><code>clinicRef(origin)</code> returns <code>{ "@id": "${origin}/#clinic" }</code>, used as <code>publisher</code>, <code>about</code>, <code>worksFor</code>, <code>provider</code>, and <code>mainEntity</code> across root and leaf routes.</td>
+                <td><code>src/lib/seo.ts</code> &amp; route <code>head()</code> hooks</td>
+              </tr>
+              <tr>
+                <td><strong>4. <code>["MedicalTherapy", "Service"]</code> Fix</strong></td>
+                <td><code>MedicalTherapy</code> alone does not define <code>provider</code> or <code>areaServed</code> in Schema.org, triggering validator property errors.</td>
+                <td>Treatment pages <code>/treatments/hydrotherapy-mud-therapy</code> and <code>/treatments/acupressure-sujok-lucknow</code> type their offering as <code>["MedicalTherapy", "Service"]</code> so <code>provider</code> and <code>areaServed</code> are valid; <code>/treatments/naturopathy</code> separates <code>MedicalTherapy</code> and <code>Service</code> cleanly.</td>
+                <td><code>src/routes/treatments/hydrotherapy-mud-therapy.tsx</code>, <code>acupressure-sujok-lucknow.tsx</code></td>
+              </tr>
+              <tr>
+                <td><strong>5. <code>CourseInstance</code> <code>Place</code> Fix</strong></td>
+                <td>Google Course validation rejects plain string locations or bare Organization nodes inside <code>CourseInstance.location</code>.</td>
+                <td>Reiki courses on <code>/services</code> and <code>/treatments/yoga-reiki-lucknow</code> nest <code>hasCourseInstance</code> &rarr; <code>CourseInstance</code> with <code>courseMode: "Onsite"</code> and <code>location: { "@type": "Place", name: clinic.name, address: clinicAddressSchema() }</code>.</td>
+                <td><code>src/routes/services.tsx</code>, <code>src/routes/treatments/yoga-reiki-lucknow.tsx</code></td>
+              </tr>
+              <tr>
+                <td><strong>6. <code>FAQPage</code> Policy Alignment</strong></td>
+                <td>Expecting FAQ rich snippets in Google Search despite Google’s restriction of <code>FAQPage</code> rich results to authoritative government/health sites (and May 2026 policy guidance).</td>
+                <td><code>buildFaqSchema()</code> is retained on <code>/</code>, <code>/faq</code>, and <code>/results</code> strictly as <strong>machine-readable Q&amp;A context for AI retrieval/answer engines</strong>—not for Google SERP FAQ rich-result acquisition—and always mirrors visible page answers.</td>
+                <td><code>src/lib/seo.ts</code>, <code>src/routes/index.tsx</code>, <code>faq.tsx</code>, <code>results.tsx</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>May 2026 Google <code>FAQPage</code> Policy Note:</strong> Google restricts visible
+          <code>FAQPage</code> rich results in standard SERPs primarily to well-known government and
+          authoritative health domains. Sanidhya’s <code>FAQPage</code> JSON-LD blocks are intentionally
+          maintained for structured entity extraction by AI search/answer engines (Google AI Overviews,
+          ChatGPT Search, Perplexity, Bing Copilot) while strictly matching on-page visible copy.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Validation &amp; Policy Compliance Checklist</h2>
+        <p class="lead">
+          Grounding and verification guardrails enforced in code, plus step-by-step external validator
+          checks to run on production SSR output.
+        </p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Code-Enforced Policy Guardrails</h3>
+            <ul class="clean">
+              <li><span class="badge badge-ok">Verified</span> <strong>Zero Fabricated Reviews:</strong> <code>aggregateRating</code> uses verified GBP figures (<code>4.7</code> across <code>48</code> reviews) anchored to <code>sameAs</code> / <code>hasMap</code> Place ID <code>ChIJJ80omK1XmTkRSp7MzWn02MU</code>.</li>
+              <li><span class="badge badge-ok">Verified</span> <strong>Zero Fabricated Coordinates:</strong> <code>clinic.geo</code> in <code>src/lib/clinic.ts</code> is <code>undefined</code> until verified from GBP; <code>buildClinicSchema()</code> conditionally emits <code>GeoCoordinates</code> only when <code>clinic.geo</code> is populated.</li>
+              <li><span class="badge badge-warn">Pending Owner Check</span> <strong>Practitioner Credentials:</strong> <code>DEFAULT_DOCTOR.qualifications</code> (<code>"BNYS / BAMS, MD (Naturopathy &amp; Holistic Medicine)"</code>) in <code>src/lib/appointment.ts</code> requires clinic owner confirmation; note <code>buildPhysicianSchema()</code> avoids emitting unverified credential arrays.</li>
+              <li><span class="badge badge-ok">Verified</span> <strong>Noindex Hygiene:</strong> <code>/seo-monitor</code> and 404 pages omit canonical links and emit <code>noindex, nofollow</code>.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>External Validator Verification Steps</h3>
+            <ul class="clean">
+              <li><strong>Step 1 — Google Rich Results Test:</strong> Test live SSR URLs for <code>/</code>, <code>/doctor</code>, <code>/services</code>, <code>/treatments/yoga-reiki-lucknow</code>, and <code>/health-guides/visiting-sanidhya-jankipuram-guide</code> to confirm zero errors on <code>LocalBusiness</code>, <code>BreadcrumbList</code>, <code>ProfilePage</code>, <code>Course</code>, and <code>Article</code>.</li>
+              <li><strong>Step 2 — Schema.org Validator:</strong> Validate full JSON-LD graph resolution across <code>/#website</code>, <code>/#clinic</code>, <code>/doctor#physician</code>, and <code>["MedicalTherapy", "Service"]</code> nodes (confirming zero unknown-property warnings).</li>
+              <li><strong>Step 3 — GeoCoordinates Rollout Check:</strong> Once GBP pin coordinates are added to <code>clinic.geo</code> in <code>src/lib/clinic.ts</code>, re-run Rich Results Test on <code>/</code> to verify <code>GeoCoordinates.latitude</code> and <code>longitude</code> serialize as numbers inside <code>#clinic</code>.</li>
+              <li><strong>Step 4 — Live SSR HTML Curl Check:</strong> Confirm JSON-LD <code>&lt;script type="application/ld+json"&gt;</code> tags are present in initial server-rendered HTML without requiring client JS execution.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="report-footer">
+        Generated from verified repository sources for Sanidhya Naturopathy Center · Canonical Origin: https://www.sanidhyanaturopathy.in
+      </footer>
+    </main>
+  </body>
+</html>

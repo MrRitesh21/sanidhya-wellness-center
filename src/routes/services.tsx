@@ -32,9 +32,15 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { clinic, fullAddress, whatsappLink, type ServiceItem } from "@/lib/clinic";
+import { clinic, whatsappLink, type ServiceItem } from "@/lib/clinic";
 import { SERVICES_HI, useLanguage } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  clinicAddressSchema,
+  clinicRef,
+  getRequestOrigin,
+} from "@/lib/seo";
 import { Reveal, SectionHeading } from "@/components/site/primitives";
 import { ClinicalCases } from "@/components/site/ClinicalCases";
 import { cn } from "@/lib/utils";
@@ -483,7 +489,8 @@ const SEARCH_KEYWORDS: Record<string, string> = {
   "reiki-healing": "energy healing aura chakra touch relaxation positive",
   "reiki-training":
     "course certificate class level 1 level 2 attunement training learn degree master",
-  "past-life-regression": "hypnosis hypnotherapy past life regression fear phobia subconscious purva janam",
+  "past-life-regression":
+    "hypnosis hypnotherapy past life regression fear phobia subconscious purva janam",
   srt: "srt clearing charts subconscious patterns blocks response therapy",
   "spiritual-therapy": "spiritual aatma soul counselling peace grief purpose forgiveness",
   "mental-wellbeing": "mental health depression mood sadness burnout anxiety mind counselling",
@@ -613,18 +620,11 @@ export const Route = createFileRoute("/services")({
   loader: () => ({ origin: getRequestOrigin() }),
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? "";
-    const providerRef = {
-      "@type": "MedicalClinic",
+    const provider = clinicRef(origin);
+    const courseLocation = {
+      "@type": "Place",
       name: clinic.name,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "H-D/98, Sector I Main Road, Janki Vihar Colony, Jankipuram",
-        addressLocality: "Lucknow",
-        addressRegion: "Uttar Pradesh",
-        postalCode: "226021",
-        addressCountry: "IN",
-      },
-      telephone: clinic.phoneDisplay,
+      address: clinicAddressSchema(),
     };
 
     return buildPageMeta({
@@ -657,7 +657,7 @@ export const Route = createFileRoute("/services")({
                 name: svc.title,
                 description: svc.description,
                 serviceType: svc.category,
-                provider: providerRef,
+                provider,
               },
             })),
           },
@@ -668,15 +668,11 @@ export const Route = createFileRoute("/services")({
           name: "Usui Reiki Level I Certificate Course (1st Degree)",
           description:
             "Foundational Usui Reiki workshop covering personal attunement, 12 hand positions, self-healing routines, and completion certification in Jankipuram, Lucknow.",
-          provider: {
-            "@type": "Organization",
-            name: clinic.name,
-            sameAs: origin || undefined,
-          },
+          provider,
           hasCourseInstance: {
             "@type": "CourseInstance",
             courseMode: "Onsite",
-            location: fullAddress,
+            location: courseLocation,
           },
         },
         {
@@ -685,15 +681,11 @@ export const Route = createFileRoute("/services")({
           name: "Usui Reiki Level II Certificate Course (2nd Degree)",
           description:
             "Advanced Usui Reiki workshop covering traditional symbols, distance healing protocols, and practitioner ethics at Sanidhya Naturopathy Center, Lucknow.",
-          provider: {
-            "@type": "Organization",
-            name: clinic.name,
-            sameAs: origin || undefined,
-          },
+          provider,
           hasCourseInstance: {
             "@type": "CourseInstance",
             courseMode: "Onsite",
-            location: fullAddress,
+            location: courseLocation,
           },
         },
       ],
@@ -703,6 +695,11 @@ export const Route = createFileRoute("/services")({
 });
 
 const SPECIALIZED_GUIDES = [
+  {
+    to: "/treatments/naturopathy" as const,
+    en: "Naturopathy Consultation & Panchamahabhuta",
+    hi: "प्राकृतिक चिकित्सा व पंचमहाभूत",
+  },
   {
     to: "/treatments/hydrotherapy-mud-therapy" as const,
     en: "Hydrotherapy, Mud & Steam Bath",
@@ -722,6 +719,11 @@ const SPECIALIZED_GUIDES = [
     to: "/treatments/gut-metabolic-care" as const,
     en: "Digestive, Sugar & BP Care",
     hi: "पाचन, शुगर व बीपी देखभाल",
+  },
+  {
+    to: "/treatments/diet-nutrition" as const,
+    en: "Satvik Diet & Nutrition",
+    hi: "सात्विक आहार व पोषण",
   },
   {
     to: "/treatments/yoga-reiki-lucknow" as const,
@@ -764,7 +766,10 @@ function ServicesPage() {
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                {pick("23 Natural Modalities · Jankipuram, Lucknow", "23 प्राकृतिक थैरेपी व सेवाएं · जानकीपुरम, लखनऊ")}
+                {pick(
+                  "23 Natural Modalities · Jankipuram, Lucknow",
+                  "23 प्राकृतिक थैरेपी व सेवाएं · जानकीपुरम, लखनऊ",
+                )}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
                 {pick("Therapies, yoga, and", "प्राकृतिक चिकित्सा, योग एवं")}{" "}
@@ -799,6 +804,18 @@ function ServicesPage() {
               <Phone className="h-4 w-4 text-gold-deep" aria-hidden="true" />
               <span>{pick(`Call ${clinic.phoneDisplay}`, `कॉल ${clinic.phoneDisplay}`)}</span>
             </a>
+            <Link
+              to="/consultation-fees"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
+            >
+              {pick("OPD Fees (₹600)", "OPD शुल्क (₹600)")}
+            </Link>
+            <Link
+              to="/facilities"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
+            >
+              {pick("Clinic Facilities", "क्लिनिक सुविधाएं")}
+            </Link>
             <a
               href={whatsappLink(
                 "Hello Sanidhya Naturopathy Center, I would like to enquire about your therapy services.",
@@ -1193,8 +1210,7 @@ function ServicesPage() {
             eyebrow="Clinical Focus Areas"
             title={
               <>
-                Health Concerns We{" "}
-                <span className="italic text-gold-deep">Support Naturally</span>
+                Health Concerns We <span className="italic text-gold-deep">Support Naturally</span>
               </>
             }
             description="Every enquiry starts with an individualized OPD evaluation combining diet correction, water or mud therapy, acupressure, and restorative habits."
@@ -1280,6 +1296,30 @@ function ServicesPage() {
               );
             })}
           </Reveal>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              to="/facilities"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest transition-colors hover:bg-ivory"
+            >
+              <span>
+                {pick("Inspect therapy rooms & facilities", "सभी चिकित्सा कक्ष व सुविधाएं देखें")}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/consultation-fees"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest transition-colors hover:bg-ivory"
+            >
+              <span>
+                {pick(
+                  "View transparent OPD & therapy fee guide",
+                  "OPD एवं थैरेपी शुल्क विवरण देखें",
+                )}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -1295,8 +1335,7 @@ function ServicesPage() {
             eyebrow="How Care Is Structured"
             title={
               <>
-                Four Clear Steps from{" "}
-                <span className="italic text-gold">Visit to Recovery</span>
+                Four Clear Steps from <span className="italic text-gold">Visit to Recovery</span>
               </>
             }
             description="Gradual, practical steps built around clear assessment and consistent home routines."
@@ -1308,13 +1347,35 @@ function ServicesPage() {
                 <span className="font-display text-4xl font-semibold text-gold tabular-nums">
                   {step.num}
                 </span>
-                <h3 className="mt-3 font-display text-xl font-semibold text-ivory">
-                  {step.title}
-                </h3>
+                <h3 className="mt-3 font-display text-xl font-semibold text-ivory">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ivory/80">{step.desc}</p>
               </div>
             ))}
           </Reveal>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              to="/facilities"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest transition-colors hover:bg-ivory"
+            >
+              <span>
+                {pick("Inspect therapy rooms & facilities", "सभी चिकित्सा कक्ष व सुविधाएं देखें")}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/consultation-fees"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest transition-colors hover:bg-ivory"
+            >
+              <span>
+                {pick(
+                  "View transparent OPD & therapy fee guide",
+                  "OPD एवं थैरेपी शुल्क विवरण देखें",
+                )}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

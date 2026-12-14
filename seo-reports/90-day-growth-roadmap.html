@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90-Day SEO, Local &amp; AI Visibility Growth Roadmap — Sanidhya Naturopathy Center</title>
+  <style>
+    :root {
+      --bg: #faf8f1;
+      --surface: #ffffff;
+      --surface-alt: #f3efe3;
+      --ink: #1d2b24;
+      --muted: #55635c;
+      --forest: #1f4d3a;
+      --forest-deep: #153628;
+      --gold: #a87b2d;
+      --gold-soft: #f6eedc;
+      --border: #e2dccb;
+      --ok-bg: #e7f4ec;
+      --ok-ink: #185c37;
+      --warn-bg: #fdf3dc;
+      --warn-ink: #8a5a08;
+      --err-bg: #fdeaea;
+      --err-ink: #8f1f1f;
+      --info-bg: #e9f1f8;
+      --info-ink: #1b4d7a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 100%);
+      color: #faf8f1;
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(21, 54, 40, 0.14);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e7c989;
+      margin: 0 0 8px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    header.hero p.subtitle {
+      margin: 0;
+      color: #e5ece7;
+      max-width: 860px;
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: #faf8f1;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 24px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--forest-deep);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .toc a:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    h2 {
+      font-size: 21px;
+      color: var(--forest-deep);
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      color: var(--forest);
+      margin: 18px 0 8px;
+    }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 6px 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      color: var(--forest-deep);
+      word-break: break-word;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(29, 43, 36, 0.04);
+    }
+
+    .card-muted {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .phase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f5f9f6;
+      border: 1px solid #c5dccf;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 22px 0 14px;
+    }
+
+    .phase-header.phase-2 { background: #fdf8ec; border-color: #e6d3a3; }
+    .phase-header.phase-3 { background: #f2f7fb; border-color: #c2d6e8; }
+
+    .phase-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-err { background: var(--err-bg); color: var(--err-ink); }
+    .badge-info { background: var(--info-bg); color: var(--info-ink); }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin: 14px 0 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--forest-deep);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .callout {
+      border: 1px solid #d9c290;
+      background: var(--gold-soft);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .callout strong { color: var(--forest-deep); }
+
+    .check-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--forest);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-right: 6px;
+      background: #fff;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      header.hero { padding: 22px 18px; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .container { padding: 0; max-width: none; }
+      header.hero { box-shadow: none; }
+      .card, .table-wrap, .phase-header { break-inside: avoid; box-shadow: none; }
+      .toc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">90-Day Execution Plan · Organic Search, Local Pack &amp; AI/GEO Authority</p>
+      <h1>90-Day Growth Roadmap &amp; Owner Approvals Checklist</h1>
+      <p class="subtitle">
+        Operational growth roadmap for <strong>Sanidhya Naturopathy Center</strong>
+        (<code>https://www.sanidhyanaturopathy.in</code> · Sector I, Jankipuram, Lucknow 226021), synchronized with
+        <code>seo-reports/content-calendar.csv</code>, <code>seo-reports/local-citation-audit.csv</code>,
+        <code>seo-reports/ai-visibility-baseline.csv</code>, and the 26 live indexable routes in <code>src/routes/sitemap[.]xml.ts</code>.
+      </p>
+      <div class="meta-strip">
+        <span class="meta-pill">3 Execution Phases (Days 1–90)</span>
+        <span class="meta-pill">25 Editorial Sprints (12 Weeks)</span>
+        <span class="meta-pill">15 Citation &amp; Entity Targets</span>
+        <span class="meta-pill">10 Bilingual AI Benchmark Prompts</span>
+        <span class="meta-pill">Baseline: 4.7/5 · 48 GBP Reviews</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Roadmap sections">
+      <a href="#baseline">Baseline Readiness</a>
+      <a href="#phase-1">Days 1–30: Foundation &amp; NAP</a>
+      <a href="#phase-2">Days 31–60: Local PR &amp; Content</a>
+      <a href="#phase-3">Days 61–90: AI Visibility &amp; Video</a>
+      <a href="#calendar-sync">12-Week Calendar Alignment</a>
+      <a href="#approvals">Owner Approvals &amp; Access Checklist</a>
+    </nav>
+
+    <!-- BASELINE -->
+    <section id="baseline">
+      <h2>Baseline Codebase &amp; Growth Targets</h2>
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="kpi-label">Live Technical Surface</div>
+          <div class="kpi-value"><span class="badge badge-ok">26 URLs Live</span></div>
+          <div class="kpi-note">Includes 7 <code>/treatments/*</code> routes, <code>/health-guides</code> hub + 5 guides, <code>/robots.txt</code>, <code>/sitemap.xml</code>, and <code>/llms.txt</code>.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Bilingual Readiness</div>
+          <div class="kpi-value">EN | हिन्दी</div>
+          <div class="kpi-note">Client-side toggle live; roadmap expands SSR-visible Hindi summaries for P09/P10 AI retrieval queries.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Off-Page Citation Debt</div>
+          <div class="kpi-value"><span class="badge badge-warn">12+ Platforms</span></div>
+          <div class="kpi-note">Justdial/Sulekha legacy misspellings ("Accupressure", "Yog/Yoga") + missing Practo, Lybrate, Bing &amp; Apple pins.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">CWV &amp; Monitoring</div>
+          <div class="kpi-value"><code>/seo-monitor</code></div>
+          <div class="kpi-note">Internal <code>noindex</code> dashboard tracks LCP &le; 2.5s, INP &le; 200ms, CLS &le; 0.1, GA4 events, and P01–P10 prompts.</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>URL Namespace Alignment Note:</strong> <code>seo-reports/content-calendar.csv</code> drafted Weeks 4–12 guides under <code>/guides/*</code>, while production launched the hub at <code>/health-guides</code> with 5 foundational articles already live. All new bilingual guides in Days 31–90 MUST publish under <code>/health-guides/*</code> (and update <code>SITEMAP_ROUTES</code> + <code>/health-guides/index.tsx</code>) to preserve clean Topic Cluster D topology without creating a competing directory.
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section id="phase-1">
+      <div class="phase-header">
+        <div>
+          <div class="phase-tag">Phase 1 · Weeks 1–4</div>
+          <h2 style="border:none; margin:2px 0 0; padding:0;">Days 1–30: Search Verification, GBP/Citation NAP Sync &amp; YMYL Foundation</h2>
+        </div>
+        <span class="badge badge-err">Priority: Immediate Foundation</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>1.1 Search Console, Bing &amp; Indexing Setup (Days 1–10)</h3>
+          <ul>
+            <li><strong>Google Search Console (GSC):</strong> Verify domain property for <code>sanidhyanaturopathy.in</code> + URL prefix <code>https://www.sanidhyanaturopathy.in/</code>. Submit <code>https://www.sanidhyanaturopathy.in/sitemap.xml</code> (26 URLs) and run URL Inspection on <code>/</code>, <code>/booking</code>, <code>/doctor</code>, <code>/treatments/naturopathy</code>, and <code>/health-guides</code>.</li>
+            <li><strong>Bing Webmaster Tools &amp; IndexNow:</strong> Verify ownership (via GSC import or DNS TXT), submit <code>/sitemap.xml</code>, and enable IndexNow notifications so Microsoft Copilot &amp; Bingbot index new guides promptly.</li>
+            <li><strong>Redirect &amp; Canonical QA:</strong> Spot-check all 13 <code>301</code> paths plus apex-to-<code>www</code> canonicalization in live headers; confirm <code>/seo-monitor</code> stays excluded from search indexes.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>1.2 GBP, Justdial, Sulekha &amp; Practo NAP Alignment (Days 7–25)</h3>
+          <ul>
+            <li><strong>Google Business Profile (GBP):</strong> Audit primary/secondary categories (Naturopath / Alternative medicine practitioner / Acupuncture clinic / Yoga studio), confirm <code>https://www.sanidhyanaturopathy.in/</code>, verify <code>Mon–Sat 10:00 AM–9:30 PM; Sun 10:00 AM–2:00 PM</code>, and extract exact rooftop <code>latitude</code>/<code>longitude</code> so <code>clinic.geo</code> in <code>src/lib/clinic.ts</code> can power <code>GeoCoordinates</code> JSON-LD.</li>
+            <li><strong>Justdial &amp; Sulekha Cleanup (OTP Required):</strong> Claim listings using <code>+91 94150 26684</code>. Replace legacy misspelled names (<code>"Sanidhya Yog Naturopathy and Accupressure Centre"</code> / <code>"Sanidhya Yoga Naturopathy &amp; Accupressure Center"</code>) with canonical <code>Sanidhya Naturopathy Center</code>, full Sector I Janki Vihar Colony address (PIN <code>226021</code>), and website URL.</li>
+            <li><strong>Healthcare Directories (Practo &amp; Lybrate):</strong> Submit Dr. Kamal Kishore practitioner + clinic profiles with verified degree documentation, ₹600 OPD fee, and OPD-only scope.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>1.3 First-Party YMYL &amp; ClinicX Sync (Days 1–21)</h3>
+          <ul>
+            <li><strong>Practitioner Credential Specificity:</strong> Confirm Dr. Kamal Kishore's exact degree(s), awarding university, and statutory AYUSH/CCRYN registration number to replace the ambiguous <code>"BNYS / BAMS, MD"</code> string in <code>src/lib/appointment.ts</code> and display clearly on <code>/doctor</code>.</li>
+            <li><strong>ClinicX &amp; Grievance Email Alignment:</strong> Align official clinic email domain across ClinicX API (<code>clinicSync.ts</code>), DPDP grievance metadata, and website footer/schema (eliminating any legacy <code>sanidhyawellness.com</code> mismatch).</li>
+            <li><strong>Weeks 1–4 Content QA (<code>content-calendar.csv</code>):</strong> Confirm visible <code>Last Reviewed</code> dates, Hindi parity, and red-flag/medication contraindications on <code>/doctor</code>, <code>/results</code>, <code>/treatments/spine-back-pain</code>, <code>/treatments/gut-metabolic-care</code>, <code>/treatments/yoga-reiki-lucknow</code>, <code>/services</code>, and <code>/treatments/hydrotherapy-mud-therapy</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>1.4 Apple, Bing &amp; WhatsApp Business Parity (Days 15–30)</h3>
+          <ul>
+            <li><strong>Bing Places:</strong> Import directly from verified GBP so Bing Maps &amp; Copilot pull exact NAP, hours, and pin.</li>
+            <li><strong>Apple Business Connect:</strong> Claim/register Sector I Jankipuram rooftop pin, upload verified clinic interior/exterior WebP photos, and add canonical URL.</li>
+            <li><strong>WhatsApp Business Profile:</strong> Audit <code>+91 94150 26684</code> display name, Sector I address, OPD hours, ₹600 OPD catalog item, and website link without disconnecting the active production WhatsApp flow.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section id="phase-2">
+      <div class="phase-header phase-2">
+        <div>
+          <div class="phase-tag">Phase 2 · Weeks 5–8</div>
+          <h2 style="border:none; margin:2px 0 0; padding:0;">Days 31–60: Local PR, RWA Yoga Camps, Bilingual Content &amp; Review Cadence</h2>
+        </div>
+        <span class="badge badge-warn">Priority: Local Authority &amp; Content</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>2.1 North Lucknow RWA Yoga Camps &amp; Local PR</h3>
+          <ul>
+            <li><strong>Community Posture &amp; Senior Mobility Camps:</strong> Partner with RWAs and senior citizen associations in <strong>Jankipuram Sector I/F/J, Jankipuram Extension, Aliganj, Vikas Nagar, and Kursi Road</strong> for free weekend spinal posture, Sukshma Vyayama, and blood-pressure lifestyle workshops.</li>
+            <li><strong>Campus &amp; Desk-Worker Outreach:</strong> Offer ergonomic cervical/lumbar awareness sessions near <strong>IET Lucknow / Engineering College Chauraha &amp; Sitapur Road</strong> coaching/office hubs, directing attendees to <code>/lucknow</code> and <code>/treatments/yoga-reiki-lucknow</code>.</li>
+            <li><strong>Local Press &amp; Event Citations:</strong> Publish camp summaries in Lucknow local press / community portals with canonical NAP and link back to <code>/health-guides/visiting-sanidhya-jankipuram-guide</code> (building authentic local backlinks without spam).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2.2 Bilingual Content Expansion (Weeks 5–8 · <code>/health-guides/*</code>)</h3>
+          <ul>
+            <li><strong>Spine &amp; Desk Care (Week 5):</strong> Publish bilingual EN + HI guides for non-surgical cervical spondylosis (with myelopathy red flags) and Lucknow desk-worker ergonomics, internally linking to <code>/treatments/spine-back-pain</code> and <code>/lucknow</code>.</li>
+            <li><strong>Acupressure Safety &amp; Senior Care (Week 6):</strong> Expand patient safety coverage linking to <code>/health-guides/acupressure-benefits-limitations-precautions</code> plus a North Lucknow step-free senior mobility guide highlighting ground-floor Sector I access.</li>
+            <li><strong>Gut, Diabetes &amp; Seasonal Dinacharya (Weeks 7–8):</strong> Publish Indian home-kitchen Satvik diet for acidity/constipation, sciatic vs. structural scoliosis explainer (supporting <code>/results</code>), Lucknow summer/monsoon Dinacharya, and Type-2 diabetes meal-timing co-care (with strict anti-hypoglycemia/medication-continuation warnings).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2.3 Ethical Google &amp; Practo Review Cadence</h3>
+          <ul>
+            <li><strong>Post-OPD QR &amp; Follow-Up Flow:</strong> Place a clean review QR stand at the Jankipuram reception desk and include a polite, non-incentivized feedback link in post-visit ClinicX follow-up messages (no review gating, no fake reviews).</li>
+            <li><strong>Target Trajectory:</strong> Grow organically from the verified baseline of <strong>4.7 / 5 across 48 Google reviews</strong> toward 75+ authentic reviews while encouraging patients to mention specific experiences (e.g., 45-min evaluation, ground-floor access, acupressure, hydrotherapy) and owner responses in EN/HI.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2.4 Doctor Entity &amp; Schema <code>sameAs</code> Consolidation</h3>
+          <ul>
+            <li>Once Justdial, Sulekha, Practo, and Lybrate profiles carry 1:1 identical NAP and verified credentials, add those live profile URLs to the <code>MedicalClinic</code> / <code>Physician</code> JSON-LD <code>sameAs</code> arrays in <code>src/lib/seo.ts</code>.</li>
+            <li>Verify <code>ProfilePage</code> + <code>Physician</code> rich results via Google Rich Results Test after adding statutory registration ID and <code>knowsAbout</code> terms.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section id="phase-3">
+      <div class="phase-header phase-3">
+        <div>
+          <div class="phase-tag">Phase 3 · Weeks 9–12</div>
+          <h2 style="border:none; margin:2px 0 0; padding:0;">Days 61–90: AI Visibility Benchmarking, YouTube Authority &amp; CWV Field Governance</h2>
+        </div>
+        <span class="badge badge-info">Priority: GEO, Video &amp; Performance</span>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>3.1 Multi-Engine AI Visibility Benchmarking (P01–P10)</h3>
+          <ul>
+            <li>Run monthly incognito prompt checks across <strong>ChatGPT Search, Perplexity, Google AI Overviews, Gemini, and Microsoft Copilot</strong> using all 10 baseline prompts in <code>seo-reports/ai-visibility-baseline.csv</code> (8 English + 2 Hindi prompts: <code>P09</code> Jankipuram Hindi &amp; <code>P10</code> Lucknow non-surgical slip disc Hindi).</li>
+            <li><strong>Target Fixes Verified:</strong> Ensure AI summaries cite <code>sanidhyanaturopathy.in</code> directly (instead of legacy Justdial/Sulekha names), explicitly reflect <code>OPD Day-Care Only (₹600)</code> so competitor IPD pricing (₹15,000–₹55,000) does not bleed into Sanidhya answers, and surface SSR-readable Hindi summaries on priority pages.</li>
+            <li>Record monthly mention position, cited URLs, and gap status inside <code>/seo-monitor</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3.2 YouTube Educational Video Authority (Tier 3 Entity)</h3>
+          <ul>
+            <li>Launch the official <strong>Sanidhya Naturopathy Center YouTube channel</strong> under the clinic Google account with canonical Jankipuram NAP, <code>+91 94150 26684</code>, and <code>https://www.sanidhyanaturopathy.in/</code> in the About bio.</li>
+            <li>Publish 6–8 concise (2–4 min) bilingual videos by Dr. Kamal Kishore: (1) <em>What happens in a ₹600 45-min OPD consult</em>, (2) <em>Safe desk posture for cervical stiffness</em>, (3) <em>How hip bath &amp; solar mud packs work</em>, (4) <em>Sujok vs. acupressure safety limits</em>, and (5) <em>OPD clinic tour &amp; wheelchair access</em>.</li>
+            <li>Use facade/click-to-load embeds on relevant pages so YouTube scripts never degrade LCP, and add <code>VideoObject</code> schema + channel URL to <code>sameAs</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3.3 Weeks 9–12 Editorial Completion (<code>content-calendar.csv</code>)</h3>
+          <ul>
+            <li><strong>Week 9:</strong> Varicose veins conservative hydrotherapy &amp; Doppler/surgical boundary guide + South/West Lucknow Video OPD vs. In-Clinic guide.</li>
+            <li><strong>Week 10:</strong> Yoga Nidra &amp; Pranayama sleep guide (with hypertension/glaucoma contraindications) + Supportive neuro-mobility guide for Parkinson's &amp; post-polio alongside neurology care.</li>
+            <li><strong>Weeks 11–12:</strong> Refresh <code>/lucknow</code> (23 neighbourhoods + Metro Red Line), publish Pediatric CTEV &amp; Strabismus specialist co-management advisory (supporting <code>/results</code>), refresh <code>/about</code> Panchamahabhuta review date, and publish Usui Reiki Level I &amp; II workshop syllabus &amp; ethics guide.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3.4 Core Web Vitals (CWV) Field Monitoring &amp; Quarterly Audit</h3>
+          <ul>
+            <li>Monitor GSC Core Web Vitals &amp; CrUX field metrics for mobile and desktop: maintain <strong>LCP &le; 2.5s</strong>, <strong>INP &le; 200ms</strong>, and <strong>CLS &le; 0.1</strong> across all 26 routes.</li>
+            <li>Verify WebP image preload on <code>/</code> (<code>HERO_PRIMARY_IMAGE</code>), lazy-loaded below-the-fold sections (<code>ClinicalCases</code>, <code>Booking</code>, <code>LocationHours</code>), and zero third-party script bloat.</li>
+            <li>Conduct Day-90 full audit of GA4 booking funnel events (<code>booking_submit</code>, <code>whatsapp_click</code>, <code>phone_click</code>), <code>sitemap.xml</code> coverage, and zero 404 regressions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR SYNC -->
+    <section id="calendar-sync">
+      <h2>12-Week Editorial &amp; Optimization Mapping (<code>content-calendar.csv</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Window</th>
+              <th>Calendar Weeks</th>
+              <th>Primary Targets &amp; Routes</th>
+              <th>Live Codebase Status / Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Days 1–30</td>
+              <td>Weeks 1–4</td>
+              <td><code>/doctor</code>, <code>/results</code>, <code>/treatments/spine-back-pain</code>, <code>/treatments/gut-metabolic-care</code>, <code>/treatments/yoga-reiki-lucknow</code>, <code>/services</code>, <code>/treatments/hydrotherapy-mud-therapy</code>, first OPD guide</td>
+              <td><span class="badge badge-ok">Routes Live</span> · First OPD guide already shipped at <code>/health-guides/what-to-expect-naturopathy-consultation</code>; finalize verified doctor registration ID &amp; full Hindi parity.</td>
+            </tr>
+            <tr>
+              <td>Days 31–60</td>
+              <td>Weeks 5–8</td>
+              <td>8 new bilingual guides: cervical spondylosis, Lucknow desk posture, acupressure/Sujok evidence, senior mobility, Satvik diet, sciatic vs. structural scoliosis, seasonal Dinacharya, Type-2 sugar co-care</td>
+              <td><span class="badge badge-info">Publish under /health-guides/*</span> · Acupressure safety base already live at <code>/health-guides/acupressure-benefits-limitations-precautions</code>; add remaining spokes to <code>SITEMAP_ROUTES</code>.</td>
+            </tr>
+            <tr>
+              <td>Days 61–90</td>
+              <td>Weeks 9–12</td>
+              <td>Varicose care, Video OPD guide, Yoga Nidra sleep, Parkinson's/post-polio mobility, <code>/lucknow</code> refresh, pediatric CTEV/strabismus advisory, <code>/about</code> review, Usui Reiki syllabus</td>
+              <td><span class="badge badge-info">Publish &amp; Benchmark</span> · <code>/lucknow</code> &amp; <code>/about</code> live; add new guides under <code>/health-guides/*</code> and validate AI citations via P01–P10 prompts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OWNER APPROVALS -->
+    <section id="approvals">
+      <h2>Owner Approvals &amp; External Access Checklist</h2>
+      <p>
+        The engineering codebase is ready; external directory claims, credential disclosures, and search console verification require clinic owner sign-off and OTP/account access before changes go live.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>System / Platform</th>
+              <th>Tier / Phase</th>
+              <th>Required Access / Verification</th>
+              <th>Specific Owner Decision / Action Needed</th>
+              <th>Sign-Off</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google Search Console (GSC)</strong></td>
+              <td>Phase 1 · Days 1–7</td>
+              <td>Domain DNS TXT or owner Google account</td>
+              <td>Verify <code>sanidhyanaturopathy.in</code>, submit <code>/sitemap.xml</code> (26 URLs), and monitor indexing/CWV reports.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Google Business Profile (GBP)</strong></td>
+              <td>Phase 1 · Days 1–10</td>
+              <td>GBP Owner / Manager Google account (Place ID <code>ChIJJ80omK1XmTkRSp7MzWn02MU</code>)</td>
+              <td>Approve category alignment, confirm <code>www.sanidhyanaturopathy.in</code> URL, and export verified rooftop <code>lat/lng</code> for <code>clinic.geo</code>.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>ClinicX CRM &amp; Doctor Credentials</strong></td>
+              <td>Phase 1 · Days 1–14</td>
+              <td>ClinicX admin portal + Dr. Kamal Kishore degree/registration record</td>
+              <td>Approve exact verified degree string (replacing <code>"BNYS / BAMS, MD"</code>), statutory registration ID, and official clinic/grievance email domain.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Justdial Business Portal</strong></td>
+              <td>Phase 1 · Days 7–21</td>
+              <td>Mobile OTP on <code>+91 94150 26684</code></td>
+              <td>Claim listing and standardize legacy <code>"Sanidhya Yog Naturopathy and Accupressure Centre"</code> to <code>Sanidhya Naturopathy Center</code> + canonical NAP.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Sulekha Business Account</strong></td>
+              <td>Phase 1 · Days 7–21</td>
+              <td>Phone OTP / email verification</td>
+              <td>Claim listing and correct <code>"Sanidhya Yoga Naturopathy &amp; Accupressure Center"</code> + add Sector I Janki Vihar Colony PIN <code>226021</code> &amp; website URL.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Bing Places for Business &amp; Webmaster</strong></td>
+              <td>Phase 1 · Days 10–21</td>
+              <td>Microsoft account linked to verified GBP</td>
+              <td>Import verified GBP listing into Bing Places and submit <code>/sitemap.xml</code> + IndexNow key in Bing Webmaster Tools for Copilot visibility.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Apple Business Connect</strong></td>
+              <td>Phase 1 · Days 15–30</td>
+              <td>Apple ID + clinic phone / utility document verification</td>
+              <td>Register/claim Sector I Jankipuram rooftop pin for Apple Maps &amp; Siri, confirm hours, and upload clinic photos.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Practo &amp; Lybrate Profiles</strong></td>
+              <td>Phase 1–2 · Days 20–45</td>
+              <td>Practitioner degree/registration proof + <code>+91 94150 26684</code> OTP</td>
+              <td>Approve creation of verified Dr. Kamal Kishore &amp; clinic profiles showing ₹600 OPD fee and non-surgical naturopathy scope.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp Business Profile</strong></td>
+              <td>Phase 1 · Days 15–30</td>
+              <td>Clinic phone (<code>+91 94150 26684</code>) WhatsApp Business app</td>
+              <td>Verify profile display name, full Sector I address, hours, website URL, and ₹600 OPD catalog entry (without altering active production connection).</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+            <tr>
+              <td><strong>Instagram, Facebook &amp; YouTube</strong></td>
+              <td>Phase 2–3 · Days 31–75</td>
+              <td>Meta Business Suite &amp; Clinic Google/YouTube account access</td>
+              <td>Merge/standardize any legacy social handles, launch YouTube educational shorts by Dr. Kamal Kishore, and approve linking in Schema <code>sameAs</code>.</td>
+              <td><span class="check-box">&nbsp;</span> Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Sanidhya Naturopathy Center — 90-Day Growth Roadmap</strong> · Built from live repository data in <code>src/routes/sitemap[.]xml.ts</code>, <code>src/lib/clinic.ts</code>, <code>src/lib/appointment.ts</code>, <code>src/lib/clinicSync.ts</code>, <code>seo-reports/content-calendar.csv</code>, <code>seo-reports/local-citation-audit.csv</code>, and <code>seo-reports/ai-visibility-baseline.csv</code>.
+    </footer>
+  </div>
+</body>
+</html>

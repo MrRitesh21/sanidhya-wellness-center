@@ -1,8 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertCircle, ArrowRight, CheckCircle2, Droplets, Phone } from "lucide-react";
-import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
+import { clinic, whatsappLink } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  buildWebPageSchema,
+  clinicRef,
+  getRequestOrigin,
+} from "@/lib/seo";
+import { MedicalEditorialMeta } from "@/components/site/MedicalEditorialMeta";
 import { Reveal } from "@/components/site/primitives";
 
 const MODALITIES = [
@@ -77,26 +84,24 @@ export const Route = createFileRoute("/treatments/hydrotherapy-mud-therapy")({
           { name: "Services", path: "/services" },
           { name: "Hydrotherapy & Mud Therapy", path: "/treatments/hydrotherapy-mud-therapy" },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "MedicalWebPage",
+        buildWebPageSchema({
+          origin,
+          pathname: "/treatments/hydrotherapy-mud-therapy",
+          type: "MedicalWebPage",
           name: "Hydrotherapy, Mud Therapy & Herbal Steam Bath in Lucknow",
           description:
             "Traditional Jal Chikitsa, Mitti Chikitsa, and private herbal steam bath protocols supervised by Dr. Kamal Kishore in Jankipuram, Lucknow.",
-          lastReviewed: "2026-12-11",
-        },
+          datePublished: "2026-12-15",
+          lastReviewed: "2026-12-15",
+          includeReviewer: true,
+        }),
         {
           "@context": "https://schema.org",
-          "@type": "MedicalTherapy",
+          "@type": ["MedicalTherapy", "Service"],
           name: "Naturopathic Hydrotherapy, Mud Therapy & Steam Bath",
           description:
             "Non-invasive water, clay, and herbal steam treatments for digestive cooling, vascular circulation, and stiffness relief.",
-          provider: {
-            "@type": "MedicalClinic",
-            name: clinic.name,
-            address: fullAddress,
-            telephone: clinic.phoneDisplay,
-          },
+          provider: clinicRef(origin),
           areaServed: "Lucknow, Uttar Pradesh",
         },
       ],
@@ -106,7 +111,7 @@ export const Route = createFileRoute("/treatments/hydrotherapy-mud-therapy")({
 });
 
 function HydrotherapyMudPage() {
-  const { pick } = useLanguage();
+  const { pick, isHindi } = useLanguage();
 
   return (
     <div className="pt-20 sm:pt-24">
@@ -175,6 +180,30 @@ function HydrotherapyMudPage() {
               {pick("WhatsApp Clinic Desk", "व्हाट्सएप पर पूछें")}
             </a>
           </div>
+
+          <aside
+            aria-label="Quick Answer"
+            className="mt-8 rounded-2xl border border-beige bg-white p-5 sm:p-6"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              {pick("Quick Answer", "संक्षिप्त उत्तर")}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal sm:text-base">
+              {pick(
+                "Sanidhya Naturopathy Center in Jankipuram, Lucknow offers private OPD hydrotherapy (hip baths, spinal sprays, compresses), solar-prepared mineral mud packs, and wooden-chamber herbal steam baths following a ₹600 clinical evaluation with Dr. Kamal Kishore, tailored for digestive cooling, circulation, and joint comfort.",
+                "सानिध्य नैचुरोपैथी सेंटर, जानकीपुरम लखनऊ में डॉ. कमल किशोर के ₹600 OPD परामर्श के बाद निजी कक्षों में कटि व मेरुदंड स्नान (हाइड्रोथैरेपी), सूर्य-तप्त मिट्टी लेप और हर्बल स्टीम बाथ सत्र पाचन, रक्त संचार व जोड़ों के आराम के लिए कराए जाते हैं।",
+              )}
+            </p>
+            {!isHindi && (
+              <p
+                lang="hi"
+                className="mt-2.5 border-t border-beige pt-2.5 text-xs leading-relaxed text-muted-foreground"
+              >
+                <strong>हिन्दी सारांश:</strong> जानकीपुरम, लखनऊ में कटि स्नान, स्पाइनल बाथ, मिट्टी
+                लेप और निजी हर्बल स्टीम बाथ भूतल कक्षों में उपलब्ध हैं (सत्र से पहले ₹600 OPD जांच)।
+              </p>
+            )}
+          </aside>
         </div>
       </section>
 
@@ -198,7 +227,10 @@ function HydrotherapyMudPage() {
               <ul className="mt-6 space-y-3 border-t border-beige pt-5">
                 {SUITABILITY.map((item) => (
                   <li key={item.en} className="flex items-start gap-2.5 text-sm text-charcoal">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-forest"
+                      aria-hidden="true"
+                    />
                     <span>{pick(item.en, item.hi)}</span>
                   </li>
                 ))}
@@ -226,7 +258,10 @@ function HydrotherapyMudPage() {
 
               <div className="mt-8 rounded-2xl border border-beige bg-ivory p-5 text-xs leading-relaxed text-muted-foreground">
                 <div className="flex items-start gap-2.5">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep"
+                    aria-hidden="true"
+                  />
                   <p>
                     {pick(
                       "Clinical safety note: Steam bath temperatures and cold-water applications are adjusted or avoided in uncontrolled hypertension, fever, pregnancy, or acute weakness. Suitability is evaluated in-person first.",
@@ -238,25 +273,74 @@ function HydrotherapyMudPage() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-beige pt-6 text-xs text-muted-foreground">
+          <MedicalEditorialMeta
+            publishedDate="2026-12-15"
+            lastReviewedDate="2026-12-15"
+            contraindicationsEn="Steam baths and cold-water hydrotherapy are modified or contraindicated in uncontrolled hypertension, acute fever, cardiac instability, open skin wounds, pregnancy, or severe debility. Temperature tolerance is checked in person before each session."
+            contraindicationsHi="अनियंत्रित उच्च रक्तचाप, तेज़ बुखार, हृदय संबंधी अस्थिरता, खुले घाव, गर्भावस्था या अत्यधिक कमजोरी में स्टीम बाथ व ठंडे जल स्नान नहीं दिए जाते। प्रत्येक सत्र से पहले डॉक्टर द्वारा उपयुक्तता की जांच की जाती है।"
+            references={[
+              {
+                label: "CCRYN (Ministry of AYUSH, Government of India)",
+                detail:
+                  "Standardized Jal Chikitsa (hip bath, spinal bath, compresses) and Mitti Chikitsa clinical procedures.",
+              },
+              {
+                label: "NCCIH (National Center for Complementary and Integrative Health)",
+                detail:
+                  "Thermal and hydrotherapy safety considerations for vascular and musculoskeletal comfort.",
+              },
+            ]}
+          />
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-beige pt-6 text-xs text-muted-foreground">
             <p>
               {pick(
-                "Explore related therapies at Sanidhya:",
-                "सानिध्य की अन्य प्रमुख चिकित्सा पद्धतियां देखें:",
+                "Explore related therapies & clinic pages:",
+                "सानिध्य की अन्य प्रमुख चिकित्सा पद्धतियां व पेज देखें:",
               )}
             </p>
-            <div className="flex flex-wrap gap-4 font-semibold text-forest">
-              <Link to="/treatments/acupressure-sujok-lucknow" className="underline underline-offset-4 hover:text-gold-deep">
-                {pick("Acupressure & Sujok →", "एक्यूप्रेशर व सुजोक →")}
+            <div className="flex flex-wrap gap-2.5 font-semibold text-forest">
+              <Link
+                to="/services"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("All 23 Services", "सभी 23 सेवाएं")}
               </Link>
-              <Link to="/treatments/spine-back-pain" className="underline underline-offset-4 hover:text-gold-deep">
-                {pick("Spine & Sciatica →", "रीढ़ व साइटिका →")}
+              <Link
+                to="/treatments/naturopathy"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Naturopathy OPD", "प्राकृतिक चिकित्सा OPD")}
               </Link>
-              <Link to="/treatments/gut-metabolic-care" className="underline underline-offset-4 hover:text-gold-deep">
-                {pick("Gut & Metabolic Support →", "पाचन व शुगर देखभाल →")}
+              <Link
+                to="/consultation-fees"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("₹600 Consultation Fees", "₹600 परामर्श शुल्क")}
               </Link>
-              <Link to="/services" className="underline underline-offset-4 hover:text-gold-deep">
-                {pick("All 23 Services →", "सभी 23 सेवाएं →")}
+              <Link
+                to="/lucknow"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Lucknow Directions", "लखनऊ दिशा-निर्देश")}
+              </Link>
+              <Link
+                to="/treatments/acupressure-sujok-lucknow"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Acupressure & Sujok", "एक्यूप्रेशर व सुजोक")}
+              </Link>
+              <Link
+                to="/treatments/spine-back-pain"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Spine & Sciatica", "रीढ़ व साइटिका")}
+              </Link>
+              <Link
+                to="/treatments/gut-metabolic-care"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Gut & Metabolic Support", "पाचन व शुगर देखभाल")}
               </Link>
             </div>
           </div>

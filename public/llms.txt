@@ -1,40 +1,54 @@
-# Sanidhya Naturopathy Center
+# Sanidhya Naturopathy Center (सानिध्य नैचुरोपैथी सेंटर)
 
-> Sanidhya Naturopathy Center is a naturopathy clinic at H-D/98, Sector I Main Road, Jankipuram, Lucknow, Uttar Pradesh, India. Led by Dr. Kamal Kishore, it offers 45–60 minute constitutional consultations, traditional naturopathic therapies, therapeutic yoga, and Usui Reiki Level I & II courses. Verified rating: 4.7/5 across 48 Google reviews.
+> Sanidhya Naturopathy Center is an OPD day-care naturopathy clinic (no residential/inpatient stay) at H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram, Lucknow, Uttar Pradesh 226021, India. Led by Dr. Kamal Kishore, it provides 45–60 minute constitutional consultations, hydrotherapy, mud therapy, herbal steam baths, acupressure, Sujok, therapeutic yoga, and Usui Reiki Level I & II courses. Verified Google Business Profile rating: 4.7/5 across 48 reviews.
 
-- Practitioner: Dr. Kamal Kishore (Naturopathy & Holistic Medicine)
-- Consultation Fee: ₹600 (paid at clinic; instant digital OPD token online)
+## Verified Clinic Facts
+- Canonical Website: https://www.sanidhyanaturopathy.in/
+- Clinic Format: Outpatient (OPD) Day-Care Clinic Only (no inpatient beds or residential stay)
+- Lead Practitioner: Dr. Kamal Kishore (Naturopathy & Holistic Medicine)
+- Consultation Fee: ₹600 OPD (paid at clinic; zero online advance; instant digital OPD token via ClinicX)
+- Consultation Modes: In-Clinic (Jankipuram) and WhatsApp Video Consultation
 - Address: H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram, Lucknow, Uttar Pradesh 226021, India
-- Phone: +91 94150 26684
-- Opening hours: Monday–Saturday 10:00 AM–9:30 PM; Sunday 10:00 AM–2:00 PM (Asia/Kolkata)
-- Accessibility: wheelchair-accessible entrance and parking
+- Phone / WhatsApp: +91 94150 26684
+- Opening Hours: Monday–Saturday 10:00 AM–9:30 PM; Sunday 10:00 AM–2:00 PM (Asia/Kolkata IST)
+- Accessibility: Ground-floor wheelchair-accessible entrance and visitor parking
+- Languages: English & Hindi (EN | हिन्दी)
+- Service Areas: Jankipuram, Jankipuram Extension, Aliganj, Vikas Nagar, Sitapur Road, IET Lucknow / Engineering College Chauraha, Kursi Road, Tedhi Pulia, Mahanagar, Indira Nagar, Gomti Nagar, and greater Lucknow
 - Google Maps: https://www.google.com/maps/place/?q=place_id:ChIJJ80omK1XmTkRSp7MzWn02MU
 - Google Reviews: https://search.google.com/local/reviews?placeid=ChIJJ80omK1XmTkRSp7MzWn02MU
+- Last Updated: 2026-12-15
 
-## Services & Modalities
+## Verified Services & Modalities
+- Naturopathy Consultations (45–60 minutes) & Integrated Care Planning
+- Hydrotherapy (hip baths, spinal sprays, cold-warm compresses)
+- Solar-Prepared Mud Therapy & Herbal Steam Bath
+- Acupressure & Sujok Hand-Foot Correspondence Therapy
+- Satvik Diet & Nutrition Guidance for Indian home kitchens
+- Regular Yoga Classes, Yoga Nidra, Pranayama & Meditation
+- Usui Reiki Healing & Level I & II Certificate Courses
+- Stress Management, Lifestyle Counselling, S.R.T. & Past Life Regression (non-clinical emotional/relaxation support)
 
-- Naturopathy consultations (45–60 minutes) and diet/routine planning
-- Hydrotherapy (hip baths, spinal sprays, compresses)
-- Solar-prepared mud therapy and herbal steam bath
-- Acupressure and Sujok hand-foot reflexology
-- Regular yoga classes, Yoga Nidra, and breathwork (Pranayama)
-- Usui Reiki healing and Level I & II certificate courses
-- Past Life Regression, S.R.T., and stress management guidance
+## Canonical Pages
+- Home: https://www.sanidhyanaturopathy.in/
+- About & Philosophy: https://www.sanidhyanaturopathy.in/about
+- Practitioner Profile (Dr. Kamal Kishore): https://www.sanidhyanaturopathy.in/doctor
+- Consultation Fees & OPD Policy: https://www.sanidhyanaturopathy.in/consultation-fees
+- Services & 23 Modalities Directory: https://www.sanidhyanaturopathy.in/services
+- Clinic Facilities & Accessibility: https://www.sanidhyanaturopathy.in/facilities
+- Naturopathy Treatment Pillar Guide: https://www.sanidhyanaturopathy.in/treatments/naturopathy
+- Spine, Back Pain, Slip Disc & Sciatica Care: https://www.sanidhyanaturopathy.in/treatments/spine-back-pain
+- Hydrotherapy, Mud Therapy & Herbal Steam Bath: https://www.sanidhyanaturopathy.in/treatments/hydrotherapy-mud-therapy
+- Acupressure & Sujok Reflexology: https://www.sanidhyanaturopathy.in/treatments/acupressure-sujok-lucknow
+- Digestive, Blood Sugar & Blood Pressure Support: https://www.sanidhyanaturopathy.in/treatments/gut-metabolic-care
+- Satvik Diet & Nutrition Guidance: https://www.sanidhyanaturopathy.in/treatments/diet-nutrition
+- Therapeutic Yoga, Yoga Nidra & Usui Reiki: https://www.sanidhyanaturopathy.in/treatments/yoga-reiki-lucknow
+- Lucknow Directions & 23 Service Areas: https://www.sanidhyanaturopathy.in/lucknow
+- Documented Clinical Records: https://www.sanidhyanaturopathy.in/results
+- Frequently Asked Questions (FAQ): https://www.sanidhyanaturopathy.in/faq
+- Health Guides & Patient Education: https://www.sanidhyanaturopathy.in/health-guides
+- Contact & Map Directions: https://www.sanidhyanaturopathy.in/contact
+- OPD Appointment & Digital Token Booking: https://www.sanidhyanaturopathy.in/booking
+- Privacy Policy (DPDP Act 2023): https://www.sanidhyanaturopathy.in/privacy-policy
+- Medical Disclaimer & Clinical Scope: https://www.sanidhyanaturopathy.in/medical-disclaimer
 
-## Pages
-
-- Home: /
-- About & Philosophy: /about
-- Doctor & Care Team (Dr. Kamal Kishore): /doctor
-- Services & Therapies: /services
-- Spine, Back Pain, Slip Disc & Sciatica Care: /treatments/spine-back-pain
-- Hydrotherapy, Mud Therapy & Herbal Steam Bath: /treatments/hydrotherapy-mud-therapy
-- Acupressure & Sujok Reflexology: /treatments/acupressure-sujok-lucknow
-- Digestive, Blood Sugar & Blood Pressure Support: /treatments/gut-metabolic-care
-- Therapeutic Yoga, Yoga Nidra & Usui Reiki: /treatments/yoga-reiki-lucknow
-- Lucknow Directions & 23 Service Areas: /lucknow
-- Documented Clinical Results: /results
-- Contact & Directions: /contact
-- OPD Appointment & Digital Token Booking: /booking
-
-Sanidhya Naturopathy Center provides complementary naturopathic and lifestyle care. It does not claim to cure diseases and does not replace conventional medical treatment or prescribed medications.
+Note: llms.txt is an informational discovery summary (not a search ranking signal). Sanidhya Naturopathy Center provides complementary naturopathic and lifestyle care; it does not claim to cure diseases and does not replace emergency hospital care or prescribed medications.

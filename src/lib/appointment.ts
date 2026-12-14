@@ -15,24 +15,8 @@ export const DEFAULT_DOCTOR = {
 } as const;
 
 export const SHIFT_SLOTS = {
-  morning: [
-    "10:00 AM",
-    "10:30 AM",
-    "11:00 AM",
-    "11:30 AM",
-    "12:00 PM",
-    "12:30 PM",
-    "01:00 PM",
-  ],
-  evening: [
-    "05:00 PM",
-    "05:30 PM",
-    "06:00 PM",
-    "06:30 PM",
-    "07:00 PM",
-    "07:30 PM",
-    "08:00 PM",
-  ],
+  morning: ["10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "01:00 PM"],
+  evening: ["05:00 PM", "05:30 PM", "06:00 PM", "06:30 PM", "07:00 PM", "07:30 PM", "08:00 PM"],
 } as const;
 
 function makeSlots(startHour: number, endHour: number): string[] {
@@ -88,7 +72,11 @@ export function isValidIndianMobile(value: string): boolean {
 export function isTodayOrFuture(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value && value >= kolkataToday();
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value &&
+    value >= kolkataToday()
+  );
 }
 
 /**
@@ -156,7 +144,11 @@ export function isSlotBookable(dateStr: string, timeStr: string, now = new Date(
     if (slotMinutes !== null && slotMinutes >= 14 * 60) {
       return false;
     }
-    if (SHIFT_SLOTS.evening.includes(timeStr as any) || timeStr === "evening" || timeStr === "afternoon") {
+    if (
+      (SHIFT_SLOTS.evening as readonly string[]).includes(timeStr) ||
+      timeStr === "evening" ||
+      timeStr === "afternoon"
+    ) {
       return false;
     }
   }
@@ -189,7 +181,11 @@ export const appointmentFormSchema = z
     appointmentType: z.enum(["offline", "online"]).default("offline"),
     date: z.string().refine(isTodayOrFuture, "Please choose today or a future date"),
     time: z.string().min(1, "Please choose an appointment time slot"),
-    reason: z.string().trim().min(3, "Please describe your health concern (at least 3 characters)").max(500),
+    reason: z
+      .string()
+      .trim()
+      .min(3, "Please describe your health concern (at least 3 characters)")
+      .max(500),
     name: z
       .string()
       .trim()
@@ -200,11 +196,22 @@ export const appointmentFormSchema = z
       .string()
       .trim()
       .refine(isValidIndianMobile, "Enter a valid 10-digit Indian mobile number"),
-    email: z.string().trim().email("Please enter a valid email address").optional().or(z.literal("")),
+    email: z
+      .string()
+      .trim()
+      .email("Please enter a valid email address")
+      .optional()
+      .or(z.literal("")),
     ageGroup: z.enum(["adult", "child"]).default("adult"),
     gender: z.enum(["male", "female", "other", "prefer_not_to_say"]).optional(),
-    message: z.string().trim().max(500, "Additional message must not exceed 500 characters").optional(),
-    consent: z.boolean().refine((value) => value === true, "DPDP Act 2023 consent is required to schedule"),
+    message: z
+      .string()
+      .trim()
+      .max(500, "Additional message must not exceed 500 characters")
+      .optional(),
+    consent: z
+      .boolean()
+      .refine((value) => value === true, "DPDP Act 2023 consent is required to schedule"),
   })
   .superRefine((data, context) => {
     const today = kolkataToday();
@@ -223,19 +230,21 @@ export const appointmentFormSchema = z
       context.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["time"],
-        message: "The selected time slot has already passed for today. Please select an upcoming slot.",
+        message:
+          "The selected time slot has already passed for today. Please select an upcoming slot.",
       });
     }
 
     // 3. Sunday clinic hours restriction (10:00 AM - 2:00 PM)
     const dayOfWeek = new Date(`${data.date}T00:00:00.000Z`).getUTCDay();
     if (dayOfWeek === 0) {
-      const isEvening =
+      const slotMinutes = parseSlotTimeToMinutes(data.time);
+      const isClosedSundaySlot =
         data.time === "evening" ||
         data.time === "afternoon" ||
-        SHIFT_SLOTS.evening.includes(data.time as any) ||
-        data.time.includes("PM");
-      if (isEvening && !data.time.startsWith("12:")) {
+        (SHIFT_SLOTS.evening as readonly string[]).includes(data.time) ||
+        (slotMinutes !== null && slotMinutes >= 14 * 60);
+      if (isClosedSundaySlot) {
         context.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["time"],
@@ -250,7 +259,9 @@ export type AppointmentFormData = z.infer<typeof appointmentFormSchema>;
 export function generateLocalOpdToken(): string {
   try {
     if (typeof window !== "undefined" && window.localStorage) {
-      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(
+        new Date(),
+      );
       const storedDate = localStorage.getItem("clinicx_token_date");
       let currentToken = parseInt(localStorage.getItem("clinicx_last_token") || "100", 10);
       if (storedDate !== today || isNaN(currentToken) || currentToken < 100) {
@@ -261,7 +272,9 @@ export function generateLocalOpdToken(): string {
       localStorage.setItem("clinicx_last_token", String(nextToken));
       return `OPD-${nextToken}`;
     }
-  } catch {}
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
   return "OPD-101";
 }
 

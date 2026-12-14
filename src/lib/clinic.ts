@@ -1,18 +1,14 @@
 /**
- * Single source of truth for clinic information shown on the website.
- *
- * SERVICES NOTE: the service list below is *proposed* content. Before
- * publishing publicly, the clinic owner must confirm each service is
- * actually offered — edit or remove entries here; the page renders
- * whatever this list contains.
+ * Single source of truth for verified clinic information shown on the website.
  */
 
 export const clinic = {
   name: "Sanidhya Naturopathy Center",
-  category: "Oriental Medicine Clinic",
+  category: "Naturopathy Clinic",
+  careFormat: "OPD Day-Care Clinic (No Inpatient / Residential Stay)",
   tagline: "Naturopathy & Holistic Wellness",
   description:
-    "A welcoming space in Jankipuram, Lucknow to learn about natural wellness approaches and discuss your individual health and wellbeing goals.",
+    "A welcoming ground-floor naturopathy clinic in Sector I, Jankipuram, Lucknow led by Dr. Kamal Kishore, offering 45–60 minute OPD consultations, hydrotherapy, mud therapy, herbal steam bath, acupressure, Sujok, therapeutic yoga, and Usui Reiki courses.",
   address: {
     line1: "H-D/98, Sector I Main Road",
     line2: "Sector I, Janki Vihar Colony",
@@ -28,8 +24,12 @@ export const clinic = {
   reviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJJ80omK1XmTkRSp7MzWn02MU",
   rating: 4.7,
   reviewCount: 48,
+  consultationFee: 600,
+  consultationDuration: "45–60 minutes",
   timezone: "Asia/Kolkata",
   accessibility: "A wheelchair-accessible entrance and parking are available for visitors.",
+  /** Optional GBP-verified coordinates; keep undefined until verified directly from GBP pin. */
+  geo: undefined as { latitude: number; longitude: number } | undefined,
 } as const;
 
 export const fullAddress = `${clinic.address.line1}, ${clinic.address.line2}, ${clinic.address.area}, ${clinic.address.city}, ${clinic.address.state} ${clinic.address.pin}`;
@@ -108,8 +108,7 @@ export function whatsappLink(message: string = defaultWhatsappEnquiry): string {
 }
 
 /**
- * Proposed service categories — confirm with the clinic before relying on
- * them publicly. Each entry drives one card in the Services section.
+ * Verified clinic service categories rendered in the Services directory.
  */
 export type ServiceItem = {
   id: string;

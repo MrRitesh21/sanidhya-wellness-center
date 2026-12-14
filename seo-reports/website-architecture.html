@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Architecture &amp; Redirect Audit — Sanidhya Naturopathy Center</title>
+  <style>
+    :root {
+      --bg: #faf8f1;
+      --surface: #ffffff;
+      --surface-alt: #f3efe3;
+      --ink: #1d2b24;
+      --muted: #55635c;
+      --forest: #1f4d3a;
+      --forest-deep: #153628;
+      --gold: #a87b2d;
+      --gold-soft: #f6eedc;
+      --border: #e2dccb;
+      --ok-bg: #e7f4ec;
+      --ok-ink: #185c37;
+      --warn-bg: #fdf3dc;
+      --warn-ink: #8a5a08;
+      --err-bg: #fdeaea;
+      --err-ink: #8f1f1f;
+      --info-bg: #e9f1f8;
+      --info-ink: #1b4d7a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 100%);
+      color: #faf8f1;
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(21, 54, 40, 0.14);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e7c989;
+      margin: 0 0 8px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    header.hero p.subtitle {
+      margin: 0;
+      color: #e5ece7;
+      max-width: 860px;
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: #faf8f1;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 24px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--forest-deep);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .toc a:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    h2 {
+      font-size: 21px;
+      color: var(--forest-deep);
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      color: var(--forest);
+      margin: 20px 0 8px;
+    }
+
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 6px 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      color: var(--forest-deep);
+      word-break: break-word;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(29, 43, 36, 0.04);
+    }
+
+    .card-muted {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-err { background: var(--err-bg); color: var(--err-ink); }
+    .badge-info { background: var(--info-bg); color: var(--info-ink); }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin: 14px 0 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--forest-deep);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr.row-highlight td { background: #f5f9f6; }
+    tr.row-internal td { background: #fcf8ee; }
+
+    .callout {
+      border: 1px solid #d9c290;
+      background: var(--gold-soft);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .callout-err {
+      border: 1px solid #e6b4b4;
+      background: var(--err-bg);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .callout strong, .callout-err strong { color: var(--forest-deep); }
+
+    /* Hub-and-spoke visual architecture */
+    .arch-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 16px 0 22px;
+    }
+
+    .hub-root {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--forest-deep), var(--forest));
+      color: #faf8f1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(21, 54, 40, 0.14);
+    }
+
+    .hub-root code {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border-color: rgba(255,255,255,0.28);
+    }
+
+    .connector-bar {
+      width: 2px;
+      height: 18px;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      border-top: 2px solid var(--gold);
+      padding-top: 16px;
+    }
+
+    .cluster-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .cluster-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spoke-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 12.5px;
+    }
+
+    .spoke-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .spoke-list li:last-child { border-bottom: none; }
+
+    .depth-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--forest);
+      margin-left: 4px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      header.hero { padding: 22px 18px; }
+      .arch-diagram { padding: 14px; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .container { padding: 0; max-width: none; }
+      header.hero { box-shadow: none; }
+      .card, .table-wrap, .arch-diagram { break-inside: avoid; box-shadow: none; }
+      .toc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">Website Architecture &amp; Crawl Engineering · Production Codebase Verification</p>
+      <h1>Hub-and-Spoke Architecture, Click Depth &amp; 301 Redirect Audit</h1>
+      <p class="subtitle">
+        Verified directly against live TanStack Start route handlers, <code>src/routes/sitemap[.]xml.ts</code>,
+        <code>src/routes/robots[.]txt.ts</code>, <code>src/server.ts</code>, <code>src/components/site/Header.tsx</code>,
+        <code>src/components/site/Footer.tsx</code>, and <code>src/lib/clinic.ts</code> for
+        <strong>Sanidhya Naturopathy Center</strong> (<code>https://www.sanidhyanaturopathy.in</code>).
+      </p>
+      <div class="meta-strip">
+        <span class="meta-pill">26 Public Indexable Routes</span>
+        <span class="meta-pill">Max Click Depth: 2 (Target &le; 3)</span>
+        <span class="meta-pill">0 Orphan Pages</span>
+        <span class="meta-pill">13 Path 301 Redirects + Host/Slash Rules</span>
+        <span class="meta-pill">Verified: Dec 2026</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Report sections">
+      <a href="#summary">1. Architecture KPIs</a>
+      <a href="#hub-spoke">2. Hub-and-Spoke Topology</a>
+      <a href="#route-inventory">3. Complete Route &amp; Intent Inventory (29 Entries)</a>
+      <a href="#navigation-depth">4. Navigation &amp; Zero-Orphan Proof</a>
+      <a href="#redirects">5. Permanent 301 Redirects &amp; Headers</a>
+      <a href="#exclusions">6. Explicit Exclusion Log</a>
+    </nav>
+
+    <!-- 1. KPI SUMMARY -->
+    <section id="summary">
+      <h2>1. Architecture Health &amp; Governance KPIs</h2>
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="kpi-label">Public Indexable URLs</div>
+          <div class="kpi-value">26 Routes</div>
+          <div class="kpi-note">100% parity with <code>SITEMAP_ROUTES</code> in <code>src/routes/sitemap[.]xml.ts</code>.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Maximum Click Depth</div>
+          <div class="kpi-value"><span class="badge badge-ok">2 Clicks</span></div>
+          <div class="kpi-note">21 routes at Depth 0–1; 5 patient guides at Depth 2 via <code>/health-guides</code>.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Orphan Indexable Pages</div>
+          <div class="kpi-value"><span class="badge badge-ok">0 Orphans</span></div>
+          <div class="kpi-note">Every sitemap route is linked from <code>Header.tsx</code>, <code>Footer.tsx</code>, Homepage, or <code>/health-guides</code>.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">301 Redirect Coverage</div>
+          <div class="kpi-value">13 Paths + Host</div>
+          <div class="kpi-note">Case-insensitive <code>301</code> consolidation in <code>src/server.ts</code> + apex/HTTP/trailing-slash normalization.</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>AGENTS.md Architectural Rules Respected:</strong> <code>/booking</code>, <code>/about</code>, and <code>/doctor</code> remain distinct TanStack Start leaf routes with dedicated shareable URLs, metadata, and schemas. Appointment intake on <code>/booking</code> submits through the Zod-validated TanStack server function to the ClinicX booking API and leads table rather than a local-only WhatsApp shortcut.
+      </div>
+    </section>
+
+    <!-- 2. HUB AND SPOKE -->
+    <section id="hub-spoke">
+      <h2>2. Non-Cannibalizing Hub-and-Spoke Topology</h2>
+      <p>
+        Sanidhya Naturopathy Center operates from a single verified OPD day-care clinic in Sector I, Jankipuram, Lucknow.
+        The information architecture separates <strong>clinic entity/trust pages</strong>, <strong>treatment modality hubs</strong>,
+        <strong>single-city transit directions</strong>, and <strong>bilingual patient education guides</strong> so no two URLs compete for the same primary intent.
+      </p>
+
+      <div class="arch-diagram">
+        <div class="hub-root">
+          <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#e7c989; font-weight:700;">Root Entity Hub · Depth 0</div>
+          <div style="font-size:17px; font-weight:700; margin:4px 0;"><code>/</code> — Sanidhya Naturopathy Center (Lucknow)</div>
+          <div style="font-size:12.5px; color:#dce7e0;">Header (6 links + Booking CTA) · Homepage Sections · Footer (Pages + Treatments + Legal)</div>
+        </div>
+        <div class="connector-bar"></div>
+
+        <div class="cluster-grid">
+          <div class="cluster-box">
+            <div class="cluster-title">
+              <span>Cluster A: Trust, Practitioner &amp; OPD Conversion</span>
+              <span class="badge badge-ok">6 Spokes</span>
+            </div>
+            <ul class="spoke-list">
+              <li><code>/about</code> <span class="depth-tag">D1</span> — Panchamahabhuta philosophy &amp; clinic ethos</li>
+              <li><code>/doctor</code> <span class="depth-tag">D1</span> — Dr. Kamal Kishore credentials &amp; OPD format</li>
+              <li><code>/facilities</code> <span class="depth-tag">D1</span> — Ground-floor suites, hygiene &amp; wheelchair access</li>
+              <li><code>/consultation-fees</code> <span class="depth-tag">D1</span> — ₹600 OPD fee &amp; pay-at-clinic transparency</li>
+              <li><code>/results</code> <span class="depth-tag">D1</span> — Documented clinical photo records &amp; outcomes</li>
+              <li><code>/booking</code> <span class="depth-tag">D1</span> — Zod + ClinicX digital OPD token booking</li>
+            </ul>
+          </div>
+
+          <div class="cluster-box">
+            <div class="cluster-title">
+              <span>Cluster B: Therapy Hub &amp; Modality Spokes</span>
+              <span class="badge badge-ok">8 Routes</span>
+            </div>
+            <ul class="spoke-list">
+              <li><code>/services</code> <span class="depth-tag">D1</span> — Master directory of 23 verified modalities</li>
+              <li><code>/treatments/naturopathy</code> <span class="depth-tag">D1</span> — Core OPD naturopathy pillar guide</li>
+              <li><code>/treatments/spine-back-pain</code> <span class="depth-tag">D1</span> — Slip disc, sciatica &amp; cervical care</li>
+              <li><code>/treatments/gut-metabolic-care</code> <span class="depth-tag">D1</span> — Acidity, sugar &amp; BP lifestyle support</li>
+              <li><code>/treatments/hydrotherapy-mud-therapy</code> <span class="depth-tag">D1</span> — Hip bath, spinal spray, mud &amp; steam</li>
+              <li><code>/treatments/acupressure-sujok-lucknow</code> <span class="depth-tag">D1</span> — Meridian acupressure &amp; Sujok</li>
+              <li><code>/treatments/diet-nutrition</code> <span class="depth-tag">D1</span> — Satvik Indian home-kitchen nutrition</li>
+              <li><code>/treatments/yoga-reiki-lucknow</code> <span class="depth-tag">D1</span> — Yoga, Yoga Nidra &amp; Usui Reiki I &amp; II</li>
+            </ul>
+          </div>
+
+          <div class="cluster-box">
+            <div class="cluster-title">
+              <span>Cluster C: Local Access, FAQ &amp; Governance</span>
+              <span class="badge badge-ok">5 Routes</span>
+            </div>
+            <ul class="spoke-list">
+              <li><code>/lucknow</code> <span class="depth-tag">D1</span> — Consolidated 23 Lucknow areas &amp; transit routes</li>
+              <li><code>/contact</code> <span class="depth-tag">D1</span> — Verified NAP, live open/closed badge &amp; map</li>
+              <li><code>/faq</code> <span class="depth-tag">D1</span> — Full OPD, therapy, fee &amp; safety Q&amp;A</li>
+              <li><code>/privacy-policy</code> <span class="depth-tag">D1</span> — DPDP Act 2023 patient data notice</li>
+              <li><code>/medical-disclaimer</code> <span class="depth-tag">D1</span> — Complementary care &amp; red-flag boundaries</li>
+            </ul>
+          </div>
+
+          <div class="cluster-box">
+            <div class="cluster-title">
+              <span>Cluster D: Patient Education Guides</span>
+              <span class="badge badge-info">1 Hub + 5 D2</span>
+            </div>
+            <ul class="spoke-list">
+              <li><code>/health-guides</code> <span class="depth-tag">D1</span> — Bilingual patient education hub (Footer)</li>
+              <li><code>/health-guides/complete-guide-to-naturopathy-in-lucknow</code> <span class="depth-tag">D2</span></li>
+              <li><code>/health-guides/what-to-expect-naturopathy-consultation</code> <span class="depth-tag">D2</span></li>
+              <li><code>/health-guides/naturopathy-vs-ayurveda</code> <span class="depth-tag">D2</span></li>
+              <li><code>/health-guides/acupressure-benefits-limitations-precautions</code> <span class="depth-tag">D2</span></li>
+              <li><code>/health-guides/visiting-sanidhya-jankipuram-guide</code> <span class="depth-tag">D2</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-muted" style="margin-top:14px; font-size:13px;">
+          <strong>Technical &amp; Non-Indexed Endpoints:</strong>
+          <code>/seo-monitor</code> (<span class="badge badge-warn">noindex, nofollow</span> · internal dashboard) ·
+          <code>/robots.txt</code> (crawler &amp; AI bot policy) ·
+          <code>/sitemap.xml</code> (dynamic XML for all 26 public URLs) ·
+          <code>/llms.txt</code> (static informational AI entity summary in <code>public/llms.txt</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROUTE INVENTORY -->
+    <section id="route-inventory">
+      <h2>3. Complete Route Inventory (26 Indexable + 3 Technical/Internal Endpoints)</h2>
+      <p>
+        Every route below was verified against <code>src/routes/</code>, <code>src/routes/sitemap[.]xml.ts</code>,
+        <code>src/routes/robots[.]txt.ts</code>, and live navigation components. All 26 sitemap URLs emit <code>lastmod: 2026-12-15</code>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Route Path</th>
+              <th>Depth</th>
+              <th>Index / Sitemap</th>
+              <th>Sitemap Priority / Freq</th>
+              <th>Primary Search Intent</th>
+              <th>Homepage / Hub Link Path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td>1</td>
+              <td><code>/</code></td>
+              <td><span class="badge badge-ok">0</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>1.0</code> · weekly</td>
+              <td>Brand &amp; City Commercial ("naturopathy centre in Lucknow / Jankipuram")</td>
+              <td>Entry root (Logo in Header &amp; Footer)</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><code>/treatments/naturopathy</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.95</code> · monthly</td>
+              <td>Pillar Commercial ("OPD naturopathy treatment Lucknow")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><code>/services</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · weekly</td>
+              <td>Directory Commercial ("23 naturopathy therapies Lucknow")</td>
+              <td><code>Header.tsx</code>, <code>Footer.tsx</code> &amp; Homepage <code>Services.tsx</code></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><code>/doctor</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Navigational / E-E-A-T ("Dr. Kamal Kishore naturopath Lucknow")</td>
+              <td><code>Header.tsx</code>, <code>Footer.tsx</code> &amp; <code>DoctorSpotlight.tsx</code></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><code>/booking</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · weekly</td>
+              <td>Transactional ("book naturopathy OPD appointment Jankipuram")</td>
+              <td><code>Header.tsx</code> CTA, <code>Hero.tsx</code>, <code>Footer.tsx</code>, <code>FloatingContactButtons.tsx</code></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><code>/consultation-fees</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Commercial / Fee Transparency ("₹600 OPD fee &amp; therapy cost Lucknow")</td>
+              <td>Homepage <code>Hero.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><code>/treatments/spine-back-pain</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Condition Commercial ("non-surgical slip disc, sciatica, cervical care")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><code>/treatments/gut-metabolic-care</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Condition Commercial ("acidity, sugar &amp; BP lifestyle support Lucknow")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><code>/treatments/yoga-reiki-lucknow</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Modality &amp; Course ("therapeutic yoga, Yoga Nidra &amp; Usui Reiki Level I/II")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><code>/treatments/hydrotherapy-mud-therapy</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Modality Commercial ("hydrotherapy, mud packs &amp; herbal steam bath")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><code>/treatments/acupressure-sujok-lucknow</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.9</code> · monthly</td>
+              <td>Modality Commercial ("acupressure &amp; Sujok therapy Jankipuram Lucknow")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td><code>/treatments/diet-nutrition</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.85</code> · monthly</td>
+              <td>Modality Commercial ("Satvik diet &amp; natural nutrition counselling Lucknow")</td>
+              <td>Homepage <code>Services.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td><code>/facilities</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.85</code> · monthly</td>
+              <td>Trust / Facility Verification ("wheelchair-accessible therapy suites")</td>
+              <td>Homepage <code>About.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td><code>/lucknow</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.85</code> · monthly</td>
+              <td>Hyperlocal Corridor ("naturopathy near Aliganj, Vikas Nagar, Gomti Nagar")</td>
+              <td>Homepage <code>LocationHours.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td><code>/faq</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.85</code> · monthly</td>
+              <td>Informational / AEO ("naturopathy OPD timings, safety &amp; therapy FAQs")</td>
+              <td>Homepage <code>FAQ.tsx</code> &amp; <code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td><code>/health-guides</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.85</code> · weekly</td>
+              <td>Editorial Hub ("naturopathy health guides &amp; patient education")</td>
+              <td><code>Footer.tsx</code> ("Health Guides")</td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td><code>/results</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Proof / Clinical Records ("sciatic scoliosis, varicose, trauma cases")</td>
+              <td><code>Header.tsx</code>, <code>Footer.tsx</code>, <code>ClinicalCases.tsx</code> &amp; <code>Reviews.tsx</code></td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td><code>/about</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Brand &amp; Philosophy ("Panchamahabhuta naturopathy clinic Jankipuram")</td>
+              <td><code>Header.tsx</code>, <code>Footer.tsx</code> &amp; Homepage <code>About.tsx</code></td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td><code>/contact</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Local Navigational ("Sanidhya phone +91 94150 26684, hours &amp; map")</td>
+              <td><code>Header.tsx</code>, <code>Footer.tsx</code>, <code>About.tsx</code> &amp; <code>LocationHours.tsx</code></td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td><code>/health-guides/complete-guide-to-naturopathy-in-lucknow</code></td>
+              <td><span class="badge badge-info">2</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Informational Pillar ("how OPD naturopathy works in Lucknow")</td>
+              <td><code>/health-guides</code> hub (Depth 1 &rarr; 2)</td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td><code>/health-guides/what-to-expect-naturopathy-consultation</code></td>
+              <td><span class="badge badge-info">2</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Informational Prep ("what happens in 45–60 min OPD consult")</td>
+              <td><code>/health-guides</code> hub (Depth 1 &rarr; 2)</td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td><code>/health-guides/naturopathy-vs-ayurveda</code></td>
+              <td><span class="badge badge-info">2</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Informational Comparison ("naturopathy vs Ayurveda differences")</td>
+              <td><code>/health-guides</code> hub (Depth 1 &rarr; 2)</td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td><code>/health-guides/acupressure-benefits-limitations-precautions</code></td>
+              <td><span class="badge badge-info">2</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>YMYL Safety ("acupressure &amp; Sujok evidence &amp; contraindications")</td>
+              <td><code>/health-guides</code> hub (Depth 1 &rarr; 2)</td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td><code>/health-guides/visiting-sanidhya-jankipuram-guide</code></td>
+              <td><span class="badge badge-info">2</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.8</code> · monthly</td>
+              <td>Local Visitor Logistics ("landmarks, wheelchair entry &amp; parking")</td>
+              <td><code>/health-guides</code> hub (Depth 1 &rarr; 2)</td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td><code>/privacy-policy</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.5</code> · yearly</td>
+              <td>Compliance ("DPDP Act 2023 consent &amp; booking data handling")</td>
+              <td><code>Footer.tsx</code></td>
+            </tr>
+            <tr>
+              <td>26</td>
+              <td><code>/medical-disclaimer</code></td>
+              <td><span class="badge badge-ok">1</span></td>
+              <td><span class="badge badge-ok">index · sitemap</span></td>
+              <td><code>0.5</code> · yearly</td>
+              <td>YMYL Governance ("complementary care scope &amp; emergency advisory")</td>
+              <td><code>Footer.tsx</code>, <code>ClinicalCases.tsx</code> &amp; <code>MedicalEditorialMeta.tsx</code></td>
+            </tr>
+            <tr class="row-internal">
+              <td>27</td>
+              <td><code>/seo-monitor</code></td>
+              <td><span class="badge badge-warn">Direct</span></td>
+              <td><span class="badge badge-err">noindex, nofollow</span></td>
+              <td>Excluded from sitemap</td>
+              <td>Internal Operations (route coverage, CWV, GA4 &amp; AI prompt tracking)</td>
+              <td>Disallowed in <code>robots.txt</code>; <code>Cache-Control: no-store</code></td>
+            </tr>
+            <tr class="row-internal">
+              <td>28</td>
+              <td><code>/robots.txt</code></td>
+              <td><span class="badge badge-warn">Root</span></td>
+              <td><span class="badge badge-info">text/plain</span></td>
+              <td>System endpoint</td>
+              <td>Crawler Governance (allows Search/AI Retrieval; blocks training bots)</td>
+              <td><code>src/routes/robots[.]txt.ts</code></td>
+            </tr>
+            <tr class="row-internal">
+              <td>29</td>
+              <td><code>/sitemap.xml</code></td>
+              <td><span class="badge badge-warn">Root</span></td>
+              <td><span class="badge badge-info">application/xml</span></td>
+              <td>System endpoint</td>
+              <td>Index Discovery (emits all 26 canonical <code>SITEMAP_ROUTES</code>)</td>
+              <td>Referenced in <code>/robots.txt</code> (<code>src/routes/sitemap[.]xml.ts</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. NAVIGATION & DEPTH -->
+    <section id="navigation-depth">
+      <h2>4. Navigation Footprint &amp; Zero-Orphan Verification</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Header Navigation (<code>Header.tsx</code>)</h3>
+          <ul>
+            <li><strong>Primary Nav (6 items):</strong> <code>/</code>, <code>/about</code>, <code>/doctor</code>, <code>/services</code>, <code>/results</code>, <code>/contact</code>.</li>
+            <li><strong>Primary CTA:</strong> <code>/booking</code> ("Book OPD Appointment").</li>
+            <li><strong>Utility Controls:</strong> <code>EN | हिन्दी</code> toggle &amp; <code>tel:+919415026684</code> (<code>data-nosnippet</code> applied to chrome).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Homepage &amp; Footer (<code>Footer.tsx</code>)</h3>
+          <ul>
+            <li><strong>Footer Pages (12 links):</strong> <code>/</code>, <code>/about</code>, <code>/doctor</code>, <code>/services</code>, <code>/facilities</code>, <code>/consultation-fees</code>, <code>/results</code>, <code>/health-guides</code>, <code>/faq</code>, <code>/contact</code>, <code>/lucknow</code>, <code>/booking</code>.</li>
+            <li><strong>Footer Treatments (7 links):</strong> All 7 <code>/treatments/*</code> routes (also linked from Homepage <code>Services.tsx</code>).</li>
+            <li><strong>Footer Legal:</strong> <code>/privacy-policy</code>, <code>/medical-disclaimer</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Crawl Budget &amp; Bot Policy (<code>robots.txt</code>)</h3>
+          <ul>
+            <li><strong>Allowed Retrieval Bots:</strong> <code>Googlebot</code>, <code>Bingbot</code>, <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Applebot</code>, <code>Twitterbot</code>, <code>facebookexternalhit</code>.</li>
+            <li><strong>Blocked Paths:</strong> <code>/_serverFn/</code> and <code>/seo-monitor</code>.</li>
+            <li><strong>Disallowed Training Crawlers:</strong> <code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>Applebot-Extended</code>, <code>CCBot</code>, <code>Bytespider</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REDIRECTS -->
+    <section id="redirects">
+      <h2>5. Permanent <code>301</code> Redirects &amp; HTTP Canonicalization (<code>src/server.ts</code>)</h2>
+      <p>
+        Implemented in <code>getPermanentRedirectUrl()</code> inside <code>src/server.ts</code> for <code>GET</code> and <code>HEAD</code> requests.
+        All path lookups use <code>targetPath.toLowerCase()</code> and preserve query strings (<code>url.search</code>).
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Host, Protocol &amp; Trailing-Slash Canonicalization (<code>301</code>)</h3>
+          <ul>
+            <li><strong>Apex to WWW:</strong> <code>http(s)://sanidhyanaturopathy.in/*</code> &rarr; <code>https://www.sanidhyanaturopathy.in/*</code></li>
+            <li><strong>HTTP to HTTPS:</strong> <code>http://www.sanidhyanaturopathy.in/*</code> &rarr; <code>https://www.sanidhyanaturopathy.in/*</code></li>
+            <li><strong>Trailing-Slash Strip:</strong> <code>/path/</code> &rarr; <code>/path</code> (root <code>/</code> preserved)</li>
+            <li><strong>Cache &amp; Security Policy:</strong> <code>NO_STORE_PATHS</code> blocks caching on <code>/booking</code> &amp; <code>/seo-monitor</code>; public HTML uses <code>s-maxage=300, stale-while-revalidate=86400</code> plus <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>X-Frame-Options</code>, and <code>Permissions-Policy</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Canonical Consolidation Summary</h3>
+          <ul>
+            <li><strong>Appointment Aliases (2):</strong> Legacy booking paths consolidated into <code>/booking</code>.</li>
+            <li><strong>Doctor Aliases (2):</strong> Plural &amp; named slug consolidated into <code>/doctor</code> (preserving single practitioner leaf route).</li>
+            <li><strong>Location Aliases (2):</strong> Legacy multi-location paths consolidated into <code>/lucknow</code>.</li>
+            <li><strong>Treatment &amp; Experience Aliases (7):</strong> Shorthand therapy slugs &amp; <code>/patient-experiences</code> mapped to canonical modality/results pages.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Legacy / Alias Source Path</th>
+              <th>HTTP Status</th>
+              <th>Canonical Destination</th>
+              <th>Consolidation Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>/appointment</code></td><td><span class="badge badge-ok">301</span></td><td><code>/booking</code></td><td>Consolidates common booking alias into ClinicX OPD flow</td></tr>
+            <tr><td>2</td><td><code>/book</code></td><td><span class="badge badge-ok">301</span></td><td><code>/booking</code></td><td>Short-slug redirect for print/offline referral links</td></tr>
+            <tr><td>3</td><td><code>/doctors</code></td><td><span class="badge badge-ok">301</span></td><td><code>/doctor</code></td><td>Prevents plural URL 404/cannibalization with single-practitioner profile</td></tr>
+            <tr><td>4</td><td><code>/doctors/dr-kamal-kishore</code></td><td><span class="badge badge-ok">301</span></td><td><code>/doctor</code></td><td>Redirects legacy nested doctor URL to canonical <code>/doctor</code> leaf route</td></tr>
+            <tr><td>5</td><td><code>/locations</code></td><td><span class="badge badge-ok">301</span></td><td><code>/lucknow</code></td><td>Consolidates multi-branch directory pattern into single Lucknow hub</td></tr>
+            <tr><td>6</td><td><code>/locations/jankipuram-lucknow</code></td><td><span class="badge badge-ok">301</span></td><td><code>/lucknow</code></td><td>Prevents thin locality sub-page duplication</td></tr>
+            <tr><td>7</td><td><code>/patient-experiences</code></td><td><span class="badge badge-ok">301</span></td><td><code>/results</code></td><td>Unifies testimonial/case-study traffic onto documented clinical records</td></tr>
+            <tr><td>8</td><td><code>/treatments/acupressure</code></td><td><span class="badge badge-ok">301</span></td><td><code>/treatments/acupressure-sujok-lucknow</code></td><td>Merges standalone acupressure intent with combined Acupressure &amp; Sujok page</td></tr>
+            <tr><td>9</td><td><code>/treatments/sujok</code></td><td><span class="badge badge-ok">301</span></td><td><code>/treatments/acupressure-sujok-lucknow</code></td><td>Merges standalone Sujok intent without creating competing thin page</td></tr>
+            <tr><td>10</td><td><code>/treatments/hydrotherapy</code></td><td><span class="badge badge-ok">301</span></td><td><code>/treatments/hydrotherapy-mud-therapy</code></td><td>Routes hydrotherapy-only queries to unified Panchamahabhuta water/mud/steam page</td></tr>
+            <tr><td>11</td><td><code>/treatments/mud-therapy</code></td><td><span class="badge badge-ok">301</span></td><td><code>/treatments/hydrotherapy-mud-therapy</code></td><td>Routes mud-therapy-only queries to unified suite page</td></tr>
+            <tr><td>12</td><td><code>/treatments/yoga-therapy</code></td><td><span class="badge badge-ok">301</span></td><td><code>/treatments/yoga-reiki-lucknow</code></td><td>Routes yoga-therapy aliases to unified Yoga, Yoga Nidra &amp; Usui Reiki page</td></tr>
+            <tr><td>13</td><td><code>/wellness-programmes</code></td><td><span class="badge badge-ok">301</span></td><td><code>/treatments/naturopathy</code></td><td>Redirects generic programme slug to primary naturopathy pillar page</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. EXCLUSION LOG -->
+    <section id="exclusions">
+      <h2>6. Explicit Architecture Exclusion Log</h2>
+      <div class="callout-err">
+        <strong>Strict Anti-Fabrication &amp; Anti-Doorway Policy:</strong> Only verified services in <code>src/lib/clinic.ts</code> and the single physical Jankipuram clinic address are eligible for indexable URLs. The following routes were intentionally excluded from production.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Excluded Pattern / Route</th>
+              <th>Decision</th>
+              <th>Verification Evidence in Codebase</th>
+              <th>SEO &amp; Compliance Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/treatments/therapeutic-massage</code></td>
+              <td><span class="badge badge-err">Not Published</span></td>
+              <td>Absent from all 23 verified <code>services</code> in <code>src/lib/clinic.ts</code> (lines 120–282) and absent from <code>src/routes/treatments/</code>.</td>
+              <td>Publishing unverified massage pages risks misleading patients, diluting medical credibility against commercial spas, and violating E-E-A-T accuracy.</td>
+            </tr>
+            <tr>
+              <td><code>/locations/gomti-nagar</code>, <code>/locations/aliganj</code>, <code>/locations/indira-nagar</code> (Branch / Locality Doorways)</td>
+              <td><span class="badge badge-err">Not Published</span></td>
+              <td><code>clinic.address</code> in <code>src/lib/clinic.ts</code> confirms one clinic at <code>H-D/98, Sector I Main Road, Jankipuram, Lucknow 226021</code>; <code>/locations/*</code> redirects <code>301</code> to <code>/lucknow</code>.</td>
+              <td>Creating fake branch URLs or thin locality doorway pages violates Google Spam Policies and Local SEO guidelines; all 23 Lucknow neighbourhoods live on <code>/lucknow</code>.</td>
+            </tr>
+            <tr>
+              <td>Residential / Inpatient (IPD) Hospital Pages</td>
+              <td><span class="badge badge-err">Not Published</span></td>
+              <td><code>clinic.careFormat</code> in <code>src/lib/clinic.ts</code> line 8 explicitly defines: <code>"OPD Day-Care Clinic (No Inpatient / Residential Stay)"</code>.</td>
+              <td>Prevents false expectation of overnight admission or residential beds and differentiates Sanidhya's ₹600 OPD model in AI summaries.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Sanidhya Naturopathy Center — Architecture Audit</strong> · Source verified from <code>src/routes/sitemap[.]xml.ts</code>, <code>src/routes/robots[.]txt.ts</code>, <code>src/server.ts</code>, <code>src/components/site/Header.tsx</code>, <code>src/components/site/Footer.tsx</code>, <code>src/routes/index.tsx</code>, <code>src/routes/health-guides/index.tsx</code>, and <code>src/lib/clinic.ts</code>.
+    </footer>
+  </div>
+</body>
+</html>

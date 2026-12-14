@@ -10,7 +10,14 @@ import {
 } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMeta,
+  buildWebPageSchema,
+  getRequestOrigin,
+} from "@/lib/seo";
+import { MedicalEditorialMeta } from "@/components/site/MedicalEditorialMeta";
 import { Reveal, SectionHeading } from "@/components/site/primitives";
 import { ClinicalCases } from "@/components/site/ClinicalCases";
 
@@ -31,13 +38,17 @@ export const Route = createFileRoute("/results")({
           { name: "Home", path: "/" },
           { name: "Results", path: "/results" },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
+        buildWebPageSchema({
+          origin,
+          pathname: "/results",
+          type: "CollectionPage",
           name: "Documented Clinical Cases at Sanidhya Naturopathy Center",
           description:
             "Before-and-after photographic clinical records treated with non-surgical naturopathy in Jankipuram, Lucknow.",
-        },
+          lastReviewed: "2026-12-15",
+          includeReviewer: true,
+        }),
+        buildFaqSchema(RESULTS_FAQS.map((faq) => ({ question: faq.q, answer: faq.a }))),
       ],
     });
   },
@@ -107,7 +118,9 @@ function ResultsPage() {
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
                 {pick("Documented patient", "रोगियों के वास्तविक")}{" "}
-                <span className="italic text-gold-deep">{pick("case records", "सुधार परिणाम")}</span>
+                <span className="italic text-gold-deep">
+                  {pick("case records", "सुधार परिणाम")}
+                </span>
               </h1>
             </div>
             <div className="lg:col-span-4">
@@ -138,7 +151,9 @@ function ResultsPage() {
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
             >
               <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
-              <span>{pick("Discuss your reports on WhatsApp", "व्हाट्सएप पर रिपोर्ट साझा करें")}</span>
+              <span>
+                {pick("Discuss your reports on WhatsApp", "व्हाट्सएप पर रिपोर्ट साझा करें")}
+              </span>
             </a>
           </div>
         </div>
@@ -191,6 +206,20 @@ function ResultsPage() {
               </div>
             ))}
           </Reveal>
+
+          <MedicalEditorialMeta
+            publishedDate="2026-12-15"
+            lastReviewedDate="2026-12-15"
+            contraindicationsEn="Clinical photographs represent individual observational outcomes, not guaranteed results. Congenital orthopedic (CTEV) and pediatric ocular conditions (strabismus, eye trauma) require timely specialist evaluation alongside supportive care."
+            contraindicationsHi="क्लिनिकल तस्वीरें व्यक्तिगत अवलोकन परिणाम हैं, निश्चित परिणाम की गारंटी नहीं। जन्मजात अस्थि रोग (CTEV) और बाल नेत्र स्थितियों (भेंगापन, नेत्र चोट) में समय पर विशेषज्ञ चिकित्सक की जांच आवश्यक है।"
+            references={[
+              {
+                label: "CCRYN (Ministry of AYUSH, Government of India)",
+                detail:
+                  "Outpatient clinical documentation standards for complementary non-surgical naturopathy and physical rehabilitation.",
+              },
+            ]}
+          />
         </div>
       </section>
 

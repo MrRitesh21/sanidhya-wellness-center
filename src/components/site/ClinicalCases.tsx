@@ -220,7 +220,10 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                       <div>
                         <div className="flex flex-wrap items-center gap-3 text-xs">
                           <span className="rounded-full bg-sage-soft px-3 py-1 font-semibold text-forest">
-                            {pick(caseItem.categoryLabel, hiCase?.categoryLabel || caseItem.categoryLabel)}
+                            {pick(
+                              caseItem.categoryLabel,
+                              hiCase?.categoryLabel || caseItem.categoryLabel,
+                            )}
                           </span>
                           <span className="inline-flex items-center gap-1 font-medium text-gold-deep">
                             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -250,7 +253,10 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                           </div>
                           <div>
                             <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-forest">
-                              <Stethoscope className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
+                              <Stethoscope
+                                className="h-3.5 w-3.5 text-gold-deep"
+                                aria-hidden="true"
+                              />
                               Clinic Protocol
                             </dt>
                             <dd className="mt-1 text-sm font-medium text-charcoal">
@@ -264,18 +270,20 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
                             {pick("Observed Outcomes", "मुख्य परिणाम")}
                           </h4>
                           <ul className="mt-2.5 space-y-2">
-                            {(isHindi && hiCase ? hiCase.resultsKey : caseItem.resultsKey).map((result) => (
-                              <li
-                                key={result}
-                                className="flex items-start gap-2 text-sm text-charcoal"
-                              >
-                                <CheckCircle2
-                                  className="mt-0.5 h-4 w-4 shrink-0 text-forest"
-                                  aria-hidden="true"
-                                />
-                                <span>{result}</span>
-                              </li>
-                            ))}
+                            {(isHindi && hiCase ? hiCase.resultsKey : caseItem.resultsKey).map(
+                              (result) => (
+                                <li
+                                  key={result}
+                                  className="flex items-start gap-2 text-sm text-charcoal"
+                                >
+                                  <CheckCircle2
+                                    className="mt-0.5 h-4 w-4 shrink-0 text-forest"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{result}</span>
+                                </li>
+                              ),
+                            )}
                           </ul>
                         </div>
                       </div>
@@ -312,9 +320,19 @@ export function ClinicalCases({ compact = false }: { compact?: boolean }) {
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" aria-hidden="true" />
             <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-              <strong className="text-forest">Clinical documentation notice:</strong> Photographs
-              shown above are unretouched patient records taken with consent at Sanidhya Naturopathy
-              Center, Lucknow. Recovery timelines depend on individual age and condition severity.
+              <strong className="text-forest">
+                {pick("Observational documentation notice:", "क्लिनिकल अवलोकन सूचना:")}
+              </strong>{" "}
+              {pick(
+                "Photographs shown above are unretouched single-case clinical records taken with informed consent at Sanidhya Naturopathy Center, Lucknow. They reflect individual observations rather than controlled trial efficacy; outcomes vary by age, severity, and timely orthopedic or ophthalmologic co-management.",
+                "ऊपर दिखाए गए चित्र लखनऊ स्थित सानिध्य नैचुरोपैथी सेंटर में रोगियों की सहमति से लिए गए वास्तविक क्लिनिकल अवलोकन हैं। ये किसी निश्चित परिणाम की गारंटी नहीं देते और उम्र, स्थिति व विशेषज्ञ चिकित्सकीय परामर्श पर निर्भर करते हैं।",
+              )}{" "}
+              <Link
+                to="/medical-disclaimer"
+                className="font-semibold text-forest underline underline-offset-4 hover:text-gold-deep"
+              >
+                {pick("Read medical disclaimer", "मेडिकल अस्वीकरण पढ़ें")}
+              </Link>
             </p>
           </div>
           <a

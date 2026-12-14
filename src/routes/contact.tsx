@@ -19,7 +19,13 @@ import {
 import { clinic, formatTime, fullAddress, getOpenStatus, hours, whatsappLink } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
 import { submitLead } from "@/lib/leadCapture";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  buildWebPageSchema,
+  getRequestOrigin,
+} from "@/lib/seo";
+import { ClinicMapFacade } from "@/components/site/ClinicMapFacade";
 import { Reveal, SectionHeading } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
@@ -69,21 +75,19 @@ export const Route = createFileRoute("/contact")({
           { name: "Home", path: "/" },
           { name: "Contact", path: "/contact" },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
+        buildWebPageSchema({
+          origin,
+          pathname: "/contact",
+          type: "ContactPage",
           name: "Contact Sanidhya Naturopathy Center",
           description:
             "Address, opening hours, map directions, and direct callback enquiry for Sanidhya Naturopathy Center in Lucknow.",
-        },
+        }),
       ],
     });
   },
   component: ContactPage,
 });
-
-const MAP_EMBED =
-  "https://www.google.com/maps?q=Sanidhya%20Naturopathy%20Center%2C%20Sector%20I%2C%20Jankipuram%2C%20Lucknow%2C%20Uttar%20Pradesh%20226021&output=embed";
 
 const DIRECTIONS = [
   {
@@ -182,7 +186,10 @@ function ContactPage() {
               {status && (
                 <div className="inline-flex items-center gap-2 rounded-full border border-beige bg-white px-4 py-2 text-xs font-semibold text-forest">
                   <span
-                    className={cn("h-2 w-2 rounded-full", status.open ? "bg-forest" : "bg-gold-deep")}
+                    className={cn(
+                      "h-2 w-2 rounded-full",
+                      status.open ? "bg-forest" : "bg-gold-deep",
+                    )}
                     aria-hidden="true"
                   />
                   <span>{status.label}</span>
@@ -297,30 +304,7 @@ function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-7">
-              <div className="flex h-full min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-beige bg-cream">
-                <iframe
-                  title="Map showing Sanidhya Naturopathy Center in Jankipuram, Lucknow"
-                  src={MAP_EMBED}
-                  width={800}
-                  height={520}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  className="h-full min-h-[22rem] w-full flex-1 border-0"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-beige bg-white px-5 py-3.5">
-                  <span className="text-xs text-muted-foreground">{fullAddress}</span>
-                  <a
-                    href={clinic.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-semibold text-ivory transition-colors hover:bg-forest-deep"
-                  >
-                    <span>Open Directions</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
+              <ClinicMapFacade showFooterBar />
             </Reveal>
           </div>
         </div>
@@ -348,6 +332,21 @@ function ContactPage() {
                 <p className="mt-2 text-sm leading-relaxed text-ivory/80">{dir.route}</p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8 border-t border-ivory/15 pt-6">
+            <Link
+              to="/lucknow"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ivory/30 px-5 text-xs font-semibold text-ivory transition-colors hover:bg-ivory/10"
+            >
+              <span>
+                {pick(
+                  "View travel routes from 23 Lucknow localities",
+                  "लखनऊ के 23 क्षेत्रों से क्लिनिक पहुँचने के मार्ग देखें",
+                )}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -399,7 +398,10 @@ function ContactPage() {
                   )}
 
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-semibold text-forest">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-sm font-semibold text-forest"
+                    >
                       Full name <span className="text-gold-deep">*</span>
                     </label>
                     <input
@@ -420,7 +422,10 @@ function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-phone" className="block text-sm font-semibold text-forest">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-sm font-semibold text-forest"
+                    >
                       Mobile number <span className="text-gold-deep">*</span>
                     </label>
                     <input
@@ -442,7 +447,10 @@ function ContactPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-sm font-semibold text-forest">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-sm font-semibold text-forest"
+                    >
                       Message <span className="text-gold-deep">*</span>
                     </label>
                     <textarea
@@ -479,9 +487,17 @@ function ContactPage() {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 pt-1 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-muted-foreground">
                     <ShieldCheck className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                    <span>Confidential enquiry sent directly to the clinic desk.</span>
+                    <span>
+                      Confidential enquiry sent directly to the clinic desk.{" "}
+                      <Link
+                        to="/privacy-policy"
+                        className="font-semibold text-forest underline underline-offset-4 hover:text-gold-deep"
+                      >
+                        Privacy Policy (DPDP Act 2023)
+                      </Link>
+                    </span>
                   </div>
                 </form>
               )}

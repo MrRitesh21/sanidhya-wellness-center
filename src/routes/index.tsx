@@ -1,35 +1,66 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero } from "@/components/site/Hero";
+import { Hero, HERO_PRIMARY_IMAGE, HERO_PRIMARY_MOBILE_IMAGE } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
 import { DoctorSpotlight } from "@/components/site/DoctorSpotlight";
 import { Services } from "@/components/site/Services";
-import { ClinicalCases } from "@/components/site/ClinicalCases";
 import { Approach } from "@/components/site/Approach";
 import { Reviews } from "@/components/site/Reviews";
-import { Booking } from "@/components/site/Booking";
-import { LocationHours } from "@/components/site/LocationHours";
-import { FAQ } from "@/components/site/FAQ";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import { FAQ, HOMEPAGE_FAQ_SCHEMA_ITEMS } from "@/components/site/FAQ";
+import { buildFaqSchema, buildPageMeta, buildWebPageSchema, getRequestOrigin } from "@/lib/seo";
 
-const HOMEPAGE_TITLE = "Naturopathy Centre in Jankipuram, Lucknow | Sanidhya Naturopathy Center";
+const ClinicalCases = lazy(() =>
+  import("@/components/site/ClinicalCases").then((m) => ({ default: m.ClinicalCases })),
+);
+const Booking = lazy(() =>
+  import("@/components/site/Booking").then((m) => ({ default: m.Booking })),
+);
+const LocationHours = lazy(() =>
+  import("@/components/site/LocationHours").then((m) => ({ default: m.LocationHours })),
+);
+
+const HOMEPAGE_TITLE = "Naturopathy Centre in Lucknow | Sanidhya Jankipuram";
 
 const HOMEPAGE_DESCRIPTION =
-  "Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow. Consult Dr. Kamal Kishore (₹600 OPD) for hydrotherapy, mud therapy, steam bath, acupressure, Sujok, yoga, and Usui Reiki courses. Open Mon–Sat 10 AM–9:30 PM, Sun 10 AM–2 PM. Call +91 94150 26684.";
+  "Explore naturopathy and wellness services at Sanidhya Naturopathy Center in Jankipuram, Lucknow. ₹600 OPD consultations with Dr. Kamal Kishore, hydrotherapy, mud therapy, acupressure, yoga & Reiki.";
 
 export const Route = createFileRoute("/")({
   loader: () => ({ origin: getRequestOrigin() }),
   component: Index,
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? "";
-    return buildPageMeta({
+    const pageMeta = buildPageMeta({
       origin,
       pathname: "/",
       title: HOMEPAGE_TITLE,
       description: HOMEPAGE_DESCRIPTION,
       keywords:
         "Naturopathy centre in Jankipuram Lucknow, Naturopathy clinic Lucknow, Dr Kamal naturopath Lucknow, Hydrotherapy Lucknow, Mud therapy Jankipuram, Acupressure Lucknow, Sujok Lucknow, Yoga classes Jankipuram, Reiki course Lucknow",
-      schemas: [buildBreadcrumbSchema(origin, [{ name: "Home", path: "/" }])],
+      schemas: [
+        buildWebPageSchema({
+          origin,
+          pathname: "/",
+          name: HOMEPAGE_TITLE,
+          description: HOMEPAGE_DESCRIPTION,
+        }),
+        buildFaqSchema(HOMEPAGE_FAQ_SCHEMA_ITEMS),
+      ],
     });
+
+    return {
+      ...pageMeta,
+      links: [
+        ...pageMeta.links,
+        {
+          rel: "preload",
+          as: "image",
+          href: HERO_PRIMARY_IMAGE,
+          imageSrcSet: `${HERO_PRIMARY_MOBILE_IMAGE} 760w, ${HERO_PRIMARY_IMAGE} 1280w`,
+          imageSizes: "100vw",
+          fetchPriority: "high",
+        },
+      ],
+    };
   },
 });
 
@@ -40,11 +71,29 @@ function Index() {
       <About />
       <DoctorSpotlight />
       <Services />
-      <ClinicalCases compact />
+      <Suspense
+        fallback={
+          <div className="min-h-[520px] border-t border-beige bg-ivory" aria-hidden="true" />
+        }
+      >
+        <ClinicalCases compact />
+      </Suspense>
       <Reviews />
       <Approach />
-      <Booking />
-      <LocationHours />
+      <Suspense
+        fallback={
+          <div className="min-h-[520px] border-t border-beige bg-cream" aria-hidden="true" />
+        }
+      >
+        <Booking />
+      </Suspense>
+      <Suspense
+        fallback={
+          <div className="min-h-[520px] border-t border-beige bg-ivory" aria-hidden="true" />
+        }
+      >
+        <LocationHours />
+      </Suspense>
       <FAQ />
     </>
   );

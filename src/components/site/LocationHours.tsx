@@ -4,10 +4,8 @@ import { Accessibility, ArrowUpRight, MapPin, MessageCircle, Phone } from "lucid
 import { clinic, formatTime, getOpenStatus, hours, whatsappLink } from "@/lib/clinic";
 import { DAYS_HI, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { ClinicMapFacade } from "./ClinicMapFacade";
 import { Reveal, SectionHeading } from "./primitives";
-
-const MAP_EMBED =
-  "https://www.google.com/maps?q=Sanidhya%20Naturopathy%20Center%2C%20Sector%20I%2C%20Jankipuram%2C%20Lucknow%2C%20Uttar%20Pradesh%20226021&output=embed";
 
 export function LocationHours() {
   const { pick } = useLanguage();
@@ -58,15 +56,24 @@ export function LocationHours() {
                 </div>
               </div>
 
-              {status && (
-                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-beige bg-ivory px-3.5 py-1.5 text-xs font-semibold text-forest">
-                  <span
-                    className={cn("h-2 w-2 rounded-full", status.open ? "bg-forest" : "bg-gold-deep")}
-                    aria-hidden="true"
-                  />
-                  <span>{status.label}</span>
-                </div>
-              )}
+              <div className="mt-4 min-h-[30px]">
+                {status ? (
+                  <div className="inline-flex items-center gap-2 rounded-full border border-beige bg-ivory px-3.5 py-1.5 text-xs font-semibold text-forest">
+                    <span
+                      className={cn(
+                        "h-2 w-2 rounded-full",
+                        status.open ? "bg-forest" : "bg-gold-deep",
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span>{status.label}</span>
+                  </div>
+                ) : (
+                  <div className="inline-flex items-center gap-2 rounded-full border border-beige bg-ivory px-3.5 py-1.5 text-xs font-semibold text-muted-foreground">
+                    <span>Mon–Sat 10 AM–9:30 PM · Sun 10 AM–2 PM IST</span>
+                  </div>
+                )}
+              </div>
 
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a
@@ -160,18 +167,7 @@ export function LocationHours() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="h-full min-h-[26rem] overflow-hidden rounded-2xl border border-beige bg-cream">
-              <iframe
-                title="Map showing Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow"
-                src={MAP_EMBED}
-                width={800}
-                height={520}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="h-full min-h-[26rem] w-full border-0"
-              />
-            </div>
+            <ClinicMapFacade />
           </Reveal>
         </div>
       </div>

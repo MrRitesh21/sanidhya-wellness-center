@@ -1,8 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertCircle, ArrowRight, CheckCircle2, Hand, Phone } from "lucide-react";
-import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
+import { clinic, whatsappLink } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  buildWebPageSchema,
+  clinicRef,
+  getRequestOrigin,
+} from "@/lib/seo";
+import { MedicalEditorialMeta } from "@/components/site/MedicalEditorialMeta";
 import { Reveal } from "@/components/site/primitives";
 import { ClinicalCases } from "@/components/site/ClinicalCases";
 
@@ -42,11 +49,20 @@ const MODALITIES = [
 ];
 
 const INDICATIONS = [
-  { en: "Cervical neck pain, shoulder tightness & desk posture strain", hi: "सर्वाइकल, गर्दन व कंधे की जकड़न" },
-  { en: "Lower back ache, sciatica tingling & hip tightness", hi: "कमर दर्द, साइटिका व नसों की झुनझुनाहट" },
+  {
+    en: "Cervical neck pain, shoulder tightness & desk posture strain",
+    hi: "सर्वाइकल, गर्दन व कंधे की जकड़न",
+  },
+  {
+    en: "Lower back ache, sciatica tingling & hip tightness",
+    hi: "कमर दर्द, साइटिका व नसों की झुनझुनाहट",
+  },
   { en: "Numbness or tingling sensations in hands and feet", hi: "हाथ-पैर में सुन्नपन या झुनझुनी" },
   { en: "Knee joint soreness & morning stiffness", hi: "घुटनों का दर्द व सुबह की जकड़न" },
-  { en: "Tension headaches, migraine frequency & sleep restlessness", hi: "तनाव जनित सिरदर्द व नींद की कमी" },
+  {
+    en: "Tension headaches, migraine frequency & sleep restlessness",
+    hi: "तनाव जनित सिरदर्द व नींद की कमी",
+  },
 ];
 
 export const Route = createFileRoute("/treatments/acupressure-sujok-lucknow")({
@@ -67,26 +83,24 @@ export const Route = createFileRoute("/treatments/acupressure-sujok-lucknow")({
           { name: "Services", path: "/services" },
           { name: "Acupressure & Sujok Therapy", path: "/treatments/acupressure-sujok-lucknow" },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "MedicalWebPage",
+        buildWebPageSchema({
+          origin,
+          pathname: "/treatments/acupressure-sujok-lucknow",
+          type: "MedicalWebPage",
           name: "Acupressure & Sujok Therapy in Jankipuram, Lucknow",
           description:
             "Point-based acupressure and Sujok hand-foot correspondence sessions with Dr. Kamal Kishore at Sanidhya Naturopathy Center.",
-          lastReviewed: "2026-12-11",
-        },
+          datePublished: "2026-12-15",
+          lastReviewed: "2026-12-15",
+          includeReviewer: true,
+        }),
         {
           "@context": "https://schema.org",
-          "@type": "MedicalTherapy",
+          "@type": ["MedicalTherapy", "Service"],
           name: "Acupressure & Sujok Reflexology",
           description:
             "Gentle manual point therapy and Sujok seed/magnet protocols for musculoskeletal and nerve comfort.",
-          provider: {
-            "@type": "MedicalClinic",
-            name: clinic.name,
-            address: fullAddress,
-            telephone: clinic.phoneDisplay,
-          },
+          provider: clinicRef(origin),
           areaServed: "Lucknow, Uttar Pradesh",
         },
       ],
@@ -96,7 +110,7 @@ export const Route = createFileRoute("/treatments/acupressure-sujok-lucknow")({
 });
 
 function AcupressureSujokPage() {
-  const { pick } = useLanguage();
+  const { pick, isHindi } = useLanguage();
 
   return (
     <div className="pt-20 sm:pt-24">
@@ -124,9 +138,7 @@ function AcupressureSujokPage() {
           </p>
           <h1 className="mt-3 max-w-4xl font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
             {pick("Acupressure &", "एक्यूप्रेशर एवं")}{" "}
-            <span className="italic text-gold-deep">
-              {pick("Sujok Therapy", "सुजोक चिकित्सा")}
-            </span>{" "}
+            <span className="italic text-gold-deep">{pick("Sujok Therapy", "सुजोक चिकित्सा")}</span>{" "}
             {pick("in Lucknow", "(लखनऊ)")}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/90 sm:text-lg">
@@ -166,6 +178,30 @@ function AcupressureSujokPage() {
               {pick("WhatsApp Enquiry", "व्हाट्सएप पर संपर्क करें")}
             </a>
           </div>
+
+          <aside
+            aria-label="Quick Answer"
+            className="mt-8 rounded-2xl border border-beige bg-white p-5 sm:p-6"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              {pick("Quick Answer", "संक्षिप्त उत्तर")}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal sm:text-base">
+              {pick(
+                "Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow provides needle-free meridian acupressure and Sujok hand-foot correspondence therapy led by Dr. Kamal Kishore (₹600 OPD assessment) for cervical stiffness, lower back ache, sciatica, joint soreness, and peripheral tingling or numbness.",
+                "सानिध्य नैचुरोपैथी सेंटर, सेक्टर I जानकीपुरम लखनऊ में डॉ. कमल किशोर (₹600 OPD जांच) के मार्गदर्शन में बिना सुई के मर्म एक्यूप्रेशर व सुजोक हाथ-पैर रिफ्लेक्स चिकित्सा सर्वाइकल, कमर दर्द, साइटिका व हाथ-पैर की झुनझुनी के लिए दी जाती है।",
+              )}
+            </p>
+            {!isHindi && (
+              <p
+                lang="hi"
+                className="mt-2.5 border-t border-beige pt-2.5 text-xs leading-relaxed text-muted-foreground"
+              >
+                <strong>हिन्दी सारांश:</strong> जानकीपुरम, लखनऊ में सर्वाइकल, कमर दर्द, साइटिका व
+                सुन्नपन के लिए बिना सुई एक्यूप्रेशर व सुजोक थैरेपी (₹600 OPD परामर्श) उपलब्ध है।
+              </p>
+            )}
+          </aside>
         </div>
       </section>
 
@@ -189,7 +225,10 @@ function AcupressureSujokPage() {
               <ul className="mt-6 space-y-3 border-t border-beige pt-5">
                 {INDICATIONS.map((item) => (
                   <li key={item.en} className="flex items-start gap-2.5 text-sm text-charcoal">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-forest"
+                      aria-hidden="true"
+                    />
                     <span>{pick(item.en, item.hi)}</span>
                   </li>
                 ))}
@@ -217,7 +256,10 @@ function AcupressureSujokPage() {
 
               <div className="mt-8 rounded-2xl border border-beige bg-ivory p-5 text-xs leading-relaxed text-muted-foreground">
                 <div className="flex items-start gap-2.5">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep"
+                    aria-hidden="true"
+                  />
                   <p>
                     {pick(
                       "Advisory: Sudden progressive limb weakness, recent fracture trauma, or loss of bowel/bladder control requires immediate hospital emergency evaluation prior to conservative clinic care.",
@@ -228,10 +270,82 @@ function AcupressureSujokPage() {
               </div>
             </div>
           </div>
+          <MedicalEditorialMeta
+            publishedDate="2026-12-15"
+            lastReviewedDate="2026-12-15"
+            contraindicationsEn="Deep manual acupressure is avoided directly over acute fractures, deep-vein thrombosis (DVT), infected skin lesions, or unstable spinal injuries. Sudden progressive limb weakness or loss of bladder/bowel control requires emergency hospital evaluation."
+            contraindicationsHi="ताज़ा फ्रैक्चर, डीप वेन थ्रॉम्बोसिस (DVT), त्वचा संक्रमण या अस्थिर रीढ़ चोट पर गहरा दबाव नहीं दिया जाता। अचानक कमजोरी बढ़ने या मूत्र नियंत्रण में कमी पर तुरंत अस्पताल में जांच कराएं।"
+            references={[
+              {
+                label: "NCCIH (National Center for Complementary and Integrative Health)",
+                detail:
+                  "Clinical safety and supportive role of acupressure and manual point therapies in musculoskeletal pain.",
+              },
+              {
+                label: "CCRYN (Ministry of AYUSH, Government of India)",
+                detail:
+                  "Integrative outpatient naturopathic reflex and lifestyle support guidelines.",
+              },
+            ]}
+          />
         </div>
       </section>
 
       <ClinicalCases compact />
+
+      <section className="border-t border-beige bg-cream py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">
+              {pick("Explore Related Treatments & Clinic Pages", "संबंधित थैरेपी एवं क्लिनिक पेज")}
+            </p>
+            <div className="flex flex-wrap gap-2.5 text-xs font-semibold text-forest">
+              <Link
+                to="/services"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("All 23 Services", "सभी 23 सेवाएं")}
+              </Link>
+              <Link
+                to="/treatments/naturopathy"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Naturopathy OPD", "प्राकृतिक चिकित्सा OPD")}
+              </Link>
+              <Link
+                to="/consultation-fees"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("₹600 Consultation Fees", "₹600 परामर्श शुल्क")}
+              </Link>
+              <Link
+                to="/lucknow"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Lucknow Directions", "लखनऊ दिशा-निर्देश")}
+              </Link>
+              <Link
+                to="/treatments/spine-back-pain"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Spine & Sciatica", "रीढ़ व साइटिका")}
+              </Link>
+              <Link
+                to="/treatments/hydrotherapy-mud-therapy"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Hydrotherapy & Mud", "जल व मिट्टी चिकित्सा")}
+              </Link>
+              <Link
+                to="/treatments/yoga-reiki-lucknow"
+                className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-ivory"
+              >
+                {pick("Yoga & Reiki", "योग व रेकी")}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

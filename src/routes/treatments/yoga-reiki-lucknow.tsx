@@ -1,8 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, CheckCircle2, Moon, Phone, Sun } from "lucide-react";
-import { clinic, fullAddress } from "@/lib/clinic";
+import { clinic } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  buildWebPageSchema,
+  clinicAddressSchema,
+  clinicRef,
+  getRequestOrigin,
+} from "@/lib/seo";
+import { MedicalEditorialMeta } from "@/components/site/MedicalEditorialMeta";
 import { Reveal } from "@/components/site/primitives";
 
 const PROGRAMS = [
@@ -62,25 +70,23 @@ export const Route = createFileRoute("/treatments/yoga-reiki-lucknow")({
           { name: "Services", path: "/services" },
           { name: "Yoga & Reiki", path: "/treatments/yoga-reiki-lucknow" },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "MedicalWebPage",
+        buildWebPageSchema({
+          origin,
+          pathname: "/treatments/yoga-reiki-lucknow",
+          type: "MedicalWebPage",
           name: "Therapeutic Yoga, Yoga Nidra & Usui Reiki Courses in Lucknow",
           description:
             "Adaptive yoga classes, breathwork, Yoga Nidra, and certified Usui Reiki training in Sector I, Jankipuram.",
-          lastReviewed: "2026-12-10",
-        },
+          datePublished: "2026-12-15",
+          lastReviewed: "2026-12-15",
+          includeReviewer: true,
+        }),
         {
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Therapeutic Yoga Classes & Yoga Nidra Sessions",
           serviceType: "Therapeutic Yoga and Stress Management",
-          provider: {
-            "@type": "MedicalClinic",
-            name: clinic.name,
-            address: fullAddress,
-            telephone: clinic.phoneDisplay,
-          },
+          provider: clinicRef(origin),
           areaServed: "Lucknow, Uttar Pradesh",
         },
         {
@@ -89,10 +95,15 @@ export const Route = createFileRoute("/treatments/yoga-reiki-lucknow")({
           name: "Usui Reiki Level I & Level II Certificate Training (Lucknow)",
           description:
             "In-person certificate workshops covering First Degree attunements and Second Degree traditional symbols in Jankipuram, Lucknow.",
-          provider: {
-            "@type": "Organization",
-            name: clinic.name,
-            sameAs: origin || undefined,
+          provider: clinicRef(origin),
+          hasCourseInstance: {
+            "@type": "CourseInstance",
+            courseMode: "Onsite",
+            location: {
+              "@type": "Place",
+              name: clinic.name,
+              address: clinicAddressSchema(),
+            },
           },
         },
       ],
@@ -102,7 +113,7 @@ export const Route = createFileRoute("/treatments/yoga-reiki-lucknow")({
 });
 
 function YogaReikiPage() {
-  const { pick } = useLanguage();
+  const { pick, isHindi } = useLanguage();
   return (
     <div className="pt-20 sm:pt-24">
       <section className="border-b border-beige bg-cream py-14 sm:py-20">
@@ -122,7 +133,10 @@ function YogaReikiPage() {
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                {pick("Sector I Practice Hall · Jankipuram, Lucknow", "सेक्टर I अभ्यास कक्ष · जानकीपुरम, लखनऊ")}
+                {pick(
+                  "Sector I Practice Hall · Jankipuram, Lucknow",
+                  "सेक्टर I अभ्यास कक्ष · जानकीपुरम, लखनऊ",
+                )}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
                 {pick("Therapeutic Yoga, Yoga Nidra &", "चिकित्सकीय योग, योग निद्रा एवं")}{" "}
@@ -156,6 +170,30 @@ function YogaReikiPage() {
               <span>Call {clinic.phoneDisplay}</span>
             </a>
           </div>
+
+          <aside
+            aria-label="Quick Answer"
+            className="mt-8 rounded-2xl border border-beige bg-white p-5 sm:p-6"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              {pick("Quick Answer", "संक्षिप्त उत्तर")}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal sm:text-base">
+              {pick(
+                "Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow conducts adaptive therapeutic yoga classes, 45-minute Yoga Nidra sleep-restoration sessions, classical Pranayama, and in-person Usui Reiki Level I & Level II certificate workshops with traditional attunements and printed manuals.",
+                "सानिध्य नैचुरोपैथी सेंटर, सेक्टर I जानकीपुरम लखनऊ में दैनिक चिकित्सीय योग कक्षाएं, 45 मिनट के योग निद्रा व प्राणायाम सत्र तथा पारंपरिक अट्यूनमेंट व प्रमाणपत्र सहित उसुई रेकी लेवल I व II प्रशिक्षण बैच संचालित होते हैं।",
+              )}
+            </p>
+            {!isHindi && (
+              <p
+                lang="hi"
+                className="mt-2.5 border-t border-beige pt-2.5 text-xs leading-relaxed text-muted-foreground"
+              >
+                <strong>हिन्दी सारांश:</strong> जानकीपुरम, लखनऊ में चिकित्सकीय योग, अनिद्रा व तनाव
+                के लिए योग निद्रा तथा प्रमाणित रेकी लेवल 1 और 2 प्रशिक्षण उपलब्ध है।
+              </p>
+            )}
+          </aside>
         </div>
       </section>
 
@@ -211,18 +249,67 @@ function YogaReikiPage() {
             })}
           </Reveal>
 
-          <div className="mt-12 flex flex-wrap gap-3">
+          <MedicalEditorialMeta
+            publishedDate="2026-12-15"
+            lastReviewedDate="2026-12-15"
+            contraindicationsEn="Therapeutic yoga postures and breath-retention exercises (Kumbhaka) are modified or avoided in uncontrolled hypertension, recent abdominal/eye surgery, hernia, or acute disc herniation. Reiki is non-invasive complementary relaxation and does not replace psychiatric or medical diagnosis."
+            contraindicationsHi="अनियंत्रित उच्च रक्तचाप, हाल की सर्जरी, हर्निया या तीव्र स्लिप डिस्क में कठिन योगासन व कुंभक प्राणायाम नहीं कराए जाते। रेकी केवल पूरक विश्राम पद्धति है और किसी चिकित्सा या मनोचिकित्सा का विकल्प नहीं है।"
+            references={[
+              {
+                label: "CCRYN (Ministry of AYUSH, Government of India)",
+                detail:
+                  "Standardized therapeutic yoga and Yoga Nidra relaxation practices for stress and mobility.",
+              },
+              {
+                label: "NCCIH (National Center for Complementary and Integrative Health)",
+                detail:
+                  "Evidence and safety overview on yoga, breathing practices, and Reiki relaxation.",
+              },
+            ]}
+          />
+
+          <div className="mt-10 flex flex-wrap gap-2.5 border-t border-beige pt-6 text-xs font-semibold text-forest">
             <Link
               to="/services"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest hover:bg-cream"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
             >
-              View full 23-service directory
+              All 23 Services
+            </Link>
+            <Link
+              to="/treatments/naturopathy"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Naturopathy OPD
+            </Link>
+            <Link
+              to="/consultation-fees"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              ₹600 Consultation Fees
             </Link>
             <Link
               to="/lucknow"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest hover:bg-cream"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
             >
-              Directions across Lucknow
+              Lucknow Directions
+            </Link>
+            <Link
+              to="/treatments/spine-back-pain"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Spine &amp; Sciatica
+            </Link>
+            <Link
+              to="/treatments/gut-metabolic-care"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Gut &amp; Metabolic Care
+            </Link>
+            <Link
+              to="/treatments/acupressure-sujok-lucknow"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Acupressure &amp; Sujok
             </Link>
           </div>
         </div>

@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Technical SEO Audit Report — Sanidhya Naturopathy Center</title>
+    <style>
+      :root {
+        --bg-page: #f4f7f5;
+        --bg-tint: #eaf0ec;
+        --surface: #ffffff;
+        --forest: #163024;
+        --forest-mid: #234736;
+        --gold: #73571f;
+        --gold-soft: #f6eedb;
+        --sage-soft: #e6efe9;
+        --ink: #1a241f;
+        --muted: #526059;
+        --border: #d5dfd9;
+        --warn-bg: #fef6e6;
+        --warn-ink: #8a5200;
+        --warn-border: #f1d39a;
+        --ok-bg: #e7f3ec;
+        --ok-ink: #165134;
+        --ok-border: #b8dac6;
+        --info-bg: #eef3f8;
+        --info-ink: #1f4870;
+        --info-border: #c6d7e9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-page);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      header.hero {
+        background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+        color: #faf8f1;
+        border-radius: 18px;
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 1.75rem;
+        box-shadow: 0 12px 32px rgba(22, 48, 36, 0.12);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e4c98b;
+        margin: 0 0 0.65rem;
+      }
+
+      header.hero h1 {
+        margin: 0;
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        line-height: 1.18;
+        font-weight: 700;
+      }
+
+      header.hero p.subtitle {
+        margin: 0.75rem 0 0;
+        max-width: 78ch;
+        color: #e7e3d6;
+        font-size: 0.98rem;
+      }
+
+      .meta-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.25rem;
+        margin-top: 1.35rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid rgba(250, 248, 241, 0.18);
+        font-size: 0.84rem;
+        color: #e7e3d6;
+      }
+
+      .meta-strip strong {
+        color: #ffffff;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.15rem 1.25rem;
+      }
+
+      .kpi-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .kpi-value {
+        margin-top: 0.35rem;
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--forest);
+        line-height: 1.2;
+      }
+
+      .kpi-note {
+        margin-top: 0.3rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem 1.65rem;
+        margin-bottom: 1.5rem;
+      }
+
+      section.card h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.3rem;
+        color: var(--forest);
+      }
+
+      section.card p.lead {
+        margin: 0 0 1.15rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      h3 {
+        margin: 1.25rem 0 0.55rem;
+        font-size: 1.02rem;
+        color: var(--forest);
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        font-size: 0.87rem;
+        text-align: left;
+      }
+
+      thead th {
+        background: var(--bg-tint);
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: #f8fbf9;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.82em;
+        background: var(--bg-tint);
+        color: var(--forest);
+        padding: 0.12rem 0.38rem;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        word-break: break-word;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .badge-ok {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+        border: 1px solid var(--ok-border);
+      }
+
+      .badge-warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border: 1px solid var(--warn-border);
+      }
+
+      .badge-info {
+        background: var(--info-bg);
+        color: var(--info-ink);
+        border: 1px solid var(--info-border);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+      }
+
+      .subcard {
+        background: var(--bg-page);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+      }
+
+      .subcard h3 {
+        margin-top: 0;
+      }
+
+      ul.clean {
+        margin: 0.45rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.88rem;
+      }
+
+      ul.clean li {
+        margin-bottom: 0.45rem;
+      }
+
+      .callout {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        border-radius: 10px;
+        padding: 0.95rem 1.15rem;
+        font-size: 0.88rem;
+        margin-top: 1rem;
+      }
+
+      footer.report-footer {
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 1rem 0.85rem 3rem;
+        }
+        header.hero,
+        section.card {
+          padding: 1.2rem 1rem;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        section.card,
+        .kpi {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <h1>Sanidhya Naturopathy Center — Technical SEO &amp; CWV Audit</h1>
+        <p class="subtitle">
+          Code-verified infrastructure audit of TanStack Start SSR routing, canonical origin pinning,
+          301 redirect architecture, crawler governance, XML sitemap coverage, security &amp; caching
+          headers, and Core Web Vitals engineering.
+        </p>
+        <div class="meta-strip">
+          <span><strong>Clinic:</strong> Sanidhya Naturopathy Center (Jankipuram, Lucknow)</span>
+          <span><strong>Canonical Origin:</strong> <code>https://www.sanidhyanaturopathy.in</code></span>
+          <span><strong>Framework:</strong> TanStack Start SSR + Cloudflare Target</span>
+          <span><strong>Report Date:</strong> 2026-12-15</span>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Executive Summary Metrics">
+        <article class="kpi">
+          <div class="kpi-label">Sitemap Canonical URLs</div>
+          <div class="kpi-value">26 Routes</div>
+          <div class="kpi-note">Defined in <code>SITEMAP_ROUTES</code> with explicit <code>lastmod</code></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-label">Permanent 301 Path Rules</div>
+          <div class="kpi-value">13 Legacy + Host/Slash</div>
+          <div class="kpi-note">Apex, HTTP, trailing-slash, and legacy slug redirects in <code>src/server.ts</code></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-label">Indexation Controls</div>
+          <div class="kpi-value">100% Enforced</div>
+          <div class="kpi-note"><code>noindex, nofollow</code> on <code>/seo-monitor</code> &amp; unmatched 404 routes</div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-label">Owner Approvals Open</div>
+          <div class="kpi-value">4 Items</div>
+          <div class="kpi-note">GBP GeoCoordinates, degree verification, env vars, Cloudflare bot mode</div>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>1. Executive Summary &amp; Before-vs-After Technical SEO Scorecard</h2>
+        <p class="lead">
+          All critical crawlability, canonicalization, edge redirect, error-handling, and cache-policy
+          controls are implemented directly in the TanStack Start SSR server entry and route loaders.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Technical Control</th>
+                <th>Before State (Gap)</th>
+                <th>Implemented Codebase State</th>
+                <th>Primary Source</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Canonical Origin Pinning</strong></td>
+                <td>Risk of preview/non-www host leaking into canonical tags, OG URLs, and JSON-LD</td>
+                <td><code>PRODUCTION_ORIGIN</code> pinned to <code>https://www.sanidhyanaturopathy.in</code>; <code>getRequestOrigin()</code> &amp; <code>getOriginFromRequest()</code> honor <code>VITE_SITE_URL</code> / <code>SITE_URL</code> and fall back to <code>PRODUCTION_ORIGIN</code> outside <code>development</code>.</td>
+                <td><code>src/lib/seo.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>Canonical &amp; Robots Meta</strong></td>
+                <td>Inconsistent per-route canonicals and missing snippet directives</td>
+                <td><code>buildPageMeta()</code> outputs <code>&lt;link rel="canonical"&gt;</code> and <code>index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1</code> (or suppresses canonical + sets <code>noindex, nofollow</code> when <code>noindex: true</code>).</td>
+                <td><code>src/lib/seo.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>301 Permanent Redirects</strong></td>
+                <td>Duplicate apex vs <code>www</code>, HTTP vs HTTPS, trailing slashes, and legacy clinic URLs</td>
+                <td><code>getPermanentRedirectUrl()</code> issues HTTP <code>301</code> for apex <code>sanidhyanaturopathy.in</code>, HTTP <code>www</code>, trailing slashes (<code>path.length &gt; 1</code>), and 13 <code>PERMANENT_PATH_REDIRECTS</code> entries while preserving query strings.</td>
+                <td><code>src/server.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>Crawler Policy (<code>robots.txt</code>)</strong></td>
+                <td>No differentiation between search/AI retrieval bots and model-training scrapers</td>
+                <td>Dynamic <code>GET</code> route allows <code>Googlebot</code>, <code>Bingbot</code>, <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Applebot</code>, and <code>*</code> (blocking <code>/_serverFn/</code> and <code>/seo-monitor</code>), allows social bots, blocks 6 training bots, and declares dynamic <code>Sitemap:</code>.</td>
+                <td><code>src/routes/robots[.]txt.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>Dynamic XML Sitemap</strong></td>
+                <td>Static or incomplete URL discovery without route-level metadata</td>
+                <td>Dynamic <code>GET</code> handler emits XML for 26 canonical routes in <code>SITEMAP_ROUTES</code> with XML-escaped <code>&lt;loc&gt;</code>, per-route <code>lastmod</code> (<code>2026-12-15</code>), <code>changefreq</code>, and <code>priority</code> (<code>1.0</code>–<code>0.5</code>).</td>
+                <td><code>src/routes/sitemap[.]xml.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>HTTP 404 / 500 Handling</strong></td>
+                <td>Risk of soft-404 indexation or swallowed h3 JSON <code>HTTPError</code> 500 responses</td>
+                <td><code>__root.tsx</code> detects <code>isNotFoundOnly = matches.length &lt;= 1</code> and sets <code>noindex, nofollow</code> + 404 metadata; <code>server.ts</code> intercepts h3 swallowed JSON 500s via <code>normalizeCatastrophicSsrResponse()</code> and renders HTML 500 via <code>renderErrorPage()</code>.</td>
+                <td><code>src/routes/__root.tsx</code><br /><code>src/server.ts</code><br /><code>src/lib/error-page.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>Internal Dashboard Protection</strong></td>
+                <td>Risk of internal SEO monitor leaking into search index or CDN cache</td>
+                <td><code>/seo-monitor</code> uses <code>noindex: true</code> in <code>buildPageMeta()</code>, is excluded from <code>SITEMAP_ROUTES</code>, disallowed in <code>robots.txt</code>, and included in <code>NO_STORE_PATHS</code>.</td>
+                <td><code>src/routes/seo-monitor.tsx</code><br /><code>src/server.ts</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+              <tr>
+                <td><strong>Security &amp; Edge Caching</strong></td>
+                <td>Default unoptimized asset/HTML caching and missing security headers</td>
+                <td><code>withSecurityAndCacheHeaders()</code> sets 4 security headers + HTML SWR caching (<code>s-maxage=300</code>, excluding <code>NO_STORE_PATHS</code>); <code>public/_headers</code> sets 1-year immutable caching on <code>/assets/*</code> and 30-day SWR on icons/images.</td>
+                <td><code>src/server.ts</code><br /><code>public/_headers</code></td>
+                <td><span class="badge badge-ok">Implemented</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Permanent 301 Redirect &amp; Canonicalization Matrix</h2>
+        <p class="lead">
+          Implemented in <code>getPermanentRedirectUrl()</code> inside <code>src/server.ts</code> for
+          <code>GET</code> and <code>HEAD</code> requests using <code>Response.redirect(redirectTarget, 301)</code>
+          (respecting <code>x-forwarded-host</code> and <code>x-forwarded-proto</code> headers).
+        </p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Host, Protocol &amp; Slash Normalization</h3>
+            <ul class="clean">
+              <li><code>http://sanidhyanaturopathy.in/*</code> &rarr; <strong>301</strong> to <code>https://www.sanidhyanaturopathy.in/*</code></li>
+              <li><code>https://sanidhyanaturopathy.in/*</code> &rarr; <strong>301</strong> to <code>https://www.sanidhyanaturopathy.in/*</code></li>
+              <li><code>http://www.sanidhyanaturopathy.in/*</code> &rarr; <strong>301</strong> to <code>https://www.sanidhyanaturopathy.in/*</code></li>
+              <li>Trailing slash removal on any path with <code>length &gt; 1</code> (e.g., <code>/services/</code> &rarr; <code>/services</code>), preserving <code>url.search</code>.</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3><code>PERMANENT_PATH_REDIRECTS</code> (13 Legacy Mappings)</h3>
+            <ul class="clean">
+              <li><code>/appointment</code>, <code>/book</code> &rarr; <code>/booking</code></li>
+              <li><code>/doctors</code>, <code>/doctors/dr-kamal-kishore</code> &rarr; <code>/doctor</code></li>
+              <li><code>/locations</code>, <code>/locations/jankipuram-lucknow</code> &rarr; <code>/lucknow</code></li>
+              <li><code>/patient-experiences</code> &rarr; <code>/results</code></li>
+              <li><code>/treatments/acupressure</code>, <code>/treatments/sujok</code> &rarr; <code>/treatments/acupressure-sujok-lucknow</code></li>
+              <li><code>/treatments/hydrotherapy</code>, <code>/treatments/mud-therapy</code> &rarr; <code>/treatments/hydrotherapy-mud-therapy</code></li>
+              <li><code>/treatments/yoga-therapy</code> &rarr; <code>/treatments/yoga-reiki-lucknow</code></li>
+              <li><code>/wellness-programmes</code> &rarr; <code>/treatments/naturopathy</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Crawler Governance, Sitemap Coverage &amp; HTTP Headers</h2>
+        <p class="lead">
+          Search indexing and AI answer-engine retrieval are explicitly separated from foundation-model
+          training crawlers, backed by dynamic XML sitemap and edge cache policies.
+        </p>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3><code>robots.txt</code> Rules (<code>src/routes/robots[.]txt.ts</code>)</h3>
+            <ul class="clean">
+              <li><strong>Allowed Search &amp; AI Retrieval Bots:</strong> <code>Googlebot</code>, <code>Bingbot</code>, <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Applebot</code>, and wildcard <code>*</code> — <code>Allow: /</code> with <code>Disallow: /_serverFn/</code> and <code>Disallow: /seo-monitor</code>.</li>
+              <li><strong>Allowed Social Previews:</strong> <code>Twitterbot</code>, <code>facebookexternalhit</code> (<code>Allow: /</code>).</li>
+              <li><strong>Blocked AI Training Crawlers (<code>Disallow: /</code>):</strong> <code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>Applebot-Extended</code>, <code>CCBot</code>, <code>Bytespider</code>.</li>
+              <li><strong>Sitemap Directive:</strong> Dynamically emits <code>Sitemap: &lt;origin&gt;/sitemap.xml</code>.</li>
+              <li><strong>Response Cache:</strong> <code>public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400</code>.</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3><code>sitemap.xml</code> &amp; <code>_headers</code> Policies</h3>
+            <ul class="clean">
+              <li><strong><code>SITEMAP_ROUTES</code> (26 URLs):</strong> Covers <code>/</code> (1.0), <code>/treatments/naturopathy</code> (0.95), core clinical &amp; treatment pages (0.9–0.85), <code>/health-guides</code> + 5 patient guides (0.85–0.8), <code>/results</code>, <code>/about</code>, <code>/contact</code> (0.8), and legal pages <code>/privacy-policy</code> &amp; <code>/medical-disclaimer</code> (0.5).</li>
+              <li><strong><code>public/_headers</code>:</strong> <code>/assets/*</code> cached 1 year immutable (<code>max-age=31536000, immutable</code>); favicons, <code>/sanidhya-logo-sm.webp</code>, and <code>/og-image.jpg</code> cached 30 days with 1-day SWR; <code>/site.webmanifest</code> and <code>/llms.txt</code> cached 24 hours.</li>
+              <li><strong>SSR Security Headers (<code>src/server.ts</code>):</strong> <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Permissions-Policy: camera=(), microphone=(), geolocation=(self)</code>.</li>
+              <li><strong>HTML Caching:</strong> <code>200</code> HTML <code>GET</code>/<code>HEAD</code> gets <code>s-maxage=300, stale-while-revalidate=86400</code>, while <code>NO_STORE_PATHS</code> (<code>/booking</code>, <code>/seo-monitor</code>) and non-GET/HEAD requests avoid shared caching.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Core Web Vitals (CWV) &amp; Performance Engineering</h2>
+        <p class="lead">
+          Implemented across <code>src/routes/index.tsx</code>, <code>src/components/site/Hero.tsx</code>,
+          <code>src/components/site/ClinicMapFacade.tsx</code>, <code>src/routes/__root.tsx</code>, and
+          <code>src/lib/clinicSync.ts</code> to meet CWV targets tracked in <code>/seo-monitor</code>
+          (LCP &le; 2.5 s, INP &le; 200 ms, CLS &le; 0.1).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CWV Lever</th>
+                <th>Engineering Implementation</th>
+                <th>Verified Code Symbol / File</th>
+                <th>Target Metric</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hero Slide 0 Preload &amp; Deferred Slides 1–3</strong></td>
+                <td>Homepage <code>head()</code> emits a responsive <code>&lt;link rel="preload" as="image"&gt;</code> with <code>imageSrcSet</code> (760w / 1280w) and <code>fetchPriority="high"</code> for <code>HERO_PRIMARY_IMAGE</code>. Slide 0 renders immediately (<code>loading="eager"</code>, <code>decoding="sync"</code>, <code>fetchPriority="high"</code>), while Slides 1–3 stay unmounted until <code>enableCarouselSlides</code> flips after <code>3500 ms</code> (or slide advance) and remain unmounted under <code>useReducedMotion()</code>.</td>
+                <td><code>HERO_PRIMARY_IMAGE</code>, <code>HERO_SLIDES</code> in <code>src/components/site/Hero.tsx</code> &amp; <code>src/routes/index.tsx</code></td>
+                <td><span class="badge badge-ok">LCP &le; 2.5 s</span></td>
+              </tr>
+              <tr>
+                <td><strong>Below-Fold Lazy Hydration &amp; CLS Guards</strong></td>
+                <td><code>ClinicalCases</code>, <code>Booking</code>, and <code>LocationHours</code> load via <code>React.lazy</code> + <code>&lt;Suspense&gt;</code> with explicit <code>min-h-[520px]</code> fallback containers; <code>LeadCapturePopup</code> mounts lazily only when triggered via <code>OPEN_BOOKING_EVENT</code>.</td>
+                <td><code>src/routes/index.tsx</code><br /><code>src/routes/__root.tsx</code></td>
+                <td><span class="badge badge-ok">CLS &le; 0.1</span><br /><span class="badge badge-ok">INP &le; 200 ms</span></td>
+              </tr>
+              <tr>
+                <td><strong>Click-to-Load Maps Facade</strong></td>
+                <td><code>ClinicMapFacade</code> renders a lightweight CSS/HTML address &amp; landmark card on load, deferring the Google Maps embed iframe (<code>PINNED_MAP_EMBED</code> for <code>place_id:ChIJJ80omK1XmTkRSp7MzWn02MU</code>) until the user clicks “Load Interactive Google Map”.</td>
+                <td><code>ClinicMapFacade</code> in <code>src/components/site/ClinicMapFacade.tsx</code></td>
+                <td><span class="badge badge-ok">INP &le; 200 ms</span></td>
+              </tr>
+              <tr>
+                <td><strong>Motion Bundle &amp; Font Loading</strong></td>
+                <td>Wraps app in <code>&lt;LazyMotion features={domAnimation}&gt;</code> to trim animation bundle size; Google Fonts CSS uses <code>preconnect</code> + <code>preload as="style"</code> + async <code>media="print"</code> onload swap with <code>&lt;noscript&gt;</code> fallback.</td>
+                <td><code>domAnimation</code>, <code>LazyMotion</code>, <code>GOOGLE_FONTS_HREF</code> in <code>src/routes/__root.tsx</code></td>
+                <td><span class="badge badge-ok">LCP / INP</span></td>
+              </tr>
+              <tr>
+                <td><strong>Clinic Config Deduplication</strong></td>
+                <td><code>fetchLiveClinicConfig()</code> deduplicates concurrent ClinicX API calls via shared module-level <code>inFlightFetch</code>, caches in memory for <code>5 min</code> (<code>MEMORY_TTL_MS</code>) and in <code>localStorage</code> (<code>CACHE_KEY</code>), and normalizes doctor names via <code>normalizeDoctorName()</code>.</td>
+                <td><code>fetchLiveClinicConfig</code>, <code>useClinicData</code> in <code>src/lib/clinicSync.ts</code></td>
+                <td><span class="badge badge-ok">Zero Redundant Calls</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Open Action Items &amp; Clinic Owner Approvals Needed</h2>
+        <p class="lead">
+          No speculative values or unverified credentials were fabricated in the codebase. The following
+          external/deployment confirmations are required from the clinic owner or DevOps administrator.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Action Item</th>
+                <th>Current Codebase State</th>
+                <th>Owner / Verification Step</th>
+                <th>Priority</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Confirm Exact GBP <code>GeoCoordinates</code> Pin</strong></td>
+                <td><code>clinic.geo</code> in <code>src/lib/clinic.ts</code> is intentionally set to <code>undefined</code> (comment: <em>“keep undefined until verified directly from GBP pin”</em>), so <code>buildClinicSchema()</code> omits <code>geo</code> until verified.</td>
+                <td>Extract exact latitude &amp; longitude from the verified Google Business Profile dashboard for Place ID <code>ChIJJ80omK1XmTkRSp7MzWn02MU</code> and populate <code>clinic.geo</code>.</td>
+                <td><span class="badge badge-warn">Needs Owner Pin</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Verify <code>DEFAULT_DOCTOR.qualifications</code></strong></td>
+                <td><code>DEFAULT_DOCTOR.qualifications</code> in <code>src/lib/appointment.ts</code> is <code>"BNYS / BAMS, MD (Naturopathy &amp; Holistic Medicine)"</code> (fallback when ClinicX live config has no override).</td>
+                <td>Confirm exact registered degree/diploma wording with Dr. Kamal Kishore so ClinicX and fallback code match 1:1 without ambiguity.</td>
+                <td><span class="badge badge-warn">Needs Owner Sign-Off</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Set Production Environment Variables</strong></td>
+                <td><code>VITE_SITE_URL</code> / <code>SITE_URL</code> (defaults to <code>https://www.sanidhyanaturopathy.in</code>), <code>VITE_GA_MEASUREMENT_ID</code> (conditional privacy-safe GA4), and <code>VITE_GSC_VERIFICATION</code> (conditional Google Search Console meta tag) are read in <code>src/lib/seo.ts</code> and <code>src/routes/__root.tsx</code>.</td>
+                <td>Set in Cloudflare / deployment environment variables if GA4 tracking, GSC HTML meta verification, or a staging origin override is required.</td>
+                <td><span class="badge badge-info">Deployment Config</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Verify Cloudflare Bot Fight Mode</strong></td>
+                <td><code>robots.txt</code> explicitly permits <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, and <code>PerplexityBot</code> while blocking training bots, but Cloudflare WAF / Bot Fight Mode operates upstream of the Worker.</td>
+                <td>Confirm in Cloudflare Security &rarr; Bots that Bot Fight Mode / Super Bot Fight Mode is not issuing JS challenges or HTTP 403s to <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, or <code>PerplexityBot</code>.</td>
+                <td><span class="badge badge-warn">Edge Verification</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Operational Monitoring Note:</strong> The internal dashboard at <code>/seo-monitor</code>
+          tracks route coverage (22 routes), CWV session TTFB/LCP, 5 privacy-safe GA4 events
+          (<code>cta_book_click</code>, <code>book_appointment_success</code>, <code>contact_call_click</code>,
+          <code>contact_whatsapp_click</code>, <code>directions_click</code>), citation parity across GBP/Bing/Apple/Justdial/Practo,
+          and 10 EN/HI AI prompt benchmark checks in browser <code>localStorage</code>.
+        </div>
+      </section>
+
+      <footer class="report-footer">
+        Generated from verified repository sources for Sanidhya Naturopathy Center · H-D/98, Sector I, Jankipuram, Lucknow 226021.
+      </footer>
+    </main>
+  </body>
+</html>

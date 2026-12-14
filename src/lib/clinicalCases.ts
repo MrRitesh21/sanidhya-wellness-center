@@ -45,15 +45,15 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     title: "Severe Sciatic Scoliosis & Lumbar Curvature Realignment",
     hindiTitle: "रीढ़ की हड्डी का गंभीर टेढ़ापन व साइटिका दर्द निवारण",
     summary:
-      "A young adult presented with extreme lateral spinal tilt (sciatic scoliosis), uneven pelvic alignment, and severe back pain. Fully corrected through non-surgical naturopathic spine adjustments, acupressure, and corrective exercises.",
+      "A young adult presented with acute lateral spinal tilt (functional sciatic scoliosis), uneven pelvic alignment, and severe back pain. Documented before-and-after posture changes following non-surgical manual spine mobilization, acupressure, and corrective exercises. Individual recovery depends on structural vs. functional cause.",
     problem:
-      "Marked right-sided trunk tilt with lateral spinal displacement, muscle spasm, and severe functional restriction preventing normal upright walking.",
+      "Marked right-sided trunk tilt with lateral spinal displacement, paraspinal muscle spasm, and severe functional restriction preventing upright walking.",
     therapyApproach:
-      "Naturopathic manual spinal alignment, Sujok acupressure reflex stimulation, therapeutic spinal traction, and personalized corrective yoga asanas.",
+      "Naturopathic manual spinal mobilization, Sujok acupressure reflex stimulation, gentle traction, and personalized corrective yoga asanas (complementary to orthopedic evaluation where indicated).",
     resultsKey: [
-      "Natural vertical posture restored without surgery",
-      "Complete relief from sciatic nerve compression",
-      "Full active spinal flexion and mobility regained",
+      "Observed return toward neutral upright posture without surgery in a functional sciatic tilt case",
+      "Markedly reduced sciatic discomfort and paraspinal guarding across clinic sessions",
+      "Restored active spinal flexion and mobility during follow-up assessment",
     ],
     timeline: "Structured In-Clinic Sessions",
     enquiryMessage:
@@ -125,18 +125,18 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     id: "varicose-spider-veins",
     category: "veins",
     categoryLabel: "Circulation & Veins",
-    title: "Varicose Veins & Reticular Spider Vein Clearance (15 Days)",
-    hindiTitle: "वेरिकोज़ वेंस व नसों का नीलापन (15 दिनों में चमत्कारिक सुधार)",
+    title: "Varicose Veins & Reticular Spider Vein Support (15-Day Case Record)",
+    hindiTitle: "वेरिकोज़ वेंस व नसों का नीलापन (15-दिवसीय क्लिनिकल अवलोकन)",
     summary:
-      "Visible engorged reticular spider veins and chronic venous insufficiency treated with hydrotherapy, natural detox packs, and circulatory stimulation, showing remarkable fading within 15 days.",
+      "Documented 15-day observational record of visible reticular spider veins and venous heaviness managed alongside hydrotherapy, cooling clay packs, and circulatory support routines. Individual vascular outcomes vary and severe venous insufficiency warrants vascular specialist assessment.",
     problem:
       "Prominent purple/blue spider web veins on the calves, heavy legs, persistent aching, and poor microcirculation.",
     therapyApproach:
-      "Targeted alternating hot & cold Hydrotherapy (Jal Chikitsa), therapeutic mud wraps to reduce vascular heat, and natural herbal circulation enhancers.",
+      "Targeted alternating hot & cold Hydrotherapy (Jal Chikitsa), cooling mud wraps to reduce local warmth, and lifestyle/elevation guidance.",
     resultsKey: [
-      "Significant visible clearance of spider veins in 15 days",
-      "Relief from chronic leg heaviness, cramps, and throbbing",
-      "100% natural, non-invasive — avoided laser / surgery",
+      "Visible fading of superficial reticular spider veins documented over 15 days",
+      "Reported relief from leg heaviness, cramps, and evening discomfort",
+      "Non-invasive outpatient support protocol (no claims of universal cure)",
     ],
     timeline: "Rapid 15-Day Improvement",
     enquiryMessage:
@@ -171,15 +171,15 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     title: "Pediatric Bilateral Clubfoot (CTEV) Neuromuscular Mobilization",
     hindiTitle: "बच्चों में पैर का मुड़ना (Clubfoot / CTEV) प्राकृतिक सुधार",
     summary:
-      "Young patient with congenital inward foot turning (talipes equinovarus) treated through gentle, non-surgical neuromuscular adjustments, tendon stretching, and reflex therapy.",
+      "Observational record of supportive gentle neuromuscular mobilization and tendon stretching for a pediatric inward foot-turning presentation. Congenital CTEV normally requires early pediatric orthopedic assessment (such as Ponseti serial casting); clinic sessions are offered strictly as gentle supportive care alongside specialist guidance.",
     problem:
-      "Bilateral rigid inward inversion of the feet and equinus deformity preventing normal plantigrade foot placement.",
+      "Bilateral inward inversion of the feet and restricted ankle dorsiflexion limiting comfortable foot placement.",
     therapyApproach:
-      "Doctor-guided gentle manual joint alignment, soft tissue release of tight medial structures, Sujok reflexology, and progressive passive mobilization.",
+      "Gentle practitioner-guided manual joint mobilization, soft-tissue stretching, Sujok reflexology, and parent-guided passive movement exercises alongside orthopedic follow-up.",
     resultsKey: [
-      "Gradual natural correction of foot angle and flexibility",
-      "Gentle and completely tear-free technique for children",
-      "Avoidance of harsh surgical tendon lengthening",
+      "Gradual improvement in foot flexibility and resting alignment observed across sessions",
+      "Gentle, child-tolerant passive mobilization without forceful manipulation",
+      "Supportive rehabilitation coordinated with family and specialist care",
     ],
     timeline: "Progressive Rehabilitation",
     enquiryMessage:
@@ -214,15 +214,15 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     title: "Subconjunctival Eye Hemorrhage & Facial Hematoma Healing",
     hindiTitle: "आंख की लालिमा (खून जमना) व चेहरे की चोट/सूजन की त्वरित रिकवरी",
     summary:
-      "Severe accidental facial trauma causing deep eye scleral hemorrhage and dark cheek hematoma. Accelerated natural healing achieved through cooling compresses, Jal Chikitsa, and tissue detox.",
+      "Observational recovery record after accidental facial contusion and subconjunctival hemorrhage. Once emergency ophthalmologic screening ruled out intraocular injury, supportive cold herbal hydro-compresses and rest routines were provided alongside natural healing.",
     problem:
-      "Blood collection in the sclera (red eye), painful facial contusion, dark purple hematoma, and localized tissue swelling.",
+      "Blood collection under the conjunctiva (red eye), painful facial contusion, dark purple hematoma, and localized swelling following trauma.",
     therapyApproach:
-      "Natural anti-inflammatory herbal hydro-compresses, gentle lymphatic drainage, Jal Chikitsa, and metabolic cell-repair guidance.",
+      "Supportive cool herbal hydro-compresses, gentle rest hygiene, Jal Chikitsa, and nutritional recovery guidance following medical/ophthalmic clearance.",
     resultsKey: [
-      "Accelerated blood reabsorption without residual redness",
-      "Complete dissipation of facial bruising and swelling",
-      "Protected clear eyesight with zero long-term scarring",
+      "Progressive clearing of subconjunctival redness during follow-up",
+      "Resolution of facial bruising and localized swelling over recovery",
+      "Supported alongside urgent ophthalmic clearance for vision safety",
     ],
     timeline: "Rapid Tissue Regeneration",
     enquiryMessage:
@@ -247,15 +247,15 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     title: "Pediatric Strabismus (Squint Eye) Coordination",
     hindiTitle: "बच्चों में भेंगापन / आंखों का तिरछापन (Squint) प्राकृतिक उपचार",
     summary:
-      "Non-surgical management of ocular muscular misalignment and squint through targeted acupressure, neuro-reflex therapy, and yogic eye coordination exercises (Trataka).",
+      "Supportive non-invasive ocular relaxation, gentle periorbital acupressure, and Trataka eye-coordination exercises for a pediatric squint case. Pediatric strabismus requires timely pediatric ophthalmologist evaluation to protect binocular vision and prevent amblyopia.",
     problem:
-      "Ocular divergence / misaligned visual axes affecting binocular single vision and eye coordination in a young patient.",
+      "Ocular divergence / misaligned visual axes affecting comfortable gaze tracking in a young patient.",
     therapyApproach:
-      "Periorbital acupressure points, Sujok correspondence therapy for cranial nerve balance, and guided Trataka (gaze fixation) practices.",
+      "Gentle periorbital acupressure, Sujok reflex points, and guided Trataka (gaze fixation) practices used alongside standard ophthalmological monitoring.",
     resultsKey: [
-      "Strengthened extraocular muscles naturally",
-      "Enhanced binocular tracking and visual focus",
-      "Child-friendly non-surgical coordination protocol",
+      "Practiced extraocular muscle relaxation and visual focus drills",
+      "Supportive tracking and gaze coordination exercises",
+      "Child-friendly non-invasive routine paired with eye specialist oversight",
     ],
     timeline: "Non-Surgical Eye Muscle Care",
     enquiryMessage:

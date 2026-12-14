@@ -24,19 +24,22 @@ export const getRequestOrigin = createIsomorphicFn()
       process.env["VITE_SITE_URL"] || process.env["SITE_URL"] || "",
     );
     if (envOrigin) return envOrigin;
-    try {
-      return getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin;
-    } catch {
-      return PRODUCTION_ORIGIN;
+    if (process.env["NODE_ENV"] === "development") {
+      try {
+        return getRequestUrl({ xForwardedHost: true, xForwardedProto: true }).origin;
+      } catch {
+        return PRODUCTION_ORIGIN;
+      }
     }
+    return PRODUCTION_ORIGIN;
   })
   .client(() => {
     const envOrigin = normalizeOrigin(import.meta.env["VITE_SITE_URL"] || "");
     if (envOrigin) return envOrigin;
-    if (typeof window !== "undefined" && window.location?.origin) {
+    if (import.meta.env.DEV && typeof window !== "undefined" && window.location?.origin) {
       return window.location.origin;
     }
-    return "";
+    return PRODUCTION_ORIGIN;
   });
 
 export function getOriginFromRequest(request: Request): string {
@@ -46,24 +49,43 @@ export function getOriginFromRequest(request: Request): string {
       : "") || "",
   );
   if (envOrigin) return envOrigin;
-  try {
-    const url = new URL(request.url);
-    const xfHost = request.headers.get("x-forwarded-host");
-    const xfProto = request.headers.get("x-forwarded-proto");
-    if (xfHost) {
-      const proto = xfProto || url.protocol.replace(":", "") || "https";
-      return `${proto}://${xfHost}`;
+  if (typeof process !== "undefined" && process.env["NODE_ENV"] === "development") {
+    try {
+      return new URL(request.url).origin;
+    } catch {
+      return PRODUCTION_ORIGIN;
     }
-    return url.origin;
-  } catch {
-    return "";
   }
+  return PRODUCTION_ORIGIN;
 }
 
 export function resolveAbsoluteUrl(origin: string, path: string): string {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
-  if (!origin) return cleanPath;
-  return `${origin.replace(/\/$/, "")}${cleanPath}`;
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
+  return `${effectiveOrigin.replace(/\/$/, "")}${cleanPath}`;
+}
+
+export function clinicRef(origin?: string): { "@id": string } {
+  return { "@id": `${origin || PRODUCTION_ORIGIN}/#clinic` };
+}
+
+export function websiteRef(origin?: string): { "@id": string } {
+  return { "@id": `${origin || PRODUCTION_ORIGIN}/#website` };
+}
+
+export function physicianRef(origin?: string): { "@id": string } {
+  return { "@id": `${origin || PRODUCTION_ORIGIN}/doctor#physician` };
+}
+
+export function clinicAddressSchema(): Record<string, unknown> {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: `${clinic.address.line1}, ${clinic.address.line2}, ${clinic.address.area}`,
+    addressLocality: clinic.address.city,
+    addressRegion: clinic.address.state,
+    postalCode: clinic.address.pin,
+    addressCountry: "IN",
+  };
 }
 
 export interface PageMetaOptions {
@@ -75,6 +97,9 @@ export interface PageMetaOptions {
   type?: "website" | "profile" | "article";
   imagePath?: string;
   imageAlt?: string;
+  noindex?: boolean;
+  datePublished?: string;
+  dateModified?: string;
   schemas?: Record<string, unknown>[];
 }
 
@@ -82,37 +107,47 @@ export function buildBreadcrumbSchema(
   origin: string,
   items: Array<{ name: string; path: string }>,
 ): Record<string, unknown> {
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
+  const lastItem = items[items.length - 1];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    ...(lastItem
+      ? { "@id": `${resolveAbsoluteUrl(effectiveOrigin, lastItem.path)}#breadcrumb` }
+      : {}),
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: resolveAbsoluteUrl(origin, item.path),
+      item: resolveAbsoluteUrl(effectiveOrigin, item.path),
     })),
   };
 }
 
 export function buildClinicSchema(origin: string): Record<string, unknown> {
-  const baseUrl = origin || undefined;
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
   return {
     "@context": "https://schema.org",
-    "@type": ["MedicalClinic", "MedicalBusiness", "Organization"],
-    ...(baseUrl ? { "@id": `${baseUrl}/#clinic`, url: `${baseUrl}/` } : {}),
+    "@type": ["MedicalClinic", "LocalBusiness", "Organization"],
+    "@id": `${effectiveOrigin}/#clinic`,
+    url: `${effectiveOrigin}/`,
     name: clinic.name,
-    alternateName: ["Sanidhya Naturopathy Centre", "Sanidhya Naturopathy Center Jankipuram"],
+    alternateName: [
+      "Sanidhya Naturopathy Centre",
+      "Sanidhya Naturopathy Center Jankipuram",
+      "सानिध्य नैचुरोपैथी सेंटर",
+    ],
     description:
-      "Naturopathy clinic in Sector I, Jankipuram, Lucknow led by Dr. Kamal Kishore offering unhurried consultations, hydrotherapy, mud therapy, herbal steam bath, acupressure, Sujok, therapeutic yoga, and Usui Reiki courses.",
+      "OPD day-care naturopathy clinic in Sector I, Jankipuram, Lucknow led by Dr. Kamal Kishore offering 45–60 minute constitutional consultations (₹600 OPD), hydrotherapy, mud therapy, herbal steam bath, acupressure, Sujok, therapeutic yoga, and Usui Reiki courses.",
     logo: {
       "@type": "ImageObject",
-      url: resolveAbsoluteUrl(origin || PRODUCTION_ORIGIN, "/favicon-512x512.png"),
+      url: resolveAbsoluteUrl(effectiveOrigin, "/favicon-512x512.png"),
       width: 512,
       height: 512,
     },
-    image: resolveAbsoluteUrl(origin || PRODUCTION_ORIGIN, OG_IMAGE_PATH),
+    image: resolveAbsoluteUrl(effectiveOrigin, OG_IMAGE_PATH),
     telephone: "+919415026684",
-    priceRange: "₹600 consultation",
+    priceRange: "₹600 OPD consultation",
     medicalSpecialty: ["Naturopathy", "TraditionalMedicine"],
     contactPoint: {
       "@type": "ContactPoint",
@@ -121,39 +156,27 @@ export function buildClinicSchema(origin: string): Record<string, unknown> {
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony",
-      addressLocality: "Jankipuram, Lucknow",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "226021",
-      addressCountry: "IN",
-    },
+    address: clinicAddressSchema(),
+    ...(clinic.geo
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: clinic.geo.latitude,
+            longitude: clinic.geo.longitude,
+          },
+        }
+      : {}),
     areaServed: [
       { "@type": "City", name: "Lucknow" },
       { "@type": "Place", name: "Jankipuram, Lucknow" },
       { "@type": "Place", name: "Jankipuram Extension, Lucknow" },
       { "@type": "Place", name: "Aliganj, Lucknow" },
       { "@type": "Place", name: "Vikas Nagar, Lucknow" },
-      { "@type": "Place", name: "Mahanagar, Lucknow" },
-      { "@type": "Place", name: "Indira Nagar, Lucknow" },
-      { "@type": "Place", name: "Gomti Nagar, Lucknow" },
-      { "@type": "Place", name: "Gomti Nagar Extension, Lucknow" },
-      { "@type": "Place", name: "Hazratganj, Lucknow" },
-      { "@type": "Place", name: "Aminabad, Lucknow" },
-      { "@type": "Place", name: "Chowk, Lucknow" },
-      { "@type": "Place", name: "Nirala Nagar, Lucknow" },
-      { "@type": "Place", name: "Kapoorthala, Lucknow" },
       { "@type": "Place", name: "Sitapur Road, Lucknow" },
       { "@type": "Place", name: "Kursi Road, Lucknow" },
-      { "@type": "Place", name: "IIM Road, Lucknow" },
       { "@type": "Place", name: "Tedhi Pulia, Lucknow" },
-      { "@type": "Place", name: "Madiyaon, Lucknow" },
-      { "@type": "Place", name: "Vibhuti Khand, Lucknow" },
-      { "@type": "Place", name: "Ashiyana, Lucknow" },
-      { "@type": "Place", name: "Alambagh, Lucknow" },
-      { "@type": "Place", name: "Rajajipuram, Lucknow" },
-      { "@type": "Place", name: "Sushant Golf City, Lucknow" },
+      { "@type": "Place", name: "Indira Nagar, Lucknow" },
+      { "@type": "Place", name: "Gomti Nagar, Lucknow" },
     ],
     hasMap: clinic.mapsUrl,
     sameAs: [clinic.mapsUrl, clinic.reviewsUrl],
@@ -161,6 +184,11 @@ export function buildClinicSchema(origin: string): Record<string, unknown> {
       {
         "@type": "LocationFeatureSpecification",
         name: "Wheelchair-accessible entrance and parking",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Ground-floor step-free therapy suites",
         value: true,
       },
     ],
@@ -185,35 +213,172 @@ export function buildClinicSchema(origin: string): Record<string, unknown> {
         closes: "14:00",
       },
     ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: resolveAbsoluteUrl(effectiveOrigin, "/booking"),
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "Reservation",
+        name: "Digital OPD Consultation Token",
+      },
+    },
   };
 }
 
 export function buildWebSiteSchema(origin: string): Record<string, unknown> {
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    ...(origin ? { "@id": `${origin}/#website`, url: `${origin}/` } : {}),
+    "@id": `${effectiveOrigin}/#website`,
+    url: `${effectiveOrigin}/`,
     name: clinic.name,
-    alternateName: ["Sanidhya Naturopathy", "Sanidhya Naturopathy Centre", "सानिध्य नैचुरोपैथी सेंटर"],
+    alternateName: [
+      "Sanidhya Naturopathy",
+      "Sanidhya Naturopathy Centre",
+      "सानिध्य नैचुरोपैथी सेंटर",
+    ],
     inLanguage: ["en-IN", "hi-IN"],
-    publisher: origin ? { "@id": `${origin}/#clinic` } : { "@type": "MedicalClinic", name: clinic.name },
+    publisher: clinicRef(effectiveOrigin),
   };
 }
 
-export function buildPhysicianSchema(origin: string): Record<string, unknown> {
+export function buildPhysicianSchema(
+  origin: string,
+  options?: { includeContext?: boolean },
+): Record<string, unknown> {
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
+  const includeContext = options?.includeContext ?? true;
   return {
-    "@context": "https://schema.org",
-    "@type": "Physician",
-    ...(origin ? { "@id": `${origin}/doctor#physician`, url: `${origin}/doctor` } : {}),
+    ...(includeContext ? { "@context": "https://schema.org" } : {}),
+    "@type": ["Physician", "Person"],
+    "@id": `${effectiveOrigin}/doctor#physician`,
+    url: `${effectiveOrigin}/doctor`,
     name: DEFAULT_DOCTOR.name,
     jobTitle: "Lead Practitioner — Naturopathy & Holistic Medicine",
     medicalSpecialty: "Naturopathy",
     description:
-      "Lead practitioner at Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow providing 45–60 minute constitutional evaluations and non-surgical naturopathic guidance.",
+      "Lead practitioner at Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow providing 45–60 minute constitutional OPD evaluations and non-surgical naturopathic guidance.",
+    knowsAbout: [
+      "Naturopathy",
+      "Hydrotherapy",
+      "Mud Therapy",
+      "Acupressure",
+      "Sujok Therapy",
+      "Therapeutic Yoga",
+      "Yoga Nidra",
+      "Usui Reiki",
+      "Satvik Nutrition Guidance",
+    ],
     telephone: "+919415026684",
-    worksFor: origin
-      ? { "@id": `${origin}/#clinic` }
-      : { "@type": "MedicalClinic", name: clinic.name },
+    worksFor: clinicRef(effectiveOrigin),
+  };
+}
+
+export function buildWebPageSchema({
+  origin,
+  pathname,
+  type = "WebPage",
+  name,
+  description,
+  datePublished,
+  lastReviewed,
+  includeReviewer = false,
+  extra = {},
+}: {
+  origin: string;
+  pathname: string;
+  type?: "WebPage" | "MedicalWebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "FAQPage";
+  name: string;
+  description: string;
+  datePublished?: string;
+  lastReviewed?: string;
+  includeReviewer?: boolean;
+  extra?: Record<string, unknown>;
+}): Record<string, unknown> {
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
+  const pageUrl = resolveAbsoluteUrl(effectiveOrigin, pathname);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: websiteRef(effectiveOrigin),
+    about: clinicRef(effectiveOrigin),
+    ...(datePublished ? { datePublished } : {}),
+    ...(lastReviewed ? { lastReviewed } : {}),
+    ...(includeReviewer ? { reviewedBy: physicianRef(effectiveOrigin) } : {}),
+    ...extra,
+  };
+}
+
+export function buildFaqSchema(
+  items: Array<{ question: string; answer: string }>,
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function buildArticleSchema({
+  origin,
+  pathname,
+  headline,
+  description,
+  datePublished,
+  dateModified,
+  lastReviewed,
+  imagePath = OG_IMAGE_PATH,
+  citations = [],
+}: {
+  origin: string;
+  pathname: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  lastReviewed: string;
+  imagePath?: string;
+  citations?: string[];
+}): Record<string, unknown> {
+  const effectiveOrigin = origin || PRODUCTION_ORIGIN;
+  const pageUrl = resolveAbsoluteUrl(effectiveOrigin, pathname);
+  return {
+    "@context": "https://schema.org",
+    "@type": ["MedicalWebPage", "Article"],
+    "@id": `${pageUrl}#article`,
+    mainEntityOfPage: pageUrl,
+    headline,
+    name: headline,
+    description,
+    image: resolveAbsoluteUrl(effectiveOrigin, imagePath),
+    datePublished,
+    dateModified,
+    lastReviewed,
+    inLanguage: "en-IN",
+    author: physicianRef(effectiveOrigin),
+    reviewedBy: physicianRef(effectiveOrigin),
+    publisher: clinicRef(effectiveOrigin),
+    isPartOf: websiteRef(effectiveOrigin),
+    ...(citations.length > 0 ? { citation: citations } : {}),
   };
 }
 
@@ -226,6 +391,9 @@ export function buildPageMeta({
   type = "website",
   imagePath = OG_IMAGE_PATH,
   imageAlt = `${clinic.name} in Sector I, Jankipuram, Lucknow`,
+  noindex = false,
+  datePublished,
+  dateModified,
   schemas = [],
 }: PageMetaOptions) {
   const effectiveOrigin = origin || PRODUCTION_ORIGIN;
@@ -237,16 +405,20 @@ export function buildPageMeta({
     { name: "description", content: description },
     {
       name: "robots",
-      content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      content: noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     },
     ...(keywords ? [{ name: "keywords", content: keywords }] : []),
+    ...(datePublished ? [{ property: "article:published_time", content: datePublished }] : []),
+    ...(dateModified ? [{ property: "article:modified_time", content: dateModified }] : []),
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: type },
     { property: "og:locale", content: "en_IN" },
     { property: "og:locale:alternate", content: "hi_IN" },
-    ...(canonicalUrl ? [{ property: "og:url", content: canonicalUrl }] : []),
+    { property: "og:url", content: canonicalUrl },
     { property: "og:image", content: imageUrl },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
@@ -255,11 +427,12 @@ export function buildPageMeta({
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: imageUrl },
+    { name: "twitter:image:alt", content: imageAlt },
   ];
 
-  const links: Array<Record<string, string>> = canonicalUrl
-    ? [{ rel: "canonical", href: canonicalUrl }]
-    : [];
+  const links: Array<Record<string, string>> = noindex
+    ? []
+    : [{ rel: "canonical", href: canonicalUrl }];
 
   const scripts = schemas.map((schema) => ({
     type: "application/ld+json",

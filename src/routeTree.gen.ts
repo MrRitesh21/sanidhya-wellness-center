@@ -12,16 +12,30 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookingRouteImport } from './routes/booking'
+import { Route as ConsultationFeesRouteImport } from './routes/consultation-fees'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DoctorRouteImport } from './routes/doctor'
+import { Route as FacilitiesRouteImport } from './routes/facilities'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as LucknowRouteImport } from './routes/lucknow'
+import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SeoMonitorRouteImport } from './routes/seo-monitor'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as HealthGuidesIndexRouteImport } from './routes/health-guides/index'
+import { Route as HealthGuidesAcupressureBenefitsLimitationsPrecautionsRouteImport } from './routes/health-guides/acupressure-benefits-limitations-precautions'
+import { Route as HealthGuidesCompleteGuideToNaturopathyInLucknowRouteImport } from './routes/health-guides/complete-guide-to-naturopathy-in-lucknow'
+import { Route as HealthGuidesNaturopathyVsAyurvedaRouteImport } from './routes/health-guides/naturopathy-vs-ayurveda'
+import { Route as HealthGuidesVisitingSanidhyaJankipuramGuideRouteImport } from './routes/health-guides/visiting-sanidhya-jankipuram-guide'
+import { Route as HealthGuidesWhatToExpectNaturopathyConsultationRouteImport } from './routes/health-guides/what-to-expect-naturopathy-consultation'
 import { Route as TreatmentsAcupressureSujokLucknowRouteImport } from './routes/treatments/acupressure-sujok-lucknow'
+import { Route as TreatmentsDietNutritionRouteImport } from './routes/treatments/diet-nutrition'
 import { Route as TreatmentsGutMetabolicCareRouteImport } from './routes/treatments/gut-metabolic-care'
 import { Route as TreatmentsHydrotherapyMudTherapyRouteImport } from './routes/treatments/hydrotherapy-mud-therapy'
+import { Route as TreatmentsNaturopathyRouteImport } from './routes/treatments/naturopathy'
 import { Route as TreatmentsSpineBackPainRouteImport } from './routes/treatments/spine-back-pain'
 import { Route as TreatmentsYogaReikiLucknowRouteImport } from './routes/treatments/yoga-reiki-lucknow'
 
@@ -40,6 +54,11 @@ const BookingRoute = BookingRouteImport.update({
   path: '/booking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultationFeesRoute = ConsultationFeesRouteImport.update({
+  id: '/consultation-fees',
+  path: '/consultation-fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -50,9 +69,29 @@ const DoctorRoute = DoctorRouteImport.update({
   path: '/doctor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FacilitiesRoute = FacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LucknowRoute = LucknowRouteImport.update({
   id: '/lucknow',
   path: '/lucknow',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalDisclaimerRoute = MedicalDisclaimerRouteImport.update({
+  id: '/medical-disclaimer',
+  path: '/medical-disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResultsRoute = ResultsRouteImport.update({
@@ -65,6 +104,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeoMonitorRoute = SeoMonitorRouteImport.update({
+  id: '/seo-monitor',
+  path: '/seo-monitor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -75,12 +119,52 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HealthGuidesIndexRoute = HealthGuidesIndexRouteImport.update({
+  id: '/health-guides/',
+  path: '/health-guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute =
+  HealthGuidesAcupressureBenefitsLimitationsPrecautionsRouteImport.update({
+    id: '/health-guides/acupressure-benefits-limitations-precautions',
+    path: '/health-guides/acupressure-benefits-limitations-precautions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HealthGuidesCompleteGuideToNaturopathyInLucknowRoute =
+  HealthGuidesCompleteGuideToNaturopathyInLucknowRouteImport.update({
+    id: '/health-guides/complete-guide-to-naturopathy-in-lucknow',
+    path: '/health-guides/complete-guide-to-naturopathy-in-lucknow',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HealthGuidesNaturopathyVsAyurvedaRoute =
+  HealthGuidesNaturopathyVsAyurvedaRouteImport.update({
+    id: '/health-guides/naturopathy-vs-ayurveda',
+    path: '/health-guides/naturopathy-vs-ayurveda',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HealthGuidesVisitingSanidhyaJankipuramGuideRoute =
+  HealthGuidesVisitingSanidhyaJankipuramGuideRouteImport.update({
+    id: '/health-guides/visiting-sanidhya-jankipuram-guide',
+    path: '/health-guides/visiting-sanidhya-jankipuram-guide',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HealthGuidesWhatToExpectNaturopathyConsultationRoute =
+  HealthGuidesWhatToExpectNaturopathyConsultationRouteImport.update({
+    id: '/health-guides/what-to-expect-naturopathy-consultation',
+    path: '/health-guides/what-to-expect-naturopathy-consultation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TreatmentsAcupressureSujokLucknowRoute =
   TreatmentsAcupressureSujokLucknowRouteImport.update({
     id: '/treatments/acupressure-sujok-lucknow',
     path: '/treatments/acupressure-sujok-lucknow',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TreatmentsDietNutritionRoute = TreatmentsDietNutritionRouteImport.update({
+  id: '/treatments/diet-nutrition',
+  path: '/treatments/diet-nutrition',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TreatmentsGutMetabolicCareRoute =
   TreatmentsGutMetabolicCareRouteImport.update({
     id: '/treatments/gut-metabolic-care',
@@ -93,6 +177,11 @@ const TreatmentsHydrotherapyMudTherapyRoute =
     path: '/treatments/hydrotherapy-mud-therapy',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TreatmentsNaturopathyRoute = TreatmentsNaturopathyRouteImport.update({
+  id: '/treatments/naturopathy',
+  path: '/treatments/naturopathy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TreatmentsSpineBackPainRoute = TreatmentsSpineBackPainRouteImport.update({
   id: '/treatments/spine-back-pain',
   path: '/treatments/spine-back-pain',
@@ -109,53 +198,95 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/booking': typeof BookingRoute
+  '/consultation-fees': typeof ConsultationFeesRoute
   '/contact': typeof ContactRoute
   '/doctor': typeof DoctorRoute
+  '/facilities': typeof FacilitiesRoute
+  '/faq': typeof FaqRoute
   '/lucknow': typeof LucknowRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/results': typeof ResultsRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/seo-monitor': typeof SeoMonitorRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/health-guides/acupressure-benefits-limitations-precautions': typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
+  '/health-guides/complete-guide-to-naturopathy-in-lucknow': typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
+  '/health-guides/naturopathy-vs-ayurveda': typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  '/health-guides/visiting-sanidhya-jankipuram-guide': typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
+  '/health-guides/what-to-expect-naturopathy-consultation': typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
+  '/treatments/diet-nutrition': typeof TreatmentsDietNutritionRoute
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
   '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
+  '/treatments/naturopathy': typeof TreatmentsNaturopathyRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
+  '/health-guides/': typeof HealthGuidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/booking': typeof BookingRoute
+  '/consultation-fees': typeof ConsultationFeesRoute
   '/contact': typeof ContactRoute
   '/doctor': typeof DoctorRoute
+  '/facilities': typeof FacilitiesRoute
+  '/faq': typeof FaqRoute
   '/lucknow': typeof LucknowRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/results': typeof ResultsRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/seo-monitor': typeof SeoMonitorRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/health-guides/acupressure-benefits-limitations-precautions': typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
+  '/health-guides/complete-guide-to-naturopathy-in-lucknow': typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
+  '/health-guides/naturopathy-vs-ayurveda': typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  '/health-guides/visiting-sanidhya-jankipuram-guide': typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
+  '/health-guides/what-to-expect-naturopathy-consultation': typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
+  '/treatments/diet-nutrition': typeof TreatmentsDietNutritionRoute
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
   '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
+  '/treatments/naturopathy': typeof TreatmentsNaturopathyRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
+  '/health-guides': typeof HealthGuidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/booking': typeof BookingRoute
+  '/consultation-fees': typeof ConsultationFeesRoute
   '/contact': typeof ContactRoute
   '/doctor': typeof DoctorRoute
+  '/facilities': typeof FacilitiesRoute
+  '/faq': typeof FaqRoute
   '/lucknow': typeof LucknowRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/results': typeof ResultsRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/seo-monitor': typeof SeoMonitorRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/health-guides/acupressure-benefits-limitations-precautions': typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
+  '/health-guides/complete-guide-to-naturopathy-in-lucknow': typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
+  '/health-guides/naturopathy-vs-ayurveda': typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  '/health-guides/visiting-sanidhya-jankipuram-guide': typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
+  '/health-guides/what-to-expect-naturopathy-consultation': typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
+  '/treatments/diet-nutrition': typeof TreatmentsDietNutritionRoute
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
   '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
+  '/treatments/naturopathy': typeof TreatmentsNaturopathyRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
+  '/health-guides/': typeof HealthGuidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -163,70 +294,126 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/booking'
+    | '/consultation-fees'
     | '/contact'
     | '/doctor'
+    | '/facilities'
+    | '/faq'
     | '/lucknow'
+    | '/medical-disclaimer'
+    | '/privacy-policy'
     | '/results'
     | '/robots.txt'
+    | '/seo-monitor'
     | '/services'
     | '/sitemap.xml'
+    | '/health-guides/acupressure-benefits-limitations-precautions'
+    | '/health-guides/complete-guide-to-naturopathy-in-lucknow'
+    | '/health-guides/naturopathy-vs-ayurveda'
+    | '/health-guides/visiting-sanidhya-jankipuram-guide'
+    | '/health-guides/what-to-expect-naturopathy-consultation'
     | '/treatments/acupressure-sujok-lucknow'
+    | '/treatments/diet-nutrition'
     | '/treatments/gut-metabolic-care'
     | '/treatments/hydrotherapy-mud-therapy'
+    | '/treatments/naturopathy'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
+    | '/health-guides/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/booking'
+    | '/consultation-fees'
     | '/contact'
     | '/doctor'
+    | '/facilities'
+    | '/faq'
     | '/lucknow'
+    | '/medical-disclaimer'
+    | '/privacy-policy'
     | '/results'
     | '/robots.txt'
+    | '/seo-monitor'
     | '/services'
     | '/sitemap.xml'
+    | '/health-guides/acupressure-benefits-limitations-precautions'
+    | '/health-guides/complete-guide-to-naturopathy-in-lucknow'
+    | '/health-guides/naturopathy-vs-ayurveda'
+    | '/health-guides/visiting-sanidhya-jankipuram-guide'
+    | '/health-guides/what-to-expect-naturopathy-consultation'
     | '/treatments/acupressure-sujok-lucknow'
+    | '/treatments/diet-nutrition'
     | '/treatments/gut-metabolic-care'
     | '/treatments/hydrotherapy-mud-therapy'
+    | '/treatments/naturopathy'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
+    | '/health-guides'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/booking'
+    | '/consultation-fees'
     | '/contact'
     | '/doctor'
+    | '/facilities'
+    | '/faq'
     | '/lucknow'
+    | '/medical-disclaimer'
+    | '/privacy-policy'
     | '/results'
     | '/robots.txt'
+    | '/seo-monitor'
     | '/services'
     | '/sitemap.xml'
+    | '/health-guides/acupressure-benefits-limitations-precautions'
+    | '/health-guides/complete-guide-to-naturopathy-in-lucknow'
+    | '/health-guides/naturopathy-vs-ayurveda'
+    | '/health-guides/visiting-sanidhya-jankipuram-guide'
+    | '/health-guides/what-to-expect-naturopathy-consultation'
     | '/treatments/acupressure-sujok-lucknow'
+    | '/treatments/diet-nutrition'
     | '/treatments/gut-metabolic-care'
     | '/treatments/hydrotherapy-mud-therapy'
+    | '/treatments/naturopathy'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
+    | '/health-guides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BookingRoute: typeof BookingRoute
+  ConsultationFeesRoute: typeof ConsultationFeesRoute
   ContactRoute: typeof ContactRoute
   DoctorRoute: typeof DoctorRoute
+  FacilitiesRoute: typeof FacilitiesRoute
+  FaqRoute: typeof FaqRoute
   LucknowRoute: typeof LucknowRoute
+  MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ResultsRoute: typeof ResultsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SeoMonitorRoute: typeof SeoMonitorRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute: typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
+  HealthGuidesCompleteGuideToNaturopathyInLucknowRoute: typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
+  HealthGuidesNaturopathyVsAyurvedaRoute: typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  HealthGuidesVisitingSanidhyaJankipuramGuideRoute: typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
+  HealthGuidesWhatToExpectNaturopathyConsultationRoute: typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   TreatmentsAcupressureSujokLucknowRoute: typeof TreatmentsAcupressureSujokLucknowRoute
+  TreatmentsDietNutritionRoute: typeof TreatmentsDietNutritionRoute
   TreatmentsGutMetabolicCareRoute: typeof TreatmentsGutMetabolicCareRoute
   TreatmentsHydrotherapyMudTherapyRoute: typeof TreatmentsHydrotherapyMudTherapyRoute
+  TreatmentsNaturopathyRoute: typeof TreatmentsNaturopathyRoute
   TreatmentsSpineBackPainRoute: typeof TreatmentsSpineBackPainRoute
   TreatmentsYogaReikiLucknowRoute: typeof TreatmentsYogaReikiLucknowRoute
+  HealthGuidesIndexRoute: typeof HealthGuidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consultation-fees': {
+      id: '/consultation-fees'
+      path: '/consultation-fees'
+      fullPath: '/consultation-fees'
+      preLoaderRoute: typeof ConsultationFeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -266,11 +460,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/facilities': {
+      id: '/facilities'
+      path: '/facilities'
+      fullPath: '/facilities'
+      preLoaderRoute: typeof FacilitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lucknow': {
       id: '/lucknow'
       path: '/lucknow'
       fullPath: '/lucknow'
       preLoaderRoute: typeof LucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-disclaimer': {
+      id: '/medical-disclaimer'
+      path: '/medical-disclaimer'
+      fullPath: '/medical-disclaimer'
+      preLoaderRoute: typeof MedicalDisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/results': {
@@ -287,6 +509,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seo-monitor': {
+      id: '/seo-monitor'
+      path: '/seo-monitor'
+      fullPath: '/seo-monitor'
+      preLoaderRoute: typeof SeoMonitorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -301,11 +530,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/health-guides/': {
+      id: '/health-guides/'
+      path: '/health-guides'
+      fullPath: '/health-guides/'
+      preLoaderRoute: typeof HealthGuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health-guides/acupressure-benefits-limitations-precautions': {
+      id: '/health-guides/acupressure-benefits-limitations-precautions'
+      path: '/health-guides/acupressure-benefits-limitations-precautions'
+      fullPath: '/health-guides/acupressure-benefits-limitations-precautions'
+      preLoaderRoute: typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health-guides/complete-guide-to-naturopathy-in-lucknow': {
+      id: '/health-guides/complete-guide-to-naturopathy-in-lucknow'
+      path: '/health-guides/complete-guide-to-naturopathy-in-lucknow'
+      fullPath: '/health-guides/complete-guide-to-naturopathy-in-lucknow'
+      preLoaderRoute: typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health-guides/naturopathy-vs-ayurveda': {
+      id: '/health-guides/naturopathy-vs-ayurveda'
+      path: '/health-guides/naturopathy-vs-ayurveda'
+      fullPath: '/health-guides/naturopathy-vs-ayurveda'
+      preLoaderRoute: typeof HealthGuidesNaturopathyVsAyurvedaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health-guides/visiting-sanidhya-jankipuram-guide': {
+      id: '/health-guides/visiting-sanidhya-jankipuram-guide'
+      path: '/health-guides/visiting-sanidhya-jankipuram-guide'
+      fullPath: '/health-guides/visiting-sanidhya-jankipuram-guide'
+      preLoaderRoute: typeof HealthGuidesVisitingSanidhyaJankipuramGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health-guides/what-to-expect-naturopathy-consultation': {
+      id: '/health-guides/what-to-expect-naturopathy-consultation'
+      path: '/health-guides/what-to-expect-naturopathy-consultation'
+      fullPath: '/health-guides/what-to-expect-naturopathy-consultation'
+      preLoaderRoute: typeof HealthGuidesWhatToExpectNaturopathyConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/treatments/acupressure-sujok-lucknow': {
       id: '/treatments/acupressure-sujok-lucknow'
       path: '/treatments/acupressure-sujok-lucknow'
       fullPath: '/treatments/acupressure-sujok-lucknow'
       preLoaderRoute: typeof TreatmentsAcupressureSujokLucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments/diet-nutrition': {
+      id: '/treatments/diet-nutrition'
+      path: '/treatments/diet-nutrition'
+      fullPath: '/treatments/diet-nutrition'
+      preLoaderRoute: typeof TreatmentsDietNutritionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treatments/gut-metabolic-care': {
@@ -320,6 +598,13 @@ declare module '@tanstack/react-router' {
       path: '/treatments/hydrotherapy-mud-therapy'
       fullPath: '/treatments/hydrotherapy-mud-therapy'
       preLoaderRoute: typeof TreatmentsHydrotherapyMudTherapyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments/naturopathy': {
+      id: '/treatments/naturopathy'
+      path: '/treatments/naturopathy'
+      fullPath: '/treatments/naturopathy'
+      preLoaderRoute: typeof TreatmentsNaturopathyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treatments/spine-back-pain': {
@@ -343,19 +628,38 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BookingRoute: BookingRoute,
+  ConsultationFeesRoute: ConsultationFeesRoute,
   ContactRoute: ContactRoute,
   DoctorRoute: DoctorRoute,
+  FacilitiesRoute: FacilitiesRoute,
+  FaqRoute: FaqRoute,
   LucknowRoute: LucknowRoute,
+  MedicalDisclaimerRoute: MedicalDisclaimerRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ResultsRoute: ResultsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  SeoMonitorRoute: SeoMonitorRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute:
+    HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute,
+  HealthGuidesCompleteGuideToNaturopathyInLucknowRoute:
+    HealthGuidesCompleteGuideToNaturopathyInLucknowRoute,
+  HealthGuidesNaturopathyVsAyurvedaRoute:
+    HealthGuidesNaturopathyVsAyurvedaRoute,
+  HealthGuidesVisitingSanidhyaJankipuramGuideRoute:
+    HealthGuidesVisitingSanidhyaJankipuramGuideRoute,
+  HealthGuidesWhatToExpectNaturopathyConsultationRoute:
+    HealthGuidesWhatToExpectNaturopathyConsultationRoute,
   TreatmentsAcupressureSujokLucknowRoute:
     TreatmentsAcupressureSujokLucknowRoute,
+  TreatmentsDietNutritionRoute: TreatmentsDietNutritionRoute,
   TreatmentsGutMetabolicCareRoute: TreatmentsGutMetabolicCareRoute,
   TreatmentsHydrotherapyMudTherapyRoute: TreatmentsHydrotherapyMudTherapyRoute,
+  TreatmentsNaturopathyRoute: TreatmentsNaturopathyRoute,
   TreatmentsSpineBackPainRoute: TreatmentsSpineBackPainRoute,
   TreatmentsYogaReikiLucknowRoute: TreatmentsYogaReikiLucknowRoute,
+  HealthGuidesIndexRoute: HealthGuidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

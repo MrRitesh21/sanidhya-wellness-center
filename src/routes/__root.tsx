@@ -9,6 +9,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestUrl } from "@tanstack/react-start/server";
+import { domAnimation, LazyMotion } from "motion/react";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -17,15 +20,20 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingContactButtons } from "@/components/site/FloatingContactButtons";
 import { PageTransition, ScrollProgressBar } from "@/components/site/primitives";
-import { LanguageProvider } from "@/lib/i18n";
-import { CLINIC_LOGO_SRC } from "@/components/site/logoAsset";
-import { trackDirectionsClick, trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+import { LanguageProvider, type Language } from "@/lib/i18n";
+import {
+  trackBookCtaClick,
+  trackDirectionsClick,
+  trackPhoneClick,
+  trackWhatsAppClick,
+} from "@/lib/analytics";
 import { OPEN_BOOKING_EVENT } from "@/lib/bookingModal";
 import {
   buildClinicSchema,
   buildWebSiteSchema,
   getRequestOrigin,
   OG_IMAGE_PATH,
+  PRODUCTION_ORIGIN,
   resolveAbsoluteUrl,
 } from "@/lib/seo";
 
@@ -38,6 +46,27 @@ const GOOGLE_FONTS_HREF =
 
 const GA_MEASUREMENT_ID = import.meta.env["VITE_GA_MEASUREMENT_ID"]?.trim() || "";
 const GSC_VERIFICATION = import.meta.env["VITE_GSC_VERIFICATION"]?.trim() || "";
+
+const getRequestLang = createIsomorphicFn()
+  .server((): Language => {
+    try {
+      const url = getRequestUrl();
+      return url.searchParams.get("lang") === "hi" ? "hi" : "en";
+    } catch {
+      return "en";
+    }
+  })
+  .client((): Language => {
+    if (typeof window !== "undefined") {
+      try {
+        const param = new URLSearchParams(window.location.search).get("lang");
+        if (param === "hi") return "hi";
+      } catch {
+        // Ignore URL parsing issues
+      }
+    }
+    return "en";
+  });
 
 function NotFoundComponent() {
   return (
@@ -108,27 +137,37 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: () => ({ origin: getRequestOrigin() }),
-  head: ({ loaderData }) => {
-    const origin = loaderData?.origin ?? "";
+  loader: () => ({
+    origin: getRequestOrigin(),
+    lang: getRequestLang(),
+  }),
+  head: ({ loaderData, matches }) => {
+    const origin = loaderData?.origin || PRODUCTION_ORIGIN;
     const ogImage = resolveAbsoluteUrl(origin, OG_IMAGE_PATH);
+    const isNotFoundOnly = matches.length <= 1;
 
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         { name: "theme-color", content: "#FAF8F1" },
-        { title: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
+        {
+          title: isNotFoundOnly
+            ? "Page Not Found | Sanidhya Naturopathy Center"
+            : "Naturopathy Centre in Lucknow | Sanidhya Jankipuram",
+        },
         {
           name: "description",
-          content:
-            "Sanidhya Naturopathy Center in Sector I, Jankipuram, Lucknow. Natural wellness consultations with Dr. Kamal Kishore, hydrotherapy, mud therapy, steam bath, acupressure, Sujok, yoga, and Reiki.",
+          content: isNotFoundOnly
+            ? "The requested page could not be found on Sanidhya Naturopathy Center."
+            : "Explore naturopathy and wellness services at Sanidhya Naturopathy Center in Jankipuram, Lucknow. View available therapies, ₹600 OPD consultations, and book online.",
         },
+        ...(isNotFoundOnly ? [{ name: "robots", content: "noindex, nofollow" }] : []),
         ...(GSC_VERIFICATION
           ? [{ name: "google-site-verification", content: GSC_VERIFICATION }]
           : []),
         { property: "og:site_name", content: "Sanidhya Naturopathy Center" },
-        { property: "og:title", content: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
+        { property: "og:title", content: "Naturopathy Centre in Lucknow | Sanidhya Jankipuram" },
         {
           property: "og:description",
           content:
@@ -140,14 +179,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:image", content: ogImage },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: "Sanidhya Naturopathy Center in Jankipuram, Lucknow" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "Sanidhya Naturopathy Center | Jankipuram, Lucknow" },
+        { name: "twitter:title", content: "Naturopathy Centre in Lucknow | Sanidhya Jankipuram" },
         {
           name: "twitter:description",
           content:
             "Natural wellness consultations with Dr. Kamal Kishore in Sector I, Jankipuram, Lucknow.",
         },
         { name: "twitter:image", content: ogImage },
+        {
+          name: "twitter:image:alt",
+          content: "Sanidhya Naturopathy Center in Jankipuram, Lucknow",
+        },
       ],
       links: [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -177,7 +221,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 async: true,
               },
               {
-                children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(GA_MEASUREMENT_ID)});`,
+                children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(GA_MEASUREMENT_ID)},{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});`,
               },
             ]
           : []),
@@ -191,14 +235,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const loaderData = Route.useLoaderData();
+  const htmlLang = loaderData?.lang === "hi" ? "hi-IN" : "en-IN";
+
   return (
-    <html lang="en-IN">
+    <html lang={htmlLang}>
       <head>
         <HeadContent />
         <link rel="preload" as="style" href={GOOGLE_FONTS_HREF} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(GOOGLE_FONTS_HREF)};document.head.appendChild(l);`,
+            __html: `var l=document.createElement('link');l.rel='stylesheet';l.media='print';l.onload=function(){this.media='all'};l.href=${JSON.stringify(GOOGLE_FONTS_HREF)};document.head.appendChild(l);`,
           }}
         />
         <noscript>
@@ -233,10 +280,11 @@ function TopProgressBar() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const loaderData = Route.useLoaderData();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [mountModal, setMountModal] = useState(false);
 
-  // Lazy-mount quick-callback modal & track call/WhatsApp/directions conversions
+  // Lazy-mount quick-callback modal & track call/WhatsApp/directions/booking CTA conversions
   useEffect(() => {
     const onOpen = () => setMountModal(true);
     const onDocumentClick = (event: MouseEvent) => {
@@ -251,6 +299,8 @@ function RootComponent() {
         trackWhatsAppClick(loc);
       } else if (href.includes("google.com/maps")) {
         trackDirectionsClick(loc);
+      } else if (href === "/booking" || href.startsWith("/booking?")) {
+        trackBookCtaClick(loc);
       }
     };
     window.addEventListener(OPEN_BOOKING_EVENT, onOpen);
@@ -263,31 +313,33 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        <ScrollProgressBar />
-        <TopProgressBar />
-        <div className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal antialiased selection:bg-sage-soft selection:text-forest pb-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] sm:pb-0">
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ivory focus:shadow-md"
-          >
-            Skip to main content
-          </a>
-          <Header />
-          <main id="main-content" className="flex-1">
-            <PageTransition routeKey={pathname}>
-              <Outlet />
-            </PageTransition>
-          </main>
-          <Footer />
-          {mountModal && (
-            <Suspense fallback={null}>
-              <LeadCapturePopup />
-            </Suspense>
-          )}
-          <FloatingContactButtons />
-        </div>
-      </LanguageProvider>
+      <LazyMotion features={domAnimation}>
+        <LanguageProvider initialLang={loaderData?.lang ?? "en"}>
+          <ScrollProgressBar />
+          <TopProgressBar />
+          <div className="flex min-h-screen flex-col bg-ivory font-sans text-charcoal antialiased selection:bg-sage-soft selection:text-forest pb-[calc(env(safe-area-inset-bottom,0px)+4.5rem)] sm:pb-0">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ivory focus:shadow-md"
+            >
+              Skip to main content
+            </a>
+            <Header />
+            <main id="main-content" className="flex-1">
+              <PageTransition routeKey={pathname}>
+                <Outlet />
+              </PageTransition>
+            </main>
+            <Footer />
+            {mountModal && (
+              <Suspense fallback={null}>
+                <LeadCapturePopup />
+              </Suspense>
+            )}
+            <FloatingContactButtons />
+          </div>
+        </LanguageProvider>
+      </LazyMotion>
     </QueryClientProvider>
   );
 }

@@ -6,7 +6,15 @@ import { clinic, whatsappLink } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
 import { useClinicData } from "@/lib/clinicSync";
 import { DEFAULT_DOCTOR } from "@/lib/appointment";
-import { buildBreadcrumbSchema, buildPageMeta, buildPhysicianSchema, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  buildPhysicianSchema,
+  buildWebPageSchema,
+  getRequestOrigin,
+  resolveAbsoluteUrl,
+} from "@/lib/seo";
+import { MedicalEditorialMeta } from "@/components/site/MedicalEditorialMeta";
 import { ParallaxFrame, Reveal } from "@/components/site/primitives";
 
 const PAGE_TITLE = "Dr. Kamal Kishore | Naturopathy Specialist in Jankipuram, Lucknow";
@@ -30,10 +38,21 @@ export const Route = createFileRoute("/doctor")({
           { name: "Home", path: "/" },
           { name: "Doctor", path: "/doctor" },
         ]),
+        buildWebPageSchema({
+          origin,
+          pathname: "/doctor",
+          name: PAGE_TITLE,
+          description: PAGE_DESCRIPTION,
+          lastReviewed: "2026-12-15",
+          includeReviewer: true,
+        }),
         {
           "@context": "https://schema.org",
           "@type": "ProfilePage",
-          mainEntity: buildPhysicianSchema(origin),
+          "@id": `${resolveAbsoluteUrl(origin, "/doctor")}#profile`,
+          url: resolveAbsoluteUrl(origin, "/doctor"),
+          name: PAGE_TITLE,
+          mainEntity: buildPhysicianSchema(origin, { includeContext: false }),
         },
       ],
     });
@@ -152,9 +171,35 @@ function DoctorPage() {
                 </a>
               </div>
 
-              <div className="mt-7 flex items-center gap-2.5 text-xs text-muted-foreground">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
-                <span>ClinicX OPD scheduling · DPDP Act 2023 consent</span>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden="true" />
+                  <span>ClinicX OPD scheduling · DPDP Act 2023 consent</span>
+                </span>
+                <Link
+                  to="/consultation-fees"
+                  className="font-semibold text-forest underline decoration-beige underline-offset-4 hover:text-gold-deep"
+                >
+                  {pick("View ₹600 fee schedule", "₹600 परामर्श शुल्क विवरण")}
+                </Link>
+                <Link
+                  to="/services"
+                  className="font-semibold text-forest underline decoration-beige underline-offset-4 hover:text-gold-deep"
+                >
+                  {pick("Explore 23 therapies", "23 सेवाएं देखें")}
+                </Link>
+                <Link
+                  to="/results"
+                  className="font-semibold text-forest underline decoration-beige underline-offset-4 hover:text-gold-deep"
+                >
+                  {pick("Clinical results", "क्लिनिकल परिणाम")}
+                </Link>
+                <Link
+                  to="/medical-disclaimer"
+                  className="font-semibold text-forest underline decoration-beige underline-offset-4 hover:text-gold-deep"
+                >
+                  {pick("Medical disclaimer", "मेडिकल अस्वीकरण")}
+                </Link>
               </div>
             </div>
 
@@ -192,7 +237,10 @@ function DoctorPage() {
             </h2>
           </div>
 
-          <Reveal delay={0.08} className="mt-10 grid gap-8 border-t border-beige pt-8 sm:grid-cols-3">
+          <Reveal
+            delay={0.08}
+            className="mt-10 grid gap-8 border-t border-beige pt-8 sm:grid-cols-3"
+          >
             {CARE_PRACTICES.map(({ icon: Icon, title, description }) => (
               <div key={title}>
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sage-soft text-forest">
@@ -203,6 +251,25 @@ function DoctorPage() {
               </div>
             ))}
           </Reveal>
+
+          <MedicalEditorialMeta
+            publishedDate="2026-12-15"
+            lastReviewedDate="2026-12-15"
+            contraindicationsEn="OPD naturopathy and lifestyle guidance at Sanidhya Naturopathy Center is complementary day-care support (no inpatient beds or emergency trauma care). Patients taking blood pressure, diabetes, or neurological prescriptions must continue regular medical supervision."
+            contraindicationsHi="सानिध्य नैचुरोपैथी सेंटर में प्राकृतिक चिकित्सा और जीवनशैली परामर्श पूरक OPD डे-केयर सेवा है। बीपी, डायबिटीज़ या न्यूरोलॉजिकल दवाओं का सेवन कर रहे रोगी अपने नियमित चिकित्सक की देखरेख जारी रखें।"
+            references={[
+              {
+                label: "CCRYN (Ministry of AYUSH, Government of India)",
+                detail:
+                  "Clinical Naturopathy & Yoga OPD consultation standards and non-invasive lifestyle therapy frameworks.",
+              },
+              {
+                label: "ICMR-NIN",
+                detail:
+                  "Dietary Guidelines for Indians — balanced seasonal whole-food nutrition principles.",
+              },
+            ]}
+          />
         </div>
       </section>
     </div>

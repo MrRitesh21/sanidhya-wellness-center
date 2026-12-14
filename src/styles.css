@@ -164,7 +164,6 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   ::selection {
@@ -175,18 +174,6 @@
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    .hero-image-settle,
-    .hero-text-settle {
-      animation: none !important;
-      transform: none !important;
-    }
   }
 }
 
@@ -217,6 +204,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero-image-settle,
   .hero-text-settle {
     animation: none !important;
@@ -231,14 +222,6 @@
   &::-webkit-scrollbar {
     display: none; /* Chrome, Safari and Opera */
   }
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera, Edge */
 }
 
 /* Hide sticky mobile bottom action bar when mobile navigation drawer is open */

@@ -1,8 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertCircle, ArrowRight, CheckCircle2, Droplets, Phone, Salad, Sun } from "lucide-react";
-import { clinic, fullAddress } from "@/lib/clinic";
+import { clinic } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMeta, getRequestOrigin } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMeta,
+  buildWebPageSchema,
+  clinicRef,
+  getRequestOrigin,
+} from "@/lib/seo";
+import { MedicalEditorialMeta } from "@/components/site/MedicalEditorialMeta";
 import { Reveal } from "@/components/site/primitives";
 
 const PLAN_ITEMS = [
@@ -41,25 +48,23 @@ export const Route = createFileRoute("/treatments/gut-metabolic-care")({
           { name: "Services", path: "/services" },
           { name: "Gut & Metabolic Care", path: "/treatments/gut-metabolic-care" },
         ]),
-        {
-          "@context": "https://schema.org",
-          "@type": "MedicalWebPage",
+        buildWebPageSchema({
+          origin,
+          pathname: "/treatments/gut-metabolic-care",
+          type: "MedicalWebPage",
           name: "Digestive, Blood Sugar & Blood Pressure Naturopathic Support",
           description:
             "Lifestyle, dietary, mud-pack, and hydrotherapy protocols offered at Sanidhya Naturopathy Center, Jankipuram, Lucknow.",
-          lastReviewed: "2026-12-10",
-        },
+          datePublished: "2026-12-15",
+          lastReviewed: "2026-12-15",
+          includeReviewer: true,
+        }),
         {
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Digestive & Metabolic Naturopathic Consultation",
           serviceType: "Digestive and Metabolic Lifestyle Support",
-          provider: {
-            "@type": "MedicalClinic",
-            name: clinic.name,
-            address: fullAddress,
-            telephone: clinic.phoneDisplay,
-          },
+          provider: clinicRef(origin),
           areaServed: "Lucknow, Uttar Pradesh",
         },
       ],
@@ -69,7 +74,7 @@ export const Route = createFileRoute("/treatments/gut-metabolic-care")({
 });
 
 function GutMetabolicPage() {
-  const { pick } = useLanguage();
+  const { pick, isHindi } = useLanguage();
   return (
     <div className="pt-20 sm:pt-24">
       <section className="border-b border-beige bg-cream py-14 sm:py-20">
@@ -83,17 +88,24 @@ function GutMetabolicPage() {
               {pick("Services", "सेवाएं")}
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-forest">{pick("Gut & Metabolic Care", "पाचन व मेटाबॉलिक देखभाल")}</span>
+            <span className="text-forest">
+              {pick("Gut & Metabolic Care", "पाचन व मेटाबॉलिक देखभाल")}
+            </span>
           </nav>
 
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
-                {pick("Digestion, Sugar & BP Support · Jankipuram, Lucknow", "पाचन, शुगर व बीपी देखभाल · जानकीपुरम, लखनऊ")}
+                {pick(
+                  "Digestion, Sugar & BP Support · Jankipuram, Lucknow",
+                  "पाचन, शुगर व बीपी देखभाल · जानकीपुरम, लखनऊ",
+                )}
               </p>
               <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
                 {pick("Practical routine &", "व्यावहारिक दिनचर्या व")}{" "}
-                <span className="italic text-gold-deep">{pick("digestive care", "पाचन देखभाल")}</span>
+                <span className="italic text-gold-deep">
+                  {pick("digestive care", "पाचन देखभाल")}
+                </span>
               </h1>
             </div>
             <div className="lg:col-span-4">
@@ -123,6 +135,31 @@ function GutMetabolicPage() {
               <span>Call {clinic.phoneDisplay}</span>
             </a>
           </div>
+
+          <aside
+            aria-label="Quick Answer"
+            className="mt-8 rounded-2xl border border-beige bg-white p-5 sm:p-6"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+              {pick("Quick Answer", "संक्षिप्त उत्तर")}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal sm:text-base">
+              {pick(
+                "Sanidhya Naturopathy Center in Jankipuram, Lucknow supports digestion, chronic acidity, constipation, type-2 blood sugar, and blood pressure routines through 45–60 minute OPD reviews (₹600 fee) with Dr. Kamal Kishore, Satvik home meal timing, abdominal mud packs, sitz/hip baths, and Pranayama.",
+                "सानिध्य नैचुरोपैथी सेंटर, जानकीपुरम लखनऊ में डॉ. कमल किशोर ₹600 OPD परामर्श (45–60 मिनट) में गैस, कब्ज़, एसिडिटी, शुगर व ब्लड प्रेशर प्रबंधन के लिए सात्विक घरेलू आहार समय, पेट पर मिट्टी लेप, कटि स्नान व प्राणायाम की योजना देते हैं।",
+              )}
+            </p>
+            {!isHindi && (
+              <p
+                lang="hi"
+                className="mt-2.5 border-t border-beige pt-2.5 text-xs leading-relaxed text-muted-foreground"
+              >
+                <strong>हिन्दी सारांश:</strong> जानकीपुरम, लखनऊ में पाचन, कब्ज़, शुगर व बीपी देखभाल
+                हेतु ₹600 OPD परामर्श में सात्विक आहार, मिट्टी लेप, कटि स्नान व प्राणायाम उपलब्ध है
+                (नियमित दवाएं डॉक्टर की सलाह से जारी रखें)।
+              </p>
+            )}
+          </aside>
         </div>
       </section>
 
@@ -180,25 +217,73 @@ function GutMetabolicPage() {
                   Important Medication &amp; Physician Guidance:{" "}
                 </strong>
                 Dietary changes, fasting intervals, and naturopathy routines complement—and never
-                replace—prescribed diabetes or blood-pressure drugs. Always bring recent lab
-                reports and adjust prescribed medicines only with your endocrinologist or primary
-                physician.
+                replace—prescribed diabetes or blood-pressure drugs. Always bring recent lab reports
+                and adjust prescribed medicines only with your endocrinologist or primary physician.
               </div>
             </div>
           </Reveal>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <MedicalEditorialMeta
+            publishedDate="2026-12-15"
+            lastReviewedDate="2026-12-15"
+            contraindicationsEn="Naturopathic diet, mud-pack, and hydrotherapy protocols complement—and never replace—insulin, oral hypoglycemics, or antihypertensive prescriptions. Unexplained weight loss, GI bleeding, severe chest pain, or acute hypertensive crisis requires immediate hospital care."
+            contraindicationsHi="प्राकृतिक आहार, मिट्टी लेप व जल चिकित्सा नियमित डायबिटीज़ या ब्लड प्रेशर की दवाओं के पूरक हैं, विकल्प नहीं। बिना कारण वजन कम होना, रक्तस्राव या गंभीर सीने के दर्द में तुरंत अस्पताल जाएं।"
+            references={[
+              {
+                label: "ICMR-NIN (National Institute of Nutrition)",
+                detail:
+                  "Dietary Guidelines for Indians — whole-grain fiber balance, meal spacing, and sodium moderation.",
+              },
+              {
+                label: "CCRYN (Ministry of AYUSH, Government of India)",
+                detail:
+                  "Standard naturopathic abdominal mud pack and hip-bath protocols for digestive care.",
+              },
+            ]}
+          />
+
+          <div className="mt-10 flex flex-wrap gap-2.5 border-t border-beige pt-6 text-xs font-semibold text-forest">
             <Link
               to="/services"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest hover:bg-cream"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
             >
-              Explore all 23 clinic services
+              All 23 Services
+            </Link>
+            <Link
+              to="/treatments/naturopathy"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Naturopathy OPD
+            </Link>
+            <Link
+              to="/treatments/diet-nutrition"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Satvik Diet &amp; Nutrition
+            </Link>
+            <Link
+              to="/consultation-fees"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              ₹600 Consultation Fees
             </Link>
             <Link
               to="/lucknow"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-forest/25 bg-white px-5 text-xs font-semibold text-forest hover:bg-cream"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
             >
-              Lucknow directions &amp; video OPD options
+              Lucknow Directions
+            </Link>
+            <Link
+              to="/treatments/hydrotherapy-mud-therapy"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Hydrotherapy &amp; Mud
+            </Link>
+            <Link
+              to="/treatments/spine-back-pain"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Spine &amp; Sciatica
             </Link>
           </div>
         </div>

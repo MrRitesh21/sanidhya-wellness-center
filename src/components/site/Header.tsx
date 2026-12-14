@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight, Globe, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
 import { NAV_LABELS_HI, useLanguage } from "@/lib/i18n";
@@ -259,7 +259,7 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="mobile-menu"
             data-nosnippet=""
             initial={{ opacity: 0, y: -6 }}
@@ -351,10 +351,11 @@ export function Header() {
                 </a>
               </div>
               <p className="pt-2 text-xs text-muted-foreground">
-                {clinic.address.line1}, {clinic.address.area}, {clinic.address.city} · Mon–Sat 10 AM–9:30 PM
+                {clinic.address.line1}, {clinic.address.area}, {clinic.address.city} · Mon–Sat 10
+                AM–9:30 PM
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

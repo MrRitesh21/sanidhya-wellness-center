@@ -14,13 +14,25 @@ const HOME_CATEGORIES = [
 ] as const;
 
 type TreatmentHref =
+  | "/treatments/naturopathy"
   | "/treatments/hydrotherapy-mud-therapy"
   | "/treatments/acupressure-sujok-lucknow"
   | "/treatments/spine-back-pain"
   | "/treatments/gut-metabolic-care"
+  | "/treatments/diet-nutrition"
   | "/treatments/yoga-reiki-lucknow";
 
 const SERVICE_GUIDE_MAP: Record<string, { to: TreatmentHref; labelEn: string; labelHi: string }> = {
+  consultation: {
+    to: "/treatments/naturopathy",
+    labelEn: "Naturopathy OPD guide",
+    labelHi: "प्राकृतिक चिकित्सा मार्गदर्शिका",
+  },
+  "holistic-planning": {
+    to: "/treatments/naturopathy",
+    labelEn: "Integrated care guide",
+    labelHi: "समेकित योजना विवरण",
+  },
   hydrotherapy: {
     to: "/treatments/hydrotherapy-mud-therapy",
     labelEn: "Hydrotherapy & Mud guide",
@@ -67,9 +79,9 @@ const SERVICE_GUIDE_MAP: Record<string, { to: TreatmentHref; labelEn: string; la
     labelHi: "रेकी कोर्स विवरण",
   },
   "diet-nutrition": {
-    to: "/treatments/gut-metabolic-care",
-    labelEn: "Gut & Metabolic guide",
-    labelHi: "पाचन व आहार मार्गदर्शिका",
+    to: "/treatments/diet-nutrition",
+    labelEn: "Satvik Diet & Nutrition guide",
+    labelHi: "सात्विक आहार मार्गदर्शिका",
   },
 };
 
@@ -127,7 +139,12 @@ export function Services() {
             to="/services"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-forest/25 bg-white px-5 text-sm font-semibold text-forest transition-colors hover:bg-ivory lg:self-auto"
           >
-            <span>{pick(`Explore all ${services.length} services`, `सभी ${services.length} सेवाएं देखें`)}</span>
+            <span>
+              {pick(
+                `Explore all ${services.length} services`,
+                `सभी ${services.length} सेवाएं देखें`,
+              )}
+            </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -210,19 +227,46 @@ export function Services() {
             )}
           </p>
           <div className="flex flex-wrap gap-4 text-xs font-semibold text-forest">
-            <Link to="/treatments/spine-back-pain" className="underline underline-offset-4 hover:text-gold-deep">
+            <Link
+              to="/treatments/naturopathy"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
+              {pick("Naturopathy Care", "प्राकृतिक चिकित्सा")}
+            </Link>
+            <Link
+              to="/treatments/spine-back-pain"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
               {pick("Spine & Sciatica", "रीढ़ व साइटिका")}
             </Link>
-            <Link to="/treatments/hydrotherapy-mud-therapy" className="underline underline-offset-4 hover:text-gold-deep">
+            <Link
+              to="/treatments/hydrotherapy-mud-therapy"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
               {pick("Hydrotherapy & Mud", "जल व मिट्टी चिकित्सा")}
             </Link>
-            <Link to="/treatments/acupressure-sujok-lucknow" className="underline underline-offset-4 hover:text-gold-deep">
+            <Link
+              to="/treatments/acupressure-sujok-lucknow"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
               {pick("Acupressure & Sujok", "एक्यूप्रेशर व सुजोक")}
             </Link>
-            <Link to="/treatments/gut-metabolic-care" className="underline underline-offset-4 hover:text-gold-deep">
+            <Link
+              to="/treatments/gut-metabolic-care"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
               {pick("Digestion, Sugar & BP", "पाचन, शुगर व बीपी")}
             </Link>
-            <Link to="/treatments/yoga-reiki-lucknow" className="underline underline-offset-4 hover:text-gold-deep">
+            <Link
+              to="/treatments/diet-nutrition"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
+              {pick("Diet & Nutrition", "आहार व पोषण")}
+            </Link>
+            <Link
+              to="/treatments/yoga-reiki-lucknow"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
               {pick("Yoga & Usui Reiki", "योग व रेकी")}
             </Link>
           </div>

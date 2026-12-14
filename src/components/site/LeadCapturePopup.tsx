@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   CalendarCheck,
   CheckCircle2,
@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { clinic, whatsappLink } from "@/lib/clinic";
-import { trackBookingSuccess } from "@/lib/analytics";
+import { trackBookingSuccess, trackModalEvent, trackPostBookingWhatsApp } from "@/lib/analytics";
 import { submitLead, timeLabel } from "@/lib/leadCapture";
 import {
   submitAppointmentDirectlyToClinicX,
@@ -148,8 +148,10 @@ export function LeadCapturePopup() {
 
   // Listen for explicit modal open events without intrusive auto-popups
   useEffect(() => {
+    trackModalEvent("open", typeof window !== "undefined" ? window.location.pathname : "/");
     const handleOpenModal = () => {
       setOpen(true);
+      trackModalEvent("open", typeof window !== "undefined" ? window.location.pathname : "/");
     };
     window.addEventListener(OPEN_BOOKING_EVENT, handleOpenModal);
 
@@ -161,6 +163,7 @@ export function LeadCapturePopup() {
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
     if (!nextOpen && status !== "ready") {
+      trackModalEvent("dismiss", typeof window !== "undefined" ? window.location.pathname : "/");
       try {
         localStorage.setItem(STORAGE_KEY_DISMISSED, Date.now().toString());
       } catch {
@@ -188,8 +191,8 @@ export function LeadCapturePopup() {
           data.time === "morning"
             ? "10:00 AM"
             : data.time === "afternoon"
-            ? "02:00 PM"
-            : "06:00 PM";
+              ? "02:00 PM"
+              : "06:00 PM";
 
         const clinicxRes = await submitAppointmentDirectlyToClinicX({
           name: data.name,
@@ -272,7 +275,7 @@ export function LeadCapturePopup() {
         <DialogContent className="max-h-[94vh] w-[94vw] max-w-lg overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-3xl border border-beige bg-white p-5 shadow-lift sm:max-w-lg sm:rounded-4xl sm:p-6 sm:py-6">
           <AnimatePresence mode="wait" initial={false}>
             {status === "ready" ? (
-              <motion.div
+              <m.div
                 key="success"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -319,6 +322,12 @@ export function LeadCapturePopup() {
                       href={waLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackPostBookingWhatsApp(
+                          "quick_callback",
+                          typeof window !== "undefined" ? window.location.pathname : "/",
+                        )
+                      }
                       className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-forest/20 px-6 text-sm font-semibold text-forest transition-colors hover:border-forest/40 hover:bg-ivory active:scale-[0.98]"
                     >
                       <MessageCircle className="h-4 w-4 text-gold-deep" aria-hidden="true" />
@@ -334,9 +343,9 @@ export function LeadCapturePopup() {
                     Close Window
                   </button>
                 </div>
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key="form"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -465,7 +474,7 @@ export function LeadCapturePopup() {
 
                   {/* Optional Custom Note if 'Other' is picked */}
                   {selectedConcern === "Other Health Concern" && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
@@ -487,7 +496,7 @@ export function LeadCapturePopup() {
                           {errors.customConcern.message}
                         </p>
                       )}
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {/* Preferred Timing */}
@@ -629,7 +638,7 @@ export function LeadCapturePopup() {
                     </Link>
                   </div>
                 </form>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </DialogContent>

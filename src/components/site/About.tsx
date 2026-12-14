@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Accessibility, ArrowRight, Clock, MapPin, Phone } from "lucide-react";
 import aboutImg from "@/assets/about-clinic.webp";
+import aboutImgMobile from "@/assets/about-clinic-mobile.webp";
 import { clinic, fullAddress } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
 import { ParallaxFrame, Reveal, SectionHeading } from "./primitives";
@@ -46,6 +47,8 @@ export function About() {
             <ParallaxFrame range={24} className="rounded-2xl border border-beige bg-ivory">
               <img
                 src={aboutImg}
+                srcSet={`${aboutImgMobile} 540w, ${aboutImg} 960w`}
+                sizes="(max-width: 1023px) 100vw, 40vw"
                 alt="Consultation space with indoor plants at Sanidhya Naturopathy Center"
                 width={960}
                 height={1225}
@@ -63,21 +66,23 @@ export function About() {
               title={
                 <>
                   {pick("Natural care grounded in", "धैर्यपूर्वक संवाद पर आधारित")}{" "}
-                  <span className="italic text-gold-deep">{pick("listening", "प्राकृतिक देखभाल")}</span>
+                  <span className="italic text-gold-deep">
+                    {pick("listening", "प्राकृतिक देखभाल")}
+                  </span>
                 </>
               }
             />
             <Reveal delay={0.08}>
               <p className="mt-5 text-base leading-relaxed text-charcoal/90 sm:text-lg">
                 {pick(
-                  "Sanidhya Naturopathy Center serves residents across Jankipuram, Aliganj, and greater Lucknow from a quiet ground-floor clinic in Janki Vihar Colony.",
-                  "सानिध्य नैचुरोपैथी सेंटर जानकी विहार कॉलोनी, जानकीपुरम में एक शांत भूतल क्लिनिक से पूरे लखनऊ के रोगियों को प्राकृतिक स्वास्थ्य सेवाएं देता है।",
+                  "Sanidhya Naturopathy Center is an OPD day-care clinic (no inpatient beds) serving residents across Jankipuram, Aliganj, Vikas Nagar, Sitapur Road, and greater Lucknow from a ground-floor clinic in Janki Vihar Colony.",
+                  "सानिध्य नैचुरोपैथी सेंटर जानकी विहार कॉलोनी, जानकीपुरम में एक भूतल OPD डे-केयर क्लिनिक है जो अलीगंज, विकास नगर, सीतापुर रोड व पूरे लखनऊ को प्राकृतिक चिकित्सा सेवाएं देता है।",
                 )}
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 {pick(
-                  "Every visit begins with your symptoms, sleep patterns, digestion, and daily schedule. From there, Dr. Kamal Kishore recommends diet adjustments and natural clinic therapies suited to your routine.",
-                  "प्रत्येक परामर्श आपके लक्षण, नींद, पाचन और दिनचर्या को समझकर शुरू होता है—जिसके बाद डॉ. कमल किशोर आपके अनुकूल आहार व प्राकृतिक थैरेपी तय करते हैं।",
+                  "Every visit begins with a 45–60 minute constitutional evaluation with Dr. Kamal Kishore (₹600 OPD fee paid at clinic) covering symptoms, sleep, digestion, and daily schedule before recommending non-surgical therapies.",
+                  "प्रत्येक परामर्श में डॉ. कमल किशोर (₹600 OPD शुल्क क्लिनिक पर देय) आपके लक्षण, नींद, पाचन और दिनचर्या को समझकर बिना सर्जरी वाली प्राकृतिक थैरेपी तय करते हैं।",
                 )}
               </p>
             </Reveal>
@@ -91,7 +96,9 @@ export function About() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         {pick(labelEn, labelHi)}
                       </p>
-                      <p className="mt-0.5 text-sm font-medium text-forest">{pick(valueEn, valueHi)}</p>
+                      <p className="mt-0.5 text-sm font-medium text-forest">
+                        {pick(valueEn, valueHi)}
+                      </p>
                     </div>
                   </li>
                 ))}
@@ -105,6 +112,12 @@ export function About() {
               >
                 {pick("Read clinic philosophy", "हमारा सिद्धांत जानें")}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/facilities"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-forest/25 bg-white px-6 text-sm font-semibold text-forest transition-colors hover:bg-ivory"
+              >
+                {pick("Clinic facilities", "क्लिनिक सुविधाएं")}
               </Link>
               <Link
                 to="/contact"

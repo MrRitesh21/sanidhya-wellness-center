@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import practitionerPortrait from "@/assets/clinic-practitioner-portrait.webp";
+import practitionerPortraitMobile from "@/assets/clinic-practitioner-portrait-mobile.webp";
 import { clinic } from "@/lib/clinic";
 import { useLanguage } from "@/lib/i18n";
 import { useClinicData } from "@/lib/clinicSync";
@@ -29,7 +30,8 @@ const CONSULTATION_STANDARDS = [
   {
     titleEn: "DPDP Act 2023 consent",
     titleHi: "DPDP एक्ट 2023 रोगी गोपनीयता",
-    descEn: "Patient intake records are collected with explicit consent and handled confidentially.",
+    descEn:
+      "Patient intake records are collected with explicit consent and handled confidentially.",
     descHi: "रोगी की जानकारी स्पष्ट सहमति से ली जाती है और पूर्णतः गोपनीय रखी जाती है।",
   },
 ];
@@ -50,6 +52,8 @@ export function DoctorSpotlight() {
             <ParallaxFrame range={22} className="rounded-2xl border border-beige bg-cream">
               <img
                 src={practitionerPortrait}
+                srcSet={`${practitionerPortraitMobile} 480w, ${practitionerPortrait} 720w`}
+                sizes="(max-width: 1023px) 100vw, 40vw"
                 alt={`${doctorName} at Sanidhya Naturopathy Center`}
                 width={720}
                 height={720}
@@ -110,7 +114,9 @@ export function DoctorSpotlight() {
                 preload="render"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-forest-deep"
               >
-                <span>{pick(`Book OPD with ${doctorName}`, `${doctorName} से परामर्श बुक करें`)}</span>
+                <span>
+                  {pick(`Book OPD with ${doctorName}`, `${doctorName} से परामर्श बुक करें`)}
+                </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link

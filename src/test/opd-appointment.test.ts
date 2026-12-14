@@ -13,6 +13,22 @@ import {
   parseSlotTimeToMinutes,
 } from "@/lib/appointment";
 
+function toKolkataDateString(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(date);
+}
+
+function getNextWeekdayInKolkata(targetDay: number): string {
+  const probe = new Date();
+  for (let i = 1; i <= 7; i++) {
+    probe.setDate(probe.getDate() + 1);
+    const dateStr = toKolkataDateString(probe);
+    if (new Date(`${dateStr}T00:00:00.000Z`).getUTCDay() === targetDay) {
+      return dateStr;
+    }
+  }
+  return toKolkataDateString(probe);
+}
+
 describe("Doctor OPD Appointment System & DPDP Act 2023 Compliance", () => {
   it("has correct clinic and lead doctor configuration", () => {
     expect(BOOKING_CLINIC_SLUG).toBe("sanidhya-naturopathy-center");
@@ -36,10 +52,7 @@ describe("Doctor OPD Appointment System & DPDP Act 2023 Compliance", () => {
   });
 
   it("requires mandatory DPDP Act 2023 affirmative consent", () => {
-    const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + 5);
-    if (futureDate.getDay() === 0) futureDate.setDate(futureDate.getDate() + 1);
-    const dateStr = futureDate.toISOString().split("T")[0];
+    const dateStr = getNextWeekdayInKolkata(3); // Wednesday
 
     // Fails when consent is false
     const invalidResult = appointmentFormSchema.safeParse({
@@ -67,13 +80,9 @@ describe("Doctor OPD Appointment System & DPDP Act 2023 Compliance", () => {
   });
 
   it("enforces Sunday morning-only clinic hours constraint", () => {
-    // Find upcoming Sunday
-    const sunday = new Date();
-    const daysUntilSunday = (7 - sunday.getDay()) % 7 || 7;
-    sunday.setDate(sunday.getDate() + daysUntilSunday);
-    const sundayStr = sunday.toISOString().split("T")[0];
+    const sundayStr = getNextWeekdayInKolkata(0);
 
-    // Sunday morning should pass
+    // Sunday morning (including 01:00 PM before 2:00 PM close) should pass
     const morningResult = appointmentFormSchema.safeParse({
       appointmentType: "offline",
       date: sundayStr,
@@ -84,6 +93,17 @@ describe("Doctor OPD Appointment System & DPDP Act 2023 Compliance", () => {
       consent: true,
     });
     expect(morningResult.success).toBe(true);
+
+    const earlyAfternoonResult = appointmentFormSchema.safeParse({
+      appointmentType: "offline",
+      date: sundayStr,
+      time: "01:00 PM",
+      name: "Asha Devi",
+      mobile: "9415026684",
+      reason: "Naturopathy checkup",
+      consent: true,
+    });
+    expect(earlyAfternoonResult.success).toBe(true);
 
     // Sunday evening should fail
     const eveningResult = appointmentFormSchema.safeParse({
@@ -111,7 +131,7 @@ describe("Doctor OPD Appointment System & DPDP Act 2023 Compliance", () => {
         reason: "Symptoms or reason for visit",
         consent: true,
       },
-      consentTime
+      consentTime,
     );
 
     expect(payload).toEqual({

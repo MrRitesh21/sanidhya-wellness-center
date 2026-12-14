@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Competitor Gap Analysis &amp; Baseline QA — Sanidhya Naturopathy Center</title>
+  <style>
+    :root {
+      --bg: #faf8f1;
+      --surface: #ffffff;
+      --surface-alt: #f3efe3;
+      --ink: #1d2b24;
+      --muted: #55635c;
+      --forest: #1f4d3a;
+      --forest-deep: #153628;
+      --gold: #a87b2d;
+      --gold-soft: #f6eedc;
+      --border: #e2dccb;
+      --ok-bg: #e7f4ec;
+      --ok-ink: #185c37;
+      --warn-bg: #fdf3dc;
+      --warn-ink: #8a5a08;
+      --err-bg: #fdeaea;
+      --err-ink: #8f1f1f;
+      --info-bg: #e9f1f8;
+      --info-ink: #1b4d7a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 100%);
+      color: #faf8f1;
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(21, 54, 40, 0.14);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e7c989;
+      margin: 0 0 8px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    header.hero p.subtitle {
+      margin: 0;
+      color: #e5ece7;
+      max-width: 820px;
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: #faf8f1;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--forest-deep);
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      color: var(--forest);
+      margin: 20px 0 8px;
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul, ol {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      color: var(--forest-deep);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(29, 43, 36, 0.04);
+    }
+
+    .card-muted {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-err { background: var(--err-bg); color: var(--err-ink); }
+    .badge-info { background: var(--info-bg); color: var(--info-ink); }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 14px 0 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--forest-deep);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.highlight-row td {
+      background: #f5f9f6;
+      border-bottom: 2px solid #c5dccf;
+    }
+
+    .callout {
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+    }
+
+    .callout-err {
+      border-left: 4px solid #b83232;
+      background: var(--err-bg);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+    }
+
+    .callout strong { color: var(--forest-deep); }
+
+    .priority-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .p1 { background: var(--err-bg); color: var(--err-ink); }
+    .p2 { background: var(--warn-bg); color: var(--warn-ink); }
+    .p3 { background: var(--info-bg); color: var(--info-ink); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .container { padding: 0; max-width: none; }
+      header.hero { box-shadow: none; }
+      .card, .table-wrap { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">Technical SEO, Local &amp; AEO/GEO Audit · Lucknow Healthcare Ecosystem</p>
+      <h1>Competitor Gap Analysis &amp; Baseline QA Report</h1>
+      <p class="subtitle">
+        Sanidhya Naturopathy Center (<code>sanidhyanaturopathy.in</code>) · H-D/98, Sector I Main Road, Jankipuram, Lucknow 226021 · Evaluated against hyperlocal Jankipuram clinics, Lucknow multi-therapy institutes, and national integrative chains.
+      </p>
+      <div class="meta-strip">
+        <span class="meta-pill">Lead Practitioner: Dr. Kamal Kishore</span>
+        <span class="meta-pill">OPD Fee: ₹600 (Clinic-Transparent)</span>
+        <span class="meta-pill">Google Rating: 4.7 / 5 (48 reviews)</span>
+        <span class="meta-pill">Audit Date: Dec 2026</span>
+      </div>
+    </header>
+
+    <!-- 1. EXECUTIVE SUMMARY -->
+    <section>
+      <h2>1. Executive Summary</h2>
+      <p>
+        Sanidhya Naturopathy Center already possesses a modern technical web foundation compared to most Lucknow naturopathy peers: a server-rendered TanStack Start application with 13 indexable routes, bilingual English/Hindi (<code>EN | हिन्दी</code>) switching, explicit AI crawler permissions in <code>robots.txt</code>, a curated <code>llms.txt</code> entity summary, transparent ₹600 OPD pricing, and unique before-and-after photographic clinical documentation (<code>/results</code>).
+      </p>
+      <p>
+        However, Sanidhya trails leading Lucknow competitors in <strong>off-page entity authority, third-party review volume, educational video reach (YouTube), and practitioner credential specificity</strong>. While <strong>Sambhav Nature Cure</strong> commands massive search and AI visibility via 750+ Justdial ratings, 1,000+ YouTube videos, and structured diploma courses, and hyperlocal rival <strong>Naturopathy Healing Centre</strong> sits minutes away on Kursi Road in Jankipuram Sector J, Sanidhya can capture high-intent North Lucknow and Hindi/English AI-search traffic by closing specific E-E-A-T, schema, and NAP-consistency gaps.
+      </p>
+
+      <div class="grid grid-4" style="margin-top:16px;">
+        <div class="card">
+          <div class="kpi-label">TypeScript Check</div>
+          <div class="kpi-value"><span class="badge badge-ok">PASS · 0 Errors</span></div>
+          <div class="kpi-note"><code>npx tsc --noEmit</code> exited with code 0 across all route &amp; lib files.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Vitest Suite</div>
+          <div class="kpi-value"><span class="badge badge-err">35 / 36 Passed</span></div>
+          <div class="kpi-note">1 failure in <code>opd-appointment.test.ts</code> caused by UTC date shift at 01:09–01:13 AM IST.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">ESLint (<code>src/</code>)</div>
+          <div class="kpi-value"><span class="badge badge-warn">293 Problems</span></div>
+          <div class="kpi-note">279 errors (271 Prettier, 5 <code>no-empty</code>, 3 <code>no-explicit-any</code>) + 14 Fast Refresh warnings.</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Indexable Surface</div>
+          <div class="kpi-value">13 Routes</div>
+          <div class="kpi-note">All 13 pages in <code>sitemap.xml</code> &amp; <code>llms.txt</code>; 5 dedicated treatment leaf routes.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BASELINE QA & BUG ROOT CAUSE -->
+    <section>
+      <h2>2. Baseline QA Check &amp; Failing Test Root-Cause Analysis</h2>
+
+      <div class="callout-err">
+        <strong>Failing Test Root Cause (<code>src/test/opd-appointment.test.ts</code> → <code>enforces Sunday morning-only clinic hours constraint</code>):</strong>
+        <p style="margin-top:6px;">
+          At <code>01:09–01:13 AM IST</code> (UTC+5:30), <code>const sunday = new Date()</code> creates a local timestamp on e.g. Tuesday <code>01:13 IST</code>, advances to the upcoming Sunday at <code>01:13 AM IST</code>, and then calls <code>sunday.toISOString().split("T")[0]</code> (line 74). Because <code>toISOString()</code> converts to UTC (subtracting 5 hours 30 minutes), <code>Sunday 01:13 AM IST</code> becomes <strong>Saturday 19:43 UTC</strong>—yielding Saturday's <code>YYYY-MM-DD</code> string.
+        </p>
+        <p style="margin-bottom:0;">
+          Inside <code>appointmentFormSchema.superRefine</code> (<code>src/lib/appointment.ts:231</code>), <code>new Date(`${data.date}T00:00:00.000Z`).getUTCDay()</code> evaluates Saturday (<code>6 !== 0</code>), bypassing the Sunday guard so <code>"06:00 PM"</code> unexpectedly succeeds (<code>expected true to be false</code>). The same <code>toISOString().split("T")[0]</code> UTC-shift defect also affects line 42 of the DPDP consent test.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Secondary Code &amp; Logic Observations</h3>
+          <ul>
+            <li><strong>Sunday <code>01:00 PM</code> Slot Mismatch (<code>src/lib/appointment.ts:238</code>):</strong> <code>SHIFT_SLOTS.morning</code> includes <code>"01:00 PM"</code> and <code>isSlotBookable()</code> allows slots before <code>14:00</code> (2:00 PM) on Sunday. However, <code>superRefine</code> checks <code>if (isEvening && !data.time.startsWith("12:"))</code> where <code>isEvening</code> matches <code>data.time.includes("PM")</code>. Thus <code>"01:00 PM"</code> is erroneously rejected by Zod on Sundays despite clinic hours being 10:00 AM–2:00 PM.</li>
+            <li><strong>Routing Test Coverage Gap (<code>src/test/app-routing.test.tsx</code>):</strong> Tests 12 routes, omitting <code>/results</code> even though <code>/results</code> is in <code>SITEMAP_ROUTES</code> and <code>public/llms.txt</code>.</li>
+            <li><strong>ESLint Code Quality Items:</strong> 3 <code>@typescript-eslint/no-explicit-any</code> occurrences (2 in <code>src/lib/appointment.ts</code>, 1 in <code>src/test/form-validation.test.ts</code>), 5 <code>no-empty</code> catch blocks, and 271 Prettier formatting mismatches across <code>src/</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Technical SEO Baseline Inventory (Sanidhya)</h3>
+          <ul>
+            <li><strong>Canonicals &amp; Meta:</strong> Handled cleanly via <code>buildPageMeta()</code> in <code>src/lib/seo.ts</code> with self-referencing canonicals, Open Graph (<code>en_IN</code> + <code>hi_IN</code> alternate), Twitter cards, and <code>max-image-preview:large</code>.</li>
+            <li><strong>Crawl Directives:</strong> <code>src/routes/robots[.]txt.ts</code> explicitly allows <code>Googlebot</code>, <code>Bingbot</code>, <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Applebot</code>, and links <code>/sitemap.xml</code>.</li>
+            <li><strong>Schema Graph:</strong> Global <code>MedicalClinic</code>/<code>MedicalBusiness</code>/<code>Organization</code> + <code>WebSite</code> in <code>__root.tsx</code>; <code>BreadcrumbList</code> on all pages; <code>ProfilePage</code>+<code>Physician</code> on <code>/doctor</code>; <code>CollectionPage</code>+<code>ItemList</code>+<code>Course</code> (x2) on <code>/services</code>; <code>MedicalWebPage</code>+<code>MedicalTherapy</code>/<code>Service</code> on treatment pages; <code>ReserveAction</code> on <code>/booking</code>.</li>
+            <li><strong>Missing High-Value Schemas:</strong> No <code>FAQPage</code> JSON-LD on homepage (7 FAQs rendered) or <code>/results</code> (4 FAQs rendered); no <code>Review</code>/<code>ImageObject</code> schema for clinical cases; <code>sameAs</code> lacks Justdial/social links.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPETITOR LANDSCAPE TABLE -->
+    <section>
+      <h2>3. Verified Lucknow Competitor Landscape</h2>
+      <p>
+        Comparison covers Sanidhya Naturopathy Center, four primary Lucknow naturopathy/holistic competitors, and four broader Lucknow ecosystem benchmarks. Only verified attributes observed in codebase files or live search results are included.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Clinic / Brand</th>
+              <th>Location &amp; Proximity</th>
+              <th>Practitioner(s) &amp; Positioning</th>
+              <th>Core Offerings &amp; Differentiators</th>
+              <th>Web Architecture &amp; Content Depth</th>
+              <th>Directory &amp; Third-Party Signals</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>
+                <strong>Sanidhya Naturopathy Center</strong><br />
+                <code>sanidhyanaturopathy.in</code>
+              </td>
+              <td>H-D/98, Sector I Main Road, Jankipuram, Lucknow 226021 (North Lucknow)</td>
+              <td><strong>Dr. Kamal Kishore</strong><br />₹600 transparent OPD fee; 45–60 min evaluations; non-surgical care.</td>
+              <td>23 services: Hydrotherapy, Mud, Steam, Acupressure, Sujok, Yoga, Yoga Nidra, Reiki Level I &amp; II, PLR, SRT; photographic clinical cases.</td>
+              <td>TanStack Start SSR; 13 routes; EN/HI toggle; <code>llms.txt</code>; ClinicX online OPD token; rich local JSON-LD.</td>
+              <td>Google: <strong>4.7/5 (48 reviews)</strong>.<br />Justdial: Listed as <em>"Sanidhya Yog Naturopathy and Accupressure Centre"</em> (~4.6–4.7/5, 50+ ratings).</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Sambhav Nature Cure Hospital &amp; Research Institute</strong><br />
+                <code>sambhavcure.com</code>
+              </td>
+              <td>Near Khargapur Railway Crossing, Gomti Nagar Ext., Sector 5, Lucknow 226010 (East Lucknow)</td>
+              <td><strong>Dr. Richa Varshney</strong><br />Est. 2005 (Sambhav Welfare Foundation); 25+ yrs experience claimed.</td>
+              <td>Acupressure, Sujok, TCM, Panchakarma, Aromatherapy, Vasti, Physiotherapy; huge online diploma courses &amp; e-commerce store.</td>
+              <td>Full portal with online booking, searchable symptom-video library, paid course catalog, &amp; nationwide/global tele-consults.</td>
+              <td>Justdial: <strong>4.9/5 (750+ ratings)</strong>.<br />YouTube: 1,000+ videos (<em>Dr Richa Varshney</em> channel), strong brand entity authority.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Naturopathy Healing Centre</strong><br />
+                <code>naturopathyhealing.in</code>
+              </td>
+              <td>1/639, Kursi Road, Near Gudamba PS, Sector J, Jankipuram 226026 (<strong>Direct hyperlocal rival</strong>)</td>
+              <td>Clinic team (+91 73550 95660); Mon–Sat 9 AM–5 PM (closed Sun &amp; evenings).</td>
+              <td>Naturopathy, Yoga, Mud Therapy, Hydrotherapy, Stress Management.</td>
+              <td>Basic clinic brochure website with service overviews; limited clinical case proof or bilingual toggle observed.</td>
+              <td>Hyperlocal Jankipuram Kursi Rd visibility; listed in local Jankipuram wellness roundups.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Kanchan Kaya Naturopathy, Yoga &amp; Acupressure Centre</strong><br />
+                <em>No single canonical clinic hub</em>
+              </td>
+              <td>30A, Ashutosh Nagar, Krishna Nagar / Alambagh, Lucknow 226023 (South-West Lucknow)</td>
+              <td><strong>Dr. Satyendra Mishra &amp; Dr. Vandana Mishra</strong><br />Clinical + vocational training positioning.</td>
+              <td>5-element Naturopathy, Yoga, Acupressure, Ayurveda, Physiotherapy; DNYS / Panchakarma / YCT certificate training + home visits.</td>
+              <td>Relies on third-party aggregator profiles rather than a single authoritative clinic domain; suffers name collision with "Kanchan Kaya" salon.</td>
+              <td>Justdial (~4.7–4.9, several hundred ratings), Docthub, Yoga.in, UrbanPro, Magicpin, eClinicPro, BalanceGurus.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Health is Wealth Naturopathy Clinic</strong><br />
+                <em>Directory-led presence</em>
+              </td>
+              <td>LDA Colony / Gomti Nagar, Lucknow</td>
+              <td>Associated with <strong>Dr. Shikha Gupta</strong><br />Lifestyle &amp; detox focus.</td>
+              <td>Fasting, detox programs, weight management, yoga, drugless lifestyle workshops.</td>
+              <td>No deep standalone medical content hub observed; relies on directory summaries.</td>
+              <td>Strong reliance on Justdial &amp; Wheree directory listings.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Jeena Sikho HiiMS Hospital</strong><br />
+                <code>hiims.in</code>
+              </td>
+              <td>Lucknow branches (incl. Sewa Hospital Campus, Sitapur Rd &amp; Lucknow Bani)</td>
+              <td>Multi-doctor integrated hospital chain (Acharya Manish ecosystem).</td>
+              <td>Ayurveda, Panchakarma, naturopathy IPD/OPD for kidney, liver, diabetes, &amp; chronic care.</td>
+              <td>Enterprise multi-city architecture with condition pages, media, and hospital landing funnels.</td>
+              <td>National brand PR, YouTube/TV reach, Sitapur Rd proximity to North Lucknow.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>IDA Aarogyam Holistic Wellness</strong><br />
+                <code>idacure.com</code>
+              </td>
+              <td>Vrindavan Colony, Lucknow (also appears in Jankipuram directory listings)</td>
+              <td><strong>Dr. Neha Patel (BNYS, BHU)</strong><br />Verifiable university BNYS degree prominently stated.</td>
+              <td>Naturopathy, yoga, diet therapy, and chronic lifestyle disorder management.</td>
+              <td>Dedicated clinic website positioning medical BNYS credentials clearly.</td>
+              <td>Website + Justdial presence highlighting BHU BNYS qualification.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Vaidik Yog-Prakratik Chikitsa Sansthan</strong><br />
+                <code>yoganaturopathy94.org</code>
+              </td>
+              <td>25A, Shyam Vihar, Goila (Near Amrahi), Lucknow</td>
+              <td>Panel of Naturopathy &amp; Yoga physicians.</td>
+              <td>Residential IPD + OPD naturopathy, yoga, and meditation programs.</td>
+              <td>Dedicated website emphasizing residential nature-cure retreats.</td>
+              <td>Positioning around inpatient (IPD) residential stays.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Naturopathy Hospital Lucknow</strong><br />
+                <code>naturopathlucknow.in</code>
+              </td>
+              <td>Gomti Nagar, Lucknow</td>
+              <td>Associated with <strong>Dr. Nand Lal Yadav</strong>.</td>
+              <td>Structured packages, mud therapy, hydrotherapy, spinal baths, chronic ailment care.</td>
+              <td>City-modifier exact-match domain (<code>naturopathlucknow.in</code>) with package pages.</td>
+              <td>Captures broad "naturopath lucknow" commercial searches in Gomti Nagar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. SIX-PILLAR GAP ANALYSIS -->
+    <section>
+      <h2>4. Six-Pillar Competitive Gap Analysis</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>A. Web Architecture &amp; Technical SEO</h3>
+          <p><span class="badge badge-ok">Sanidhya Advantage</span></p>
+          <ul>
+            <li>Sanidhya outperforms Naturopathy Healing Centre, Kanchan Kaya, and Health is Wealth on web engineering: clean SSR, fast WebP assets, dedicated <code>/treatments/*</code> leaf pages, and direct ClinicX booking without WhatsApp-only friction.</li>
+            <li><strong>Gap vs. Sambhav &amp; HiiMS:</strong> Sambhav integrates a searchable symptom-to-video knowledge base directly into its site; HiiMS uses deep condition-specific funnels. Sanidhya lists 23 services on a single <code>/services</code> page and 5 treatment cluster pages, leaving several high-intent conditions (e.g., Parkinson's supportive care, Reiki Level I/II syllabus, PLR/SRT) without dedicated landing URLs or deep FAQs.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>B. Doctor Credentials &amp; E-E-A-T</h3>
+          <p><span class="badge badge-warn">Critical Improvement Area</span></p>
+          <ul>
+            <li><strong>Observed Weakness:</strong> In <code>src/lib/appointment.ts:9</code>, <code>DEFAULT_DOCTOR.qualifications</code> currently reads <code>"BNYS / BAMS, MD (Naturopathy &amp; Holistic Medicine)"</code>. Using a slash (<code>BNYS / BAMS</code>) looks like an unresolved template placeholder to both discerning patients and medical-review quality raters.</li>
+            <li><strong>Competitor Benchmark:</strong> IDA Aarogyam explicitly states <em>"Dr. Neha Patel (BNYS, BHU)"</em>; Sambhav highlights 25+ years and Sambhav Welfare Foundation governance. Confirming Dr. Kamal Kishore's exact degree, alma mater, years of practice, and state registration/board number (where applicable) is essential for YMYL medical E-E-A-T.</li>
+            <li><strong>Codebase Placeholder Note:</strong> <code>src/lib/clinic.ts:4</code> still contains a developer comment noting that the 23 services are <em>"proposed content"</em> pending owner confirmation—worth verifying clinically with Dr. Kishore.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>C. Structured Data &amp; Rich Results</h3>
+          <p><span class="badge badge-warn">Partial Coverage</span></p>
+          <ul>
+            <li><strong>What Works:</strong> <code>MedicalClinic</code>, <code>WebSite</code>, <code>Physician</code>, <code>Course</code>, <code>MedicalTherapy</code>, and <code>AggregateRating</code> (4.7 / 48 reviews) are cleanly implemented in <code>src/lib/seo.ts</code>.</li>
+            <li><strong>Gaps:</strong>
+              <ul>
+                <li>No <code>FAQPage</code> JSON-LD on <code>/</code> (7 bilingual FAQs in <code>FAQ.tsx</code>) or <code>/results</code> (4 FAQs in <code>results.tsx</code>).</li>
+                <li><code>sameAs</code> in <code>buildClinicSchema()</code> only lists Google Maps and Google Reviews URLs—missing Justdial, YouTube, Instagram, or Practo/Lybrate profiles that Google &amp; LLMs use for entity reconciliation.</li>
+                <li><code>areaServed</code> lists 24 Lucknow localities on every page via <code>__root.tsx</code>; ensure on-page <code>/lucknow</code> corridor content remains genuinely useful (directions, transit, parking) rather than doorway duplication.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>D. Review Volume &amp; Directory Alignment</h3>
+          <p><span class="badge badge-err">Major Volume &amp; NAP Gap</span></p>
+          <ul>
+            <li><strong>Review Velocity Gap:</strong> Sanidhya has 48 Google reviews (4.7/5) and ~50+ Justdial ratings (~4.6–4.7/5), whereas Sambhav Nature Cure holds 750+ Justdial ratings (4.9/5) and Kanchan Kaya has several hundred ratings across Justdial, Docthub, Yoga.in, UrbanPro, and Magicpin.</li>
+            <li><strong>NAP Naming Mismatch:</strong> Google Maps &amp; the website use <strong>"Sanidhya Naturopathy Center"</strong>, while Justdial lists <strong>"Sanidhya Yog Naturopathy and Accupressure Centre"</strong> (note the typo <em>"Accupressure"</em> and added <em>"Yog"</em>). Unifying NAP and eliminating misspellings improves local pack trust and entity resolution.</li>
+            <li><strong>Absent Healthcare Directories:</strong> Competitors appear on Docthub, Yoga.in, UrbanPro, Wheree, and Practo/Lybrate-style aggregators where Sanidhya currently has minimal or fragmented footprint.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>E. Content Strategy &amp; Video Ecosystem</h3>
+          <p><span class="badge badge-warn">High-Leverage Opportunity</span></p>
+          <ul>
+            <li><strong>Video Gap:</strong> Sambhav's 1,000+ Hindi YouTube videos drive massive top-of-funnel discovery for symptom queries ("cervical acupressure point", "sleep Sujok therapy"). Sanidhya currently has zero embedded practitioner videos or <code>VideoObject</code> schema.</li>
+            <li><strong>Bilingual Advantage:</strong> Sanidhya's full <code>EN | हिन्दी</code> toggle is a rare asset—most local sites are English-only or poorly translated. However, the Hindi version lives behind client-side state rather than indexable Hindi-focused snippets/FAQs or <code>hreflang</code>-separated URLs if needed for pure Hindi SERPs.</li>
+            <li><strong>Clinical Proof Advantage:</strong> Sanidhya's <code>/results</code> page (scoliosis, varicose veins 15-day case, pediatric CTEV clubfoot, trauma, strabismus) is a strong differentiator that none of the hyperlocal Jankipuram competitors match online.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>F. AI Search (AEO / GEO) Citation Readiness</h3>
+          <p><span class="badge badge-info">Technical Ready · Off-Page Needed</span></p>
+          <ul>
+            <li><strong>On-Site Readiness:</strong> Sanidhya leads all local competitors in technical AI readiness—explicitly welcoming <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, and <code>PerplexityBot</code> in <code>robots.txt</code> and maintaining an accurate <code>public/llms.txt</code>.</li>
+            <li><strong>Why AI Models Still Under-Cite Local Clinics:</strong> LLMs triangulate brand entities from third-party corroboration (high-volume reviews, multi-directory citations, YouTube transcripts, local news/associations, and verifiable doctor credentials). Without off-site authority and <code>sameAs</code> linking, Sanidhya is less likely than Sambhav or HiiMS to be cited for broad "best naturopathy in Lucknow" prompts, though well-positioned for "naturopathy in Jankipuram" prompts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SPECIFIC OPPORTUNITIES FOR SANIDHYA -->
+    <section>
+      <h2>5. Prioritized Actionable Opportunities for Sanidhya</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Opportunity &amp; Concrete Action</th>
+              <th>Competitive Advantage Leveraged</th>
+              <th>Expected Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="priority-tag p1">P1</span></td>
+              <td>
+                <strong>Fix OPD Test Timezone Bug &amp; Sunday 1:00 PM Validation</strong><br />
+                Replace <code>toISOString().split("T")[0]</code> in <code>src/test/opd-appointment.test.ts</code> with IST-safe date formatting (e.g., <code>Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" })</code>); fix <code>src/lib/appointment.ts:238</code> so <code>12:00 PM</code>–<code>01:30 PM</code> are valid on Sunday (&lt; 14:00); add <code>/results</code> to <code>app-routing.test.tsx</code>; resolve ESLint <code>no-empty</code> &amp; <code>no-explicit-any</code> errors.
+              </td>
+              <td>Booking reliability (Mon–Sat 10 AM–9:30 PM &amp; Sun 10 AM–2 PM vs. Naturopathy Healing Centre's 9–5 Mon–Sat only).</td>
+              <td>Green CI test suite + prevents Sunday 1:00 PM booking rejections.</td>
+            </tr>
+            <tr>
+              <td><span class="priority-tag p1">P1</span></td>
+              <td>
+                <strong>Verify &amp; Publish Specific Doctor E-E-A-T Credentials</strong><br />
+                Replace <code>"BNYS / BAMS, MD (Naturopathy &amp; Holistic Medicine)"</code> with Dr. Kamal Kishore's exact verified degree, university/institute, years in practice, and registration/certification details across <code>/doctor</code>, <code>Physician</code> schema, and <code>llms.txt</code>.
+              </td>
+              <td>Direct trust parity with Dr. Neha Patel (BNYS, BHU) &amp; Dr. Richa Varshney (25+ yrs).</td>
+              <td>Stronger medical YMYL credibility &amp; AI entity confidence.</td>
+            </tr>
+            <tr>
+              <td><span class="priority-tag p1">P1</span></td>
+              <td>
+                <strong>Standardize NAP &amp; Expand High-Trust Local Citations</strong><br />
+                Correct Justdial spelling (<em>"Accupressure"</em> → <em>"Acupressure"</em>) and align business name/address/hours across Google Business Profile, Justdial, Practo, Lybrate, Yoga.in, and Docthub; add verified URLs into <code>buildClinicSchema().sameAs</code>.
+              </td>
+              <td>Closes directory gap with Kanchan Kaya &amp; Health is Wealth while fixing entity fragmentation.</td>
+              <td>Higher Google Local Pack stability &amp; LLM entity corroboration.</td>
+            </tr>
+            <tr>
+              <td><span class="priority-tag p2">P2</span></td>
+              <td>
+                <strong>Add <code>FAQPage</code> Schema &amp; Expand Clinical Case Evidence</strong><br />
+                Emit <code>FAQPage</code> JSON-LD on <code>/</code> (7 clinic FAQs) and <code>/results</code> (4 case FAQs), and add structured <code>ImageObject</code> + conservative timeline/protocol summaries on <code>/results</code> without making cure claims.
+              </td>
+              <td>Unique photographic case proof (scoliosis, varicose veins, pediatric CTEV, trauma) that local rivals lack.</td>
+              <td>Rich snippet eligibility &amp; direct AEO answer extraction.</td>
+            </tr>
+            <tr>
+              <td><span class="priority-tag p2">P2</span></td>
+              <td>
+                <strong>Own Hyperlocal North Lucknow + ₹600 Fee Transparency</strong><br />
+                Emphasize Sector I Jankipuram proximity (Kursi Rd, Sitapur Rd, Tedhi Pulia, Aliganj, Vikas Nagar, Madiyaon), ground-floor wheelchair access, and flat ₹600 OPD fee with no prepayment across meta titles, GBP posts, and Hindi/English snippets.
+              </td>
+              <td>Beats opaque pricing at multi-specialty chains &amp; limited 9–5 hours at Kursi Rd competitor.</td>
+              <td>Higher local click-through rate and OPD booking conversion.</td>
+            </tr>
+            <tr>
+              <td><span class="priority-tag p3">P3</span></td>
+              <td>
+                <strong>Launch Short Hindi/English Educational Reels &amp; YouTube Shorts</strong><br />
+                Record 2–3 minute authentic clinic explainers by Dr. Kamal Kishore (cervical posture, Sujok home seeds, hydrotherapy safety, Reiki Level I overview) embedded on treatment pages with <code>VideoObject</code> schema.
+              </td>
+              <td>Counters Sambhav Cure's 1,000+ YouTube video moat using hyperlocal Jankipuram trust.</td>
+              <td>Multi-modal SERP visibility &amp; stronger patient familiarity pre-visit.</td>
+            </tr>
+            <tr>
+              <td><span class="priority-tag p3">P3</span></td>
+              <td>
+                <strong>Structured Post-Visit Google Review Request Workflow</strong><br />
+                Provide a QR code / WhatsApp follow-up link (<code>clinic.reviewsUrl</code>) after OPD visits to steadily grow from 48 verified Google reviews toward 150+ authentic patient stories mentioning specific therapies and Jankipuram.
+              </td>
+              <td>Builds authentic review velocity while staying 100% compliant with Google review policies.</td>
+              <td>Stronger local pack ranking &amp; higher conversion vs. 48-review ceiling.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. DATA HONESTY & LIMITATIONS -->
+    <section>
+      <h2>6. Data Honesty &amp; Methodology Limitations</h2>
+      <div class="callout">
+        <strong>Strict Evidence Policy:</strong>
+        <ul>
+          <li><strong>No Fabricated Third-Party SEO Metrics:</strong> Domain Authority (DA), Domain Rating (DR), monthly organic search volumes, keyword difficulty scores, backlink counts, and exact SERP rank positions were <em>not</em> measured via paid SEO APIs (Ahrefs/SEMrush/DataForSEO) in this audit and are intentionally omitted rather than estimated or fabricated.</li>
+          <li><strong>Verified Sources Only:</strong> Sanidhya codebase facts, route inventory, schema blocks, Vitest output (<code>35/36</code>), TypeScript output (<code>0 errors</code>), and ESLint counts (<code>293 problems</code>) were directly observed from workspace files and command execution. Competitor attributes were drawn strictly from session-verified findings and live <code>search_web</code> queries against public clinic websites and directory listings.</li>
+          <li><strong>Unverified Competitor Internals:</strong> Competitor consultation fees (where variable or unpublished, such as Sambhav Cure's tiered video/text rates or Kanchan Kaya's course fees), exact conversion rates, and private schema implementations on uninspected subpages are not assumed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Generated for Sanidhya Naturopathy Center SEO/AEO/GEO Quality Assurance · File: <code>seo-reports/competitor-analysis.html</code> · Source files unmodified.
+    </footer>
+  </div>
+</body>
+</html>

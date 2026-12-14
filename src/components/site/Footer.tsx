@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { clinic, fullAddress, whatsappLink } from "@/lib/clinic";
 import { NAV_LABELS_HI, useLanguage } from "@/lib/i18n";
 import { Logo } from "./Header";
@@ -19,11 +19,11 @@ const FOOTER_THERAPIES = [
   {
     en: "Naturopathy Consultation",
     hi: "प्राकृतिक चिकित्सा परामर्श",
-    to: "/doctor" as const,
+    to: "/treatments/naturopathy" as const,
   },
   {
-    en: "Hydrotherapy & Mud Therapy",
-    hi: "जल व मिट्टी चिकित्सा",
+    en: "Hydrotherapy, Mud & Steam",
+    hi: "जल, मिट्टी व स्टीम चिकित्सा",
     to: "/treatments/hydrotherapy-mud-therapy" as const,
   },
   {
@@ -32,14 +32,9 @@ const FOOTER_THERAPIES = [
     to: "/treatments/acupressure-sujok-lucknow" as const,
   },
   {
-    en: "Herbal Steam Bath",
-    hi: "हर्बल स्टीम बाथ",
-    to: "/treatments/hydrotherapy-mud-therapy" as const,
-  },
-  {
-    en: "Diet & Lifestyle Guidance",
-    hi: "आहार व दिनचर्या मार्गदर्शन",
-    to: "/treatments/gut-metabolic-care" as const,
+    en: "Satvik Diet & Nutrition",
+    hi: "सात्विक आहार व पोषण",
+    to: "/treatments/diet-nutrition" as const,
   },
 ];
 
@@ -128,8 +123,28 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/facilities" className="transition-colors hover:text-gold">
+                    {pick("Clinic Facilities", "क्लिनिक सुविधाएं")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/consultation-fees" className="transition-colors hover:text-gold">
+                    {pick("Consultation Fees (₹600)", "OPD शुल्क (₹600)")}
+                  </Link>
+                </li>
+                <li>
                   <Link to="/results" className="transition-colors hover:text-gold">
                     {pick("Clinical Results", NAV_LABELS_HI["/results"])}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/health-guides" className="transition-colors hover:text-gold">
+                    {pick("Health Guides", "स्वास्थ्य मार्गदर्शिका")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/faq" className="transition-colors hover:text-gold">
+                    {pick("FAQs", "सामान्य प्रश्न")}
                   </Link>
                 </li>
                 <li>
@@ -160,17 +175,26 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-2 text-xs text-ivory/80">
                 <li>
-                  <Link to="/treatments/spine-back-pain" className="font-semibold text-ivory transition-colors hover:text-gold">
+                  <Link
+                    to="/treatments/spine-back-pain"
+                    className="font-semibold text-ivory transition-colors hover:text-gold"
+                  >
                     {pick("Spine, Slip Disc & Sciatica", "रीढ़, स्लिप डिस्क व साइटिका")}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/treatments/gut-metabolic-care" className="font-semibold text-ivory transition-colors hover:text-gold">
+                  <Link
+                    to="/treatments/gut-metabolic-care"
+                    className="font-semibold text-ivory transition-colors hover:text-gold"
+                  >
                     {pick("Gut, Sugar & BP Support", "पाचन, शुगर व बीपी देखभाल")}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/treatments/yoga-reiki-lucknow" className="font-semibold text-ivory transition-colors hover:text-gold">
+                  <Link
+                    to="/treatments/yoga-reiki-lucknow"
+                    className="font-semibold text-ivory transition-colors hover:text-gold"
+                  >
                     {pick("Yoga, Nidra & Usui Reiki", "योग, योग निद्रा व रेकी")}
                   </Link>
                 </li>
@@ -234,7 +258,9 @@ export function Footer() {
               <p suppressHydrationWarning>
                 © {currentYear} {clinic.name}.
               </p>
-              <span aria-hidden="true" className="hidden sm:inline text-ivory/40">·</span>
+              <span aria-hidden="true" className="hidden sm:inline text-ivory/40">
+                ·
+              </span>
               <p>
                 Site by{" "}
                 <a
@@ -247,13 +273,25 @@ export function Footer() {
                 </a>
               </p>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              <Link
+                to="/privacy-policy"
+                className="min-h-[40px] inline-flex items-center text-ivory/85 underline underline-offset-4 transition-colors hover:text-gold"
+              >
+                {pick("Privacy Policy", "गोपनीयता नीति")}
+              </Link>
+              <Link
+                to="/medical-disclaimer"
+                className="min-h-[40px] inline-flex items-center text-ivory/85 underline underline-offset-4 transition-colors hover:text-gold"
+              >
+                {pick("Medical Disclaimer", "चिकित्सकीय अस्वीकरण")}
+              </Link>
               <button
                 type="button"
                 onClick={() => setPrivacyOpen(true)}
                 className="min-h-[40px] text-ivory/85 underline underline-offset-4 transition-colors hover:text-gold"
               >
-                {pick("Privacy & Patient Ethics", "गोपनीयता व रोगी नीति")}
+                {pick("Patient Ethics Summary", "रोगी नीति सारांश")}
               </button>
               <button
                 type="button"
@@ -277,14 +315,14 @@ export function Footer() {
       <AnimatePresence>
         {privacyOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setPrivacyOpen(false)}
               className="absolute inset-0 bg-charcoal/70 backdrop-blur-sm"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 10 }}
@@ -299,7 +337,10 @@ export function Footer() {
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sage-soft text-forest">
                     <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 id="privacy-title" className="font-display text-2xl font-semibold text-forest">
+                  <h3
+                    id="privacy-title"
+                    className="font-display text-2xl font-semibold text-forest"
+                  >
                     Privacy &amp; Patient Ethics
                   </h3>
                 </div>
@@ -322,16 +363,16 @@ export function Footer() {
                   follow-up.
                 </p>
                 <p>
-                  <strong className="text-forest">Direct Clinic Communication:</strong> Consultations
-                  and schedule confirmations happen directly with Dr. Kamal Kishore and the Sanidhya
-                  Naturopathy Center desk at Sector I, Jankipuram, Lucknow or via official clinic
-                  telephone ({clinic.phoneDisplay}).
+                  <strong className="text-forest">Direct Clinic Communication:</strong>{" "}
+                  Consultations and schedule confirmations happen directly with Dr. Kamal Kishore
+                  and the Sanidhya Naturopathy Center desk at Sector I, Jankipuram, Lucknow or via
+                  official clinic telephone ({clinic.phoneDisplay}).
                 </p>
                 <p>
                   <strong className="text-forest">Medical Advisory:</strong> Naturopathy, yoga,
-                  acupressure, and lifestyle guidance are complementary wellness approaches. They
-                  do not replace emergency medical care, hospital surgery when indicated, or
-                  prescribed pharmaceuticals without consulting your primary physician.
+                  acupressure, and lifestyle guidance are complementary wellness approaches. They do
+                  not replace emergency medical care, hospital surgery when indicated, or prescribed
+                  pharmaceuticals without consulting your primary physician.
                 </p>
               </div>
 
@@ -344,7 +385,7 @@ export function Footer() {
                   Close
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

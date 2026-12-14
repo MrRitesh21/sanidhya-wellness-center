@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -44,7 +44,7 @@ export function Reveal({
   }
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ export function Reveal({
       transition={{ duration: 0.55, delay: Math.min(delay, 0.25), ease: EASE }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -85,9 +85,9 @@ export function ParallaxFrame({
       {prefersReduced ? (
         <div>{children}</div>
       ) : (
-        <motion.div style={{ y, scale }} className="will-change-transform">
+        <m.div style={{ y, scale }} className="will-change-transform">
           {children}
-        </motion.div>
+        </m.div>
       )}
     </div>
   );
@@ -114,13 +114,17 @@ export function ParallaxBackdrop({
   const y = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [-range, range]);
 
   return (
-    <div ref={ref} aria-hidden="true" className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
+    >
       {prefersReduced ? (
         <div className="h-full w-full">{children}</div>
       ) : (
-        <motion.div style={{ y, scale: 1.12 }} className="h-full w-full will-change-transform">
+        <m.div style={{ y, scale: 1.12 }} className="h-full w-full will-change-transform">
           {children}
-        </motion.div>
+        </m.div>
       )}
     </div>
   );
@@ -141,7 +145,7 @@ export function ScrollProgressBar() {
   if (prefersReduced) return null;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX }}
       className="pointer-events-none fixed left-0 right-0 top-0 z-[75] h-[2px] origin-left bg-gold/90"
@@ -153,13 +157,7 @@ export function ScrollProgressBar() {
  * Smooth client-side route entrance transition.
  * Leaves initial SSR hydration completely visible (opacity 1) so LCP stays zero-delay.
  */
-export function PageTransition({
-  routeKey,
-  children,
-}: {
-  routeKey: string;
-  children: ReactNode;
-}) {
+export function PageTransition({ routeKey, children }: { routeKey: string; children: ReactNode }) {
   const prefersReduced = useReducedMotion();
   const hasHydratedRef = useRef(false);
 
@@ -172,14 +170,14 @@ export function PageTransition({
   }
 
   return (
-    <motion.div
+    <m.div
       key={routeKey}
       initial={{ opacity: 0.94, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: EASE }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

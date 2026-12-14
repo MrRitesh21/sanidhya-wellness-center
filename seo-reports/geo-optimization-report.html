@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO &amp; AI Visibility Optimization Report — Sanidhya Naturopathy Center</title>
+  <style>
+    :root {
+      --bg: #f4f7f3;
+      --surface: #ffffff;
+      --surface-alt: #ecf1ea;
+      --ink: #1d2b24;
+      --muted: #55635c;
+      --forest: #1f4d3a;
+      --forest-deep: #153628;
+      --gold: #a87b2d;
+      --gold-soft: #f6eedc;
+      --border: #d7e0d5;
+      --ok-bg: #e7f4ec;
+      --ok-ink: #185c37;
+      --warn-bg: #fdf3dc;
+      --warn-ink: #8a5a08;
+      --err-bg: #fdeaea;
+      --err-ink: #8f1f1f;
+      --info-bg: #e9f1f8;
+      --info-ink: #1b4d7a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest) 100%);
+      color: #faf8f1;
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(21, 54, 40, 0.14);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e7c989;
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 820px;
+      color: #e4eadf;
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: #faf8f1;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 24px 26px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--forest-deep);
+    }
+
+    .section-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.05rem;
+      color: var(--forest);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 6px;
+    }
+
+    .card-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      margin: 0 0 6px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .callout {
+      border: 1px solid #e0cfab;
+      background: var(--gold-soft);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .callout-info {
+      border-color: #bfd4ea;
+      background: var(--info-bg);
+      color: #163a5c;
+    }
+
+    .callout-warn {
+      border-color: #e6cf9c;
+      background: var(--warn-bg);
+      color: #5c3c05;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--forest-deep);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-err { background: var(--err-bg); color: var(--err-ink); }
+    .badge-info { background: var(--info-bg); color: var(--info-ink); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--forest-deep);
+    }
+
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .checklist-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #faf8f1;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      header.hero { box-shadow: none; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">Generative Engine Optimization (GEO) &amp; Answer Engine Report</p>
+      <h1>Sanidhya Naturopathy Center — GEO Optimization Report</h1>
+      <p class="subtitle">
+        Evidence-verified technical audit and implementation summary covering AI search crawler access,
+        OPD-only entity clarity &amp; pricing-bleed remediation, passage-level citability, SSR bilingual parity,
+        <code>llms.txt</code> status, and baseline AI visibility benchmarking for <code>www.sanidhyanaturopathy.in</code>.
+      </p>
+      <div class="meta-strip">
+        <span class="meta-pill">Entity: Sanidhya Naturopathy Center (Jankipuram, Lucknow)</span>
+        <span class="meta-pill">Format: OPD Day-Care Clinic Only (₹600 Consultation)</span>
+        <span class="meta-pill">Baseline Date: 2026-12-15</span>
+        <span class="meta-pill">Evidence Scope: Verified Codebase + ai-visibility-baseline.csv</span>
+      </div>
+    </header>
+
+    <!-- 1. GEO Readiness Summary -->
+    <section id="geo-readiness-summary">
+      <h2>1. GEO Readiness Summary (Qualitative Assessment)</h2>
+      <p class="section-lead">
+        Qualitative readiness evaluation grounded strictly in implemented files and measured baseline entries.
+        Live platform scores are reported only where actually observed; no synthetic or extrapolated citation percentages are claimed.
+      </p>
+
+      <div class="callout callout-warn">
+        <strong>Measurement Integrity Notice:</strong> In <code>seo-reports/ai-visibility-baseline.csv</code> (60 total prompt-platform rows across <code>P01</code>–<code>P10</code>),
+        only the <strong>10 Google Search Grounding (<code>search_web</code>) rows</strong> have observed baseline outputs as of 2026-12-15.
+        The remaining <strong>50 rows</strong> across Google AI Overviews, ChatGPT Search, Gemini, Perplexity, and Microsoft Copilot are explicitly marked
+        <code>Not yet tested live</code> (<code>Baseline template — run live incognito check</code>). Accordingly, this report states qualitative code readiness and observed grounding facts without fabricating numeric AI share-of-voice or citation rates.
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <p class="card-title">Crawler Access Policy</p>
+          <p class="card-value"><span class="badge badge-ok">Configured</span></p>
+          <p>All 6 search &amp; AI retrieval bots allowed; 6 foundation-model training scrapers explicitly disallowed in <code>src/routes/robots[.]txt.ts</code>.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">Entity &amp; Pricing Clarity</p>
+          <p class="card-value"><span class="badge badge-ok">Remediated</span></p>
+          <p>Explicit "OPD Day-Care Clinic Only (no inpatient stay)" &amp; ₹600 fee published on <code>/consultation-fees</code>, <code>Hero.tsx</code>, <code>About.tsx</code>, and JSON-LD.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">Passage Citability &amp; SSR</p>
+          <p class="card-value"><span class="badge badge-ok">Implemented</span></p>
+          <p>40–60 word Quick Answer boxes, structured comparison tables, full SSR DOM visibility in <code>FAQ.tsx</code> &amp; <code>/faq</code>, plus <code>?lang=hi</code> SSR and inline Hindi blocks.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">Observed Grounding Baseline</p>
+          <p class="card-value">9 / 10 Prompts</p>
+          <p>Appeared in 9 of 10 Google <code>search_web</code> queries (#1 in 8, #2 in 1; absent in P10 Hindi citywide slip-disc query). Live platform checks pending.</p>
+        </div>
+      </div>
+
+      <h3>Qualitative Readiness Pillars</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%;">GEO Dimension</th>
+              <th style="width: 18%;">Current Status</th>
+              <th style="width: 60%;">Codebase &amp; Baseline Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Entity Disambiguation</strong></td>
+              <td><span class="badge badge-ok">Strong (On-Site)</span><br /><span class="badge badge-warn">Off-Site Cleanup Needed</span></td>
+              <td>
+                On-site <code>MedicalClinic</code> / <code>Physician</code> JSON-LD (<code>src/lib/seo.ts</code>) and copy explicitly state Sanidhya is an OPD day-care clinic in Sector I, Jankipuram led by Dr. Kamal Kishore (₹600 OPD, 4.7/5 across 48 reviews). Off-site directories (Justdial, Sulekha, Digiwil) still surface legacy aliases such as <em>"Sanidhya Yoga Naturopathy &amp; Acupressure Center"</em> in P01/P04/P09 grounding.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Retrieval vs. Training Separation</strong></td>
+              <td><span class="badge badge-ok">Implemented</span></td>
+              <td>
+                <code>src/routes/robots[.]txt.ts</code> grants <code>Allow: /</code> (excluding <code>/_serverFn/</code> and <code>/seo-monitor</code>) to search retrieval bots while blocking bulk training crawlers. Requires edge verification in Cloudflare WAF.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Passage-Level Extraction</strong></td>
+              <td><span class="badge badge-ok">Implemented</span></td>
+              <td>
+                Homepage <code>FAQ.tsx</code> keeps all 8 Q&amp;As in initial SSR HTML; <code>/faq</code> renders all 7 expanded answers in semantic <code>&lt;article&gt;</code> blocks; 13 treatment/guide routes embed 40–60 word Quick Answer regions and structured comparison tables.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Bilingual (EN / HI) Crawlability</strong></td>
+              <td><span class="badge badge-ok">Implemented</span></td>
+              <td>
+                Root loader (<code>src/routes/__root.tsx</code>) supports <code>?lang=hi</code> SSR rendering (<code>&lt;html lang="hi-IN"&gt;</code>), and key English routes include SSR-visible <code>lang="hi"</code> summary blocks so crawlers index Hindi queries without JavaScript interaction.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Live AI Platform Monitoring</strong></td>
+              <td><span class="badge badge-info">Baseline Ready</span></td>
+              <td>
+                10-prompt tracking matrix (<code>P01</code>–<code>P10</code>) is established in <code>seo-reports/ai-visibility-baseline.csv</code>; live incognito runs across ChatGPT Search, Google AI Overviews, Gemini, Perplexity, and Copilot are ready for post-deploy execution.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. AI Crawler Access Table -->
+    <section id="ai-crawler-access">
+      <h2>2. AI Crawler Access Policy (<code>src/routes/robots[.]txt.ts</code>)</h2>
+      <p class="section-lead">
+        Granular separation between live search/AI answer retrieval crawlers (explicitly allowed for discovery and citations) and foundation-model training scrapers (explicitly disallowed).
+        Sitemap declared at <code>https://www.sanidhyanaturopathy.in/sitemap.xml</code>.
+      </p>
+
+      <h3>2A. Search &amp; AI Retrieval Crawlers (Allowed)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">User-Agent</th>
+              <th style="width: 22%;">Platform / Purpose</th>
+              <th style="width: 14%;">Policy</th>
+              <th style="width: 44%;">Directive &amp; Scope in <code>robots[.]txt.ts</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Googlebot</code></td>
+              <td>Google Search &amp; AI Overviews</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> &middot; <code>Disallow: /_serverFn/</code>, <code>Disallow: /seo-monitor</code></td>
+            </tr>
+            <tr>
+              <td><code>Bingbot</code></td>
+              <td>Bing Index &amp; Microsoft Copilot</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> &middot; <code>Disallow: /_serverFn/</code>, <code>Disallow: /seo-monitor</code></td>
+            </tr>
+            <tr>
+              <td><code>OAI-SearchBot</code></td>
+              <td>OpenAI ChatGPT Search Retrieval</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> &middot; <code>Disallow: /_serverFn/</code>, <code>Disallow: /seo-monitor</code></td>
+            </tr>
+            <tr>
+              <td><code>Claude-SearchBot</code></td>
+              <td>Anthropic Claude Search Retrieval</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> &middot; <code>Disallow: /_serverFn/</code>, <code>Disallow: /seo-monitor</code></td>
+            </tr>
+            <tr>
+              <td><code>PerplexityBot</code></td>
+              <td>Perplexity Answer Engine</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> &middot; <code>Disallow: /_serverFn/</code>, <code>Disallow: /seo-monitor</code></td>
+            </tr>
+            <tr>
+              <td><code>Applebot</code></td>
+              <td>Apple Search / Spotlight</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> &middot; <code>Disallow: /_serverFn/</code>, <code>Disallow: /seo-monitor</code></td>
+            </tr>
+            <tr>
+              <td><code>Twitterbot</code> / <code>facebookexternalhit</code></td>
+              <td>Social Link Preview Cards</td>
+              <td><span class="badge badge-ok">Allowed</span></td>
+              <td><code>Allow: /</code> (explicitly permitted for Open Graph link previews)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2B. AI Foundation-Model Training Crawlers (Disallowed)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">User-Agent</th>
+              <th style="width: 28%;">Operator / Crawler Type</th>
+              <th style="width: 14%;">Policy</th>
+              <th style="width: 38%;">Directive in <code>robots[.]txt.ts</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GPTBot</code></td>
+              <td>OpenAI Foundation Model Training</td>
+              <td><span class="badge badge-err">Disallowed</span></td>
+              <td><code>Disallow: /</code> (separated from <code>OAI-SearchBot</code>)</td>
+            </tr>
+            <tr>
+              <td><code>ClaudeBot</code></td>
+              <td>Anthropic Model Training</td>
+              <td><span class="badge badge-err">Disallowed</span></td>
+              <td><code>Disallow: /</code> (separated from <code>Claude-SearchBot</code>)</td>
+            </tr>
+            <tr>
+              <td><code>Google-Extended</code></td>
+              <td>Google Gemini Training / Grounding Control</td>
+              <td><span class="badge badge-err">Disallowed</span></td>
+              <td><code>Disallow: /</code> (Google Search &amp; AI Overviews via <code>Googlebot</code> remain allowed)</td>
+            </tr>
+            <tr>
+              <td><code>Applebot-Extended</code></td>
+              <td>Apple Intelligence Training</td>
+              <td><span class="badge badge-err">Disallowed</span></td>
+              <td><code>Disallow: /</code> (separated from <code>Applebot</code>)</td>
+            </tr>
+            <tr>
+              <td><code>CCBot</code></td>
+              <td>Common Crawl Open Dataset</td>
+              <td><span class="badge badge-err">Disallowed</span></td>
+              <td><code>Disallow: /</code></td>
+            </tr>
+            <tr>
+              <td><code>Bytespider</code></td>
+              <td>ByteDance Model Training</td>
+              <td><span class="badge badge-err">Disallowed</span></td>
+              <td><code>Disallow: /</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Cloudflare WAF &amp; Edge Verification Note:</strong> Allowing <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Googlebot</code>, and <code>Bingbot</code> in <code>robots.txt</code> is necessary but not sufficient if an upstream CDN/WAF challenges automated user agents. Verify in the Cloudflare Dashboard (<em>Security &rarr; Bots / WAF Custom Rules</em>) that Bot Fight Mode, Super Bot Fight Mode, or Managed Challenges do <strong>not</strong> issue JS challenges or HTTP 403/429 responses to verified retrieval crawlers, and inspect HTTP server logs for 200 OK responses on <code>/robots.txt</code>, <code>/sitemap.xml</code>, <code>/llms.txt</code>, and canonical HTML routes.
+      </div>
+    </section>
+
+    <!-- 3. Entity Clarity & Pricing Bleed Remediation -->
+    <section id="entity-clarity-pricing-bleed">
+      <h2>3. Entity Clarity &amp; Pricing Bleed Remediation</h2>
+      <p class="section-lead">
+        Addressing the pricing and clinic-format confusion identified in baseline prompt <code>P02</code> (<em>"Sanidhya Naturopathy Center Lucknow consultation fee OPD cost"</em>) and <code>P05</code>.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <p class="card-title">Observed Baseline Problem (P02 &amp; P05)</p>
+          <p>
+            In <code>ai-visibility-baseline.csv</code> (<code>P02</code>), Google Search Grounding blended third-party competitor <code>naturopathlucknow.in</code> pricing
+            (OPD ₹4,500–₹20,000, Detox ₹8,000–₹38,000, Residential/IPD ₹15,000–₹55,000, Yoga ₹2,000/mo) into Sanidhya's summary because the site previously lacked:
+          </p>
+          <ul>
+            <li>An explicit <strong>"OPD Day-Care Clinic Only (no inpatient beds or residential stay)"</strong> boundary.</li>
+            <li>A dedicated pricing &amp; OPD format comparison route isolating Sanidhya's <strong>₹600 OPD fee</strong> from residential nature-cure packages.</li>
+            <li>Explicit clinical vs. recreational spa distinction (flagged in <code>P05</code> alongside The Cloud Spa / Diora Spa).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-title">Implemented Codebase Remediation</p>
+          <ul>
+            <li><strong>Hero &amp; About Clarity:</strong> <code>src/components/site/Hero.tsx</code> and <code>src/components/site/About.tsx</code> explicitly state <em>"OPD day-care consultations with Dr. Kamal Kishore (₹600, paid at clinic)"</em> and <em>"(no inpatient beds)"</em>.</li>
+            <li><strong>Dedicated <code>/consultation-fees</code> Route:</strong> <code>src/routes/consultation-fees.tsx</code> publishes the verified ₹600 OPD fee (45–60 min, zero online advance, instant digital OPD token via ClinicX), an <em>"OPD Day-Care Clinic Only"</em> card, transparent guidance on therapy plans &amp; Usui Reiki Level I &amp; II batches, and a structured In-Clinic OPD vs. WhatsApp Video <code>&lt;Table&gt;</code>.</li>
+            <li><strong>Site-Wide Guardrails:</strong> The OPD-only / non-residential clarification now appears across <code>/faq</code>, <code>/facilities</code>, <code>/doctor</code>, <code>/medical-disclaimer</code>, <code>/treatments/naturopathy</code>, <code>/health-guides/complete-guide-to-naturopathy-in-lucknow</code>, <code>/health-guides/visiting-sanidhya-jankipuram-guide</code>, and <code>public/llms.txt</code>.</li>
+            <li><strong>Structured Entity Graph:</strong> <code>src/lib/seo.ts</code> defines <code>MedicalClinic</code> / <code>LocalBusiness</code> (<code>#clinic</code>) with <code>priceRange: "₹600 OPD consultation"</code>, <code>GeoCoordinates</code>, <code>ReserveAction</code> (&rarr; <code>/booking</code>), and <code>aggregateRating</code> (4.7/5 across 48 reviews), linked to <code>#physician</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Passage-Level Citability & SSR Parity Fixes -->
+    <section id="citability-ssr-parity">
+      <h2>4. Passage-Level Citability &amp; SSR Parity Fixes</h2>
+      <p class="section-lead">
+        Ensuring answer engines and search crawlers receive complete, self-contained facts, comparison tables, Q&amp;As, and Hindi copy in the initial server-rendered HTML payload.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Fix Category</th>
+              <th style="width: 24%;">Target Files</th>
+              <th style="width: 52%;">Implemented Behavior &amp; Extraction Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. FAQ DOM Visibility in SSR HTML</strong></td>
+              <td><code>src/components/site/FAQ.tsx</code><br /><code>src/routes/faq.tsx</code></td>
+              <td>
+                Previously, 6 of 7 answers in homepage <code>FAQ.tsx</code> were conditionally unmounted before client interaction. Now all 8 answers in <code>FAQ.tsx</code> remain present in the initial SSR DOM (toggled visually via <code>hidden={!isOpen}</code> / Tailwind <code>hidden</code>). Additionally, <code>/faq</code> renders all 7 comprehensive Q&amp;As openly in semantic <code>&lt;article&gt;</code> elements with zero accordion hiding, paired with <code>FAQPage</code> JSON-LD.<br />
+                <em>Note:</em> Per Google's current structured-data policy, <code>FAQPage</code> markup does not guarantee Google rich results or AI citations; visible, self-contained HTML Q&amp;A passages are the primary retrieval surface.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. 40–60 Word Quick Answer Boxes</strong></td>
+              <td><code>src/routes/treatments/*.tsx</code><br /><code>src/routes/health-guides/*.tsx</code></td>
+              <td>
+                Front-loaded <code>role="region" aria-label="Quick Answer"</code> blocks placed directly in page headers across all 7 treatment routes (including <code>naturopathy.tsx</code>, <code>spine-back-pain.tsx</code>, <code>hydrotherapy-mud-therapy.tsx</code>, <code>acupressure-sujok-lucknow.tsx</code>, <code>gut-metabolic-care.tsx</code>, <code>diet-nutrition.tsx</code>, <code>yoga-reiki-lucknow.tsx</code>), <code>/health-guides</code>, and all 5 patient guide routes—each summarizing entity, OPD format, ₹600 fee, and clinical scope in ~45–60 words.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. Semantic Comparison Tables</strong></td>
+              <td><code>consultation-fees.tsx</code><br /><code>naturopathy.tsx</code><br /><code>diet-nutrition.tsx</code><br />5 Patient Guides</td>
+              <td>
+                Standard HTML <code>&lt;table&gt;</code> and <code>&lt;Table&gt;</code> blocks compare In-Clinic OPD vs. WhatsApp Video (<code>/consultation-fees</code>), Core Naturopathy Modalities &amp; Contraindications (<code>/treatments/naturopathy</code>), OPD Day-Care vs. Residential Nature-Cure Stay (<code>complete-guide-to-naturopathy-in-lucknow</code>), Naturopathy vs. Ayurveda, Consultation Step Timelines, Acupressure Precautions, and Jankipuram Transit Distances.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4. SSR-Visible Hindi Summaries &amp; <code>?lang=hi</code> SSR</strong></td>
+              <td><code>src/routes/__root.tsx</code><br /><code>src/lib/i18n.tsx</code><br />Key Content Routes</td>
+              <td>
+                <ul>
+                  <li><strong>Request-aware SSR:</strong> <code>__root.tsx</code> reads <code>?lang=hi</code> on the server via <code>createIsomorphicFn()</code> + <code>getRequestUrl()</code>, setting <code>&lt;html lang="hi-IN"&gt;</code> and seeding <code>LanguageProvider</code> with <code>initialLang="hi"</code> so full-page Hindi HTML renders server-side.</li>
+                  <li><strong>Inline Hindi Blocks on Default URLs:</strong> Dedicated SSR-visible <code>lang="hi"</code> summary sections are rendered inside canonical English HTML on <code>/consultation-fees</code>, <code>/faq</code>, <code>/facilities</code>, <code>/lucknow</code>, <code>/privacy-policy</code>, <code>/medical-disclaimer</code>, all <code>/treatments/*</code> pages, and all <code>/health-guides/*</code> pages—directly addressing the P09/P10 Hindi indexing gap.</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. llms.txt Status -->
+    <section id="llms-txt-status">
+      <h2>5. <code>llms.txt</code> Status &amp; Policy Accuracy</h2>
+      <p class="section-lead">
+        Status of <code>public/llms.txt</code> in the deployed codebase and its actual role under 2026 search and AI guidance.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <p class="card-title">Implementation Status (<code>public/llms.txt</code>)</p>
+          <p><span class="badge badge-ok">Present &amp; Updated (2026-12-15)</span></p>
+          <ul>
+            <li><strong>Verified Facts Block:</strong> States canonical origin (<code>https://www.sanidhyanaturopathy.in/</code>), OPD Day-Care Clinic Only format (no inpatient beds), Dr. Kamal Kishore, ₹600 OPD fee (zero advance, ClinicX digital token), In-Clinic &amp; WhatsApp Video modes, Jankipuram address, Mon–Sat 10:00 AM–9:30 PM &amp; Sun 10:00 AM–2:00 PM IST, ground-floor wheelchair access, 4.7/5 rating across 48 Google reviews, and 12 Lucknow service areas.</li>
+            <li><strong>Canonical Page Directory:</strong> Lists 21 absolute canonical URLs covering core clinic routes, all 6 specialty treatment pages, <code>/lucknow</code>, <code>/results</code>, <code>/faq</code>, <code>/health-guides</code>, <code>/booking</code>, <code>/privacy-policy</code>, and <code>/medical-disclaimer</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-title">Primary-Source Evidence &amp; Limits</p>
+          <div class="callout callout-warn" style="margin-top: 4px;">
+            <strong>No Ranking or Citation Guarantee:</strong> Per <strong>Google's May–July 2026 AI Optimization Guide</strong>, <code>llms.txt</code> is an experimental, optional discovery convention and is <strong>not a Google Search ranking lever</strong>, nor does hosting <code>llms.txt</code> guarantee AI citations in Google AI Overviews, ChatGPT, Gemini, or Perplexity.
+          </div>
+          <p>
+            Consistent with this guidance, line 54 of <code>public/llms.txt</code> explicitly states:
+            <em>"Note: llms.txt is an informational discovery summary (not a search ranking signal)."</em>
+            Sanidhya's primary GEO leverage comes from crawlable SSR HTML pages, structured entity clarity, transparent OPD pricing, and accurate off-site Google Business Profile / directory alignment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Off-Site Brand Mentions & AI Visibility Benchmark + Monthly SOP -->
+    <section id="baseline-and-sop">
+      <h2>6. Off-Site Brand Mentions, AI Visibility Baseline &amp; Monthly Testing SOP</h2>
+      <p class="section-lead">
+        Summary of observed baseline data from <code>seo-reports/ai-visibility-baseline.csv</code> (dated 2026-12-15, Lucknow location context) and the repeatable monthly monitoring SOP.
+      </p>
+
+      <h3>6A. Observed Baseline Summary (Google Search Grounding — 10 Prompts)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 7%;">ID</th>
+              <th style="width: 27%;">Query</th>
+              <th style="width: 14%;">Sanidhya Appeared (<code>search_web</code>)</th>
+              <th style="width: 10%;">Position</th>
+              <th style="width: 42%;">Cited Sources &amp; Observed Gaps (Before/During Optimization)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>P01</code></td>
+              <td>best naturopathy center in Jankipuram Lucknow</td>
+              <td><span class="badge badge-warn">Yes (Legacy Name)</span></td>
+              <td>1</td>
+              <td>Cited <code>digiwil.com</code>, <code>sulekha.com</code>, <code>justdial.com</code>, <code>naturopathyhealing.in</code>. <code>sanidhyanaturopathy.in</code> not cited directly; legacy name <em>"Sanidhya Yoga Naturopathy &amp; Acupressure Center"</em> surfaced instead of ₹600 fee &amp; 4.7/5 (48 reviews).</td>
+            </tr>
+            <tr>
+              <td><code>P02</code></td>
+              <td>Sanidhya Naturopathy Center Lucknow consultation fee OPD cost</td>
+              <td><span class="badge badge-ok">Yes</span></td>
+              <td>1</td>
+              <td>Cited <code>sanidhyanaturopathy.in</code> &amp; <code>naturopathlucknow.in</code>. Competitor IPD/package pricing bled into summary due to missing OPD-only &amp; fee table (now remediated via <code>/consultation-fees</code>).</td>
+            </tr>
+            <tr>
+              <td><code>P03</code></td>
+              <td>non-surgical slip disc sciatica treatment naturopathy Lucknow</td>
+              <td><span class="badge badge-ok">Yes</span></td>
+              <td>1</td>
+              <td>Cited <code>sanidhyanaturopathy.in</code> + regional physio/hospital sites. Summary omitted Dr. Kamal Kishore, ₹600 OPD fee, and ClinicX token.</td>
+            </tr>
+            <tr>
+              <td><code>P04</code></td>
+              <td>Dr Kamal Kishore naturopath Jankipuram Lucknow</td>
+              <td><span class="badge badge-ok">Yes</span></td>
+              <td>1</td>
+              <td>Cited <code>sanidhyanaturopathy.in</code> &amp; <code>justdial.com</code>. Legacy Justdial alias co-cited; qualification string in <code>appointment.ts</code> flagged for precision.</td>
+            </tr>
+            <tr>
+              <td><code>P05</code></td>
+              <td>hydrotherapy mud therapy herbal steam bath Lucknow</td>
+              <td><span class="badge badge-ok">Yes</span></td>
+              <td>1</td>
+              <td>Cited <code>sanidhyanaturopathy.in</code> alongside wellness clinics and spas (The Cloud Spa, Diora Spa). Needed stronger clinical vs. spa framing &amp; NAP extraction.</td>
+            </tr>
+            <tr>
+              <td><code>P06</code></td>
+              <td>acupressure Sujok therapy Jankipuram Lucknow</td>
+              <td><span class="badge badge-ok">Yes</span></td>
+              <td>1</td>
+              <td>Well-grounded directly from <code>sanidhyanaturopathy.in</code>; omitted ₹600 fee, ClinicX token, and ground-floor accessibility.</td>
+            </tr>
+            <tr>
+              <td><code>P07</code></td>
+              <td>Usui Reiki Level 1 Level 2 course Lucknow</td>
+              <td><span class="badge badge-ok">Yes</span></td>
+              <td>1 (local holistic)</td>
+              <td>Cited <code>sanidhyanaturopathy.in</code> alongside Reiki academies &amp; marketplaces (Sulekha, UrbanPro, Superprof). Batch/enquiry details omitted.</td>
+            </tr>
+            <tr>
+              <td><code>P08</code></td>
+              <td>naturopathy for diabetes blood pressure digestive issues Lucknow</td>
+              <td><span class="badge badge-warn">Yes</span></td>
+              <td>2</td>
+              <td>Ranked #2 behind Gomti Nagar competitor (<code>drbrc.in</code> / <code>naturopathlucknow.in</code>); lacked metabolic protocol table &amp; ₹600 CTA in summary.</td>
+            </tr>
+            <tr>
+              <td><code>P09</code></td>
+              <td>जानकीपुरम लखनऊ में नेचुरोपैथी सेंटर</td>
+              <td><span class="badge badge-warn">Yes (Legacy Alias)</span></td>
+              <td>1</td>
+              <td>Cited <code>sanidhyanaturopathy.in</code>, <code>digiwil.com</code>, <code>justdial.com</code>, <code>madhavbaug.org</code>. Legacy Hindi directory name surfaced; timings &amp; ₹600 fee omitted.</td>
+            </tr>
+            <tr>
+              <td><code>P10</code></td>
+              <td>लखनऊ में स्लिप डिस्क और कमर दर्द का बिना ऑपरेशन इलाज</td>
+              <td><span class="badge badge-err">No</span></td>
+              <td>Not mentioned</td>
+              <td>Citywide Hindi query dominated by hospitals &amp; physio clinics (Charak, Max, Medanta, Sahara, Practo). Triggered implementation of <code>?lang=hi</code> SSR and inline <code>lang="hi"</code> blocks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top: 12px; font-size: 13.5px; color: var(--muted);">
+        <strong>Live Platform Coverage Note:</strong> Rows for <strong>Google AI Overviews</strong>, <strong>ChatGPT Search</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong>, and <strong>Microsoft Copilot</strong> across <code>P01</code>–<code>P10</code> (50 rows) are currently recorded as <code>Not yet tested live</code> in <code>ai-visibility-baseline.csv</code> and must be populated via incognito Lucknow-context testing post-deployment.
+      </p>
+
+      <h3>6B. Off-Site Brand Mention &amp; NAP Alignment Priorities</h3>
+      <ul>
+        <li><strong>Unify Legacy Directory Names:</strong> Update Justdial, Sulekha, Practo/UrbanPro/Superprof (if claimed), and agency portfolio mentions (<code>digiwil.com</code>) from the legacy alias <em>"Sanidhya Yoga Naturopathy &amp; Acupressure Center"</em> to the canonical name <strong>Sanidhya Naturopathy Center</strong> with consistent address (<code>H-D/98, Sector I Main Road, Sector I, Janki Vihar Colony, Jankipuram, Lucknow 226021</code>), phone (<code>+91 94150 26684</code>), and website URL (<code>https://www.sanidhyanaturopathy.in/</code>).</li>
+        <li><strong>Google Business Profile (GBP) Reinforcements:</strong> Keep GBP category, attributes (wheelchair-accessible entrance, OPD hours Mon–Sat 10:00 AM–9:30 PM &amp; Sun 10:00 AM–2:00 PM), services list, and Q&amp;A synced with the OPD-only ₹600 consultation structure to counter competitor IPD pricing bleed.</li>
+        <li><strong>Bing Webmaster Tools &amp; IndexNow:</strong> Since Microsoft Copilot draws from the Bing index (<code>P01</code>–<code>P10</code> Copilot rows), verify Bing Webmaster sitemap submission for <code>https://www.sanidhyanaturopathy.in/sitemap.xml</code>.</li>
+      </ul>
+
+      <h3>6C. Repeatable Monthly AI Visibility Testing SOP</h3>
+      <div class="checklist-step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Environment &amp; Geo-Context Setup (1st Monday of Every Month):</strong>
+          Open a clean incognito/private browser session signed out of personal Google/OpenAI accounts. Set location context to <em>Lucknow, Uttar Pradesh (Jankipuram / 226021)</em> where supported (or append explicit Lucknow geo-context as defined in <code>P01</code>–<code>P10</code>).
+        </div>
+      </div>
+      <div class="checklist-step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Run All 10 Standardized Prompts Across 5 Live Surfaces:</strong>
+          Execute prompts <code>P01</code>–<code>P10</code> (8 English + 2 Hindi) verbatim on <strong>Google AI Overviews</strong>, <strong>ChatGPT Search</strong>, <strong>Gemini</strong>, <strong>Perplexity</strong>, and <strong>Microsoft Copilot</strong> (50 checks/month), plus optional <code>search_web</code> grounding regression check.
+        </div>
+      </div>
+      <div class="checklist-step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Log Exact Evidence in <code>seo-reports/ai-visibility-baseline.csv</code>:</strong>
+          Record <code>Test Date</code>, exact <code>Recommended Businesses</code>, <code>Sanidhya Appeared</code> (Yes/No/Legacy Name), <code>Mention Position</code>, exact <code>Cited Sources</code> domains, and any <code>Observed Information Gaps</code> (e.g., wrong ₹ fee, inpatient/IPD confusion, missing Dr. Kamal Kishore attribution, or legacy alias citation). Never estimate or backfill missed runs.
+        </div>
+      </div>
+      <div class="checklist-step">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Technical &amp; Edge Health Check:</strong>
+          Confirm HTTP 200 and expected output on <code>/robots.txt</code>, <code>/sitemap.xml</code>, <code>/llms.txt</code>, <code>/consultation-fees</code>, <code>/faq</code>, and <code>/?lang=hi</code>; review Cloudflare WAF/bot analytics to confirm zero false-positive blocks on <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Googlebot</code>, and <code>Bingbot</code>.
+        </div>
+      </div>
+      <div class="checklist-step">
+        <div class="step-num">5</div>
+        <div>
+          <strong>Remediate &amp; Re-Verify:</strong>
+          For any prompt where Sanidhya is omitted or misquoted (e.g., Hindi <code>P10</code> or metabolic <code>P08</code>), strengthen the corresponding treatment/guide page's Quick Answer box, comparison table, and inline Hindi summary, and submit updated URLs via Google Search Console &amp; Bing Webmaster Tools.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Generated for Sanidhya Naturopathy Center &middot; Canonical Domain: <code>https://www.sanidhyanaturopathy.in/</code> &middot;
+      Report based strictly on inspected repository code and <code>seo-reports/ai-visibility-baseline.csv</code> (2026-12-15).
+    </footer>
+  </div>
+</body>
+</html>
