@@ -20,7 +20,8 @@ type TreatmentHref =
   | "/treatments/spine-back-pain"
   | "/treatments/gut-metabolic-care"
   | "/treatments/diet-nutrition"
-  | "/treatments/yoga-reiki-lucknow";
+  | "/treatments/yoga-reiki-lucknow"
+  | "/treatments/reiki-healing-lucknow";
 
 const SERVICE_GUIDE_MAP: Record<string, { to: TreatmentHref; labelEn: string; labelHi: string }> = {
   consultation: {
@@ -69,14 +70,29 @@ const SERVICE_GUIDE_MAP: Record<string, { to: TreatmentHref; labelEn: string; la
     labelHi: "योग निद्रा मार्गदर्शिका",
   },
   "reiki-healing": {
-    to: "/treatments/yoga-reiki-lucknow",
-    labelEn: "Yoga & Reiki guide",
-    labelHi: "रेकी मार्गदर्शिका",
+    to: "/treatments/reiki-healing-lucknow",
+    labelEn: "Reiki Healing guide",
+    labelHi: "रेकी हीलिंग मार्गदर्शिका",
   },
   "reiki-training": {
-    to: "/treatments/yoga-reiki-lucknow",
-    labelEn: "Reiki course guide",
-    labelHi: "रेकी कोर्स विवरण",
+    to: "/treatments/reiki-healing-lucknow",
+    labelEn: "Reiki Level I & II courses",
+    labelHi: "रेकी लेवल I-II कोर्स",
+  },
+  "past-life-regression": {
+    to: "/treatments/reiki-healing-lucknow",
+    labelEn: "Reiki & spiritual sessions",
+    labelHi: "रेकी व ध्यान सत्र",
+  },
+  srt: {
+    to: "/treatments/reiki-healing-lucknow",
+    labelEn: "Reiki & S.R.T. guide",
+    labelHi: "रेकी व S.R.T. विवरण",
+  },
+  "spiritual-therapy": {
+    to: "/treatments/reiki-healing-lucknow",
+    labelEn: "Reiki & contemplative care",
+    labelHi: "रेकी व शांति परामर्श",
   },
   "diet-nutrition": {
     to: "/treatments/diet-nutrition",
@@ -267,7 +283,13 @@ export function Services() {
               to="/treatments/yoga-reiki-lucknow"
               className="underline underline-offset-4 hover:text-gold-deep"
             >
-              {pick("Yoga & Usui Reiki", "योग व रेकी")}
+              {pick("Yoga & Yoga Nidra", "योग व योग निद्रा")}
+            </Link>
+            <Link
+              to="/treatments/reiki-healing-lucknow"
+              className="underline underline-offset-4 hover:text-gold-deep"
+            >
+              {pick("Usui Reiki Healing & Courses", "उसुई रेकी हीलिंग व कोर्स")}
             </Link>
           </div>
         </div>

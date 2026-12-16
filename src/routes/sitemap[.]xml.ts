@@ -41,9 +41,15 @@ export const SITEMAP_ROUTES: Array<{
   },
   {
     path: "/treatments/yoga-reiki-lucknow",
-    lastmod: "2026-12-15",
+    lastmod: "2026-12-16",
     changefreq: "monthly",
     priority: "0.9",
+  },
+  {
+    path: "/treatments/reiki-healing-lucknow",
+    lastmod: "2026-12-16",
+    changefreq: "weekly",
+    priority: "0.95",
   },
   {
     path: "/treatments/hydrotherapy-mud-therapy",
@@ -97,6 +103,12 @@ export const SITEMAP_ROUTES: Array<{
   {
     path: "/health-guides/visiting-sanidhya-jankipuram-guide",
     lastmod: "2026-12-15",
+    changefreq: "monthly",
+    priority: "0.8",
+  },
+  {
+    path: "/health-guides/usui-reiki-healing-guide-lucknow",
+    lastmod: "2026-12-16",
     changefreq: "monthly",
     priority: "0.8",
   },

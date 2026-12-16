@@ -170,8 +170,10 @@ const FAQ_ENTRIES: FaqEntry[] = [
     id: "reiki-level-1-2-courses",
     categoryEn: "Training & Healing",
     categoryHi: "रेकी प्रशिक्षण",
-    questionEn: "Do you offer Usui Reiki Level I and Level II certification courses in Lucknow?",
-    questionHi: "क्या लखनऊ में उसुई रेकी लेवल I और लेवल II सर्टिफिकेट कोर्स कराए जाते हैं?",
+    questionEn:
+      "Where can I learn Usui Reiki near me in Lucknow, and do you offer Level I & II certification?",
+    questionHi:
+      "लखनऊ में मेरे पास उसुई रेकी कहाँ सीख सकते हैं और क्या लेवल I व II सर्टिफिकेट कोर्स उपलब्ध हैं?",
     answerSchema:
       "Yes. Sanidhya Naturopathy Center conducts structured Usui Reiki Level I (self-healing principles, traditional attunement, hand positions) and Level II (sacred symbols, distance healing, and practitioner protocols) certificate training in Lucknow alongside regular healing sessions. Upcoming batch dates and fee details are shared transparently after registration or direct enquiry at the clinic.",
     answerEn:
@@ -180,9 +182,14 @@ const FAQ_ENTRIES: FaqEntry[] = [
       "हाँ। क्लिनिक में व्यक्तिगत रेकी हीलिंग के साथ उसुई रेकी लेवल I (अट्यूनमेंट, चक्र परिचय व स्व-उपचार) और लेवल II (पारंपरिक प्रतीक, डिस्टेंस हीलिंग व प्रैक्टिशनर नियम) के प्रमाणित कोर्स कराए जाते हैं। बैच की तिथियां व विवरण पूछताछ पर स्पष्ट बताए जाते हैं।",
     links: [
       {
-        to: "/treatments/yoga-reiki-lucknow",
-        labelEn: "Yoga & Reiki in Lucknow",
-        labelHi: "योग एवं रेकी जानकारी",
+        to: "/treatments/reiki-healing-lucknow",
+        labelEn: "Usui Reiki Healing & Level I–II",
+        labelHi: "उसुई रेकी हीलिंग व कोर्स",
+      },
+      {
+        to: "/health-guides/usui-reiki-healing-guide-lucknow",
+        labelEn: "Read Usui Reiki Guide",
+        labelHi: "रेकी मार्गदर्शिका पढ़ें",
       },
       { to: "/booking", labelEn: "Enquire via OPD / Desk", labelHi: "परामर्श या डेस्क से पूछें" },
     ],

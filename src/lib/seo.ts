@@ -133,8 +133,10 @@ export function buildClinicSchema(origin: string): Record<string, unknown> {
     url: `${effectiveOrigin}/`,
     name: clinic.name,
     alternateName: [
+      "Sanidhya",
       "Sanidhya Naturopathy Centre",
       "Sanidhya Naturopathy Center Jankipuram",
+      "Sanidhya Yog Naturopathy and Accupressure Centre",
       "सानिध्य नैचुरोपैथी सेंटर",
     ],
     description:
@@ -149,6 +151,58 @@ export function buildClinicSchema(origin: string): Record<string, unknown> {
     telephone: "+919415026684",
     priceRange: "₹600 OPD consultation",
     medicalSpecialty: ["Naturopathy", "TraditionalMedicine"],
+    knowsAbout: [
+      "Naturopathy",
+      "Usui Reiki Healing",
+      "Usui Reiki Level I & II Certificate Training",
+      "Acupressure",
+      "Sujok Therapy",
+      "Hydrotherapy",
+      "Mud Therapy",
+      "Therapeutic Yoga",
+      "Yoga Nidra",
+      "Satvik Diet & Nutrition Guidance",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Sanidhya Naturopathy & Usui Reiki OPD Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Naturopathy OPD Consultation (45–60 min)",
+            url: resolveAbsoluteUrl(effectiveOrigin, "/consultation-fees"),
+          },
+          price: "600",
+          priceCurrency: "INR",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Usui Reiki Healing & Level I–II Attunement Workshops",
+            url: resolveAbsoluteUrl(effectiveOrigin, "/treatments/reiki-healing-lucknow"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Acupressure & Sujok Correspondence Therapy",
+            url: resolveAbsoluteUrl(effectiveOrigin, "/treatments/acupressure-sujok-lucknow"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Hydrotherapy, Mud Therapy & Herbal Steam Bath",
+            url: resolveAbsoluteUrl(effectiveOrigin, "/treatments/hydrotherapy-mud-therapy"),
+          },
+        },
+      ],
+    },
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+919415026684",
@@ -240,6 +294,7 @@ export function buildWebSiteSchema(origin: string): Record<string, unknown> {
     url: `${effectiveOrigin}/`,
     name: clinic.name,
     alternateName: [
+      "Sanidhya",
       "Sanidhya Naturopathy",
       "Sanidhya Naturopathy Centre",
       "सानिध्य नैचुरोपैथी सेंटर",

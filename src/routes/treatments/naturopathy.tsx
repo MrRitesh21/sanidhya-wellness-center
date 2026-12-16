@@ -108,9 +108,9 @@ export const Route = createFileRoute("/treatments/naturopathy")({
     return buildPageMeta({
       origin,
       pathname,
-      title: "Naturopathy Treatment in Lucknow | OPD Day-Care Clinic | Sanidhya",
+      title: "Naturopathy Treatment in Lucknow | Sanidhya Jankipuram",
       description:
-        "Comprehensive OPD naturopathy care with Dr. Kamal Kishore at Sanidhya Naturopathy Center, Jankipuram, Lucknow. 45–60 min evaluations (₹600 OPD), hydrotherapy, mud therapy, diet, acupressure, and yoga.",
+        "4.7★ Rated · OPD naturopathy care with Dr. Kamal Kishore at Sanidhya Naturopathy Center, Jankipuram, Lucknow. 45–60 min evaluations (₹600 OPD), hydrotherapy, mud therapy, diet & yoga.",
       keywords:
         "naturopathy treatment in Lucknow, naturopathy clinic Jankipuram Lucknow, Dr Kamal Kishore naturopathy, OPD naturopathy center Lucknow",
       datePublished: "2026-12-15",
@@ -134,7 +134,7 @@ export const Route = createFileRoute("/treatments/naturopathy")({
         }),
         {
           "@context": "https://schema.org",
-          "@type": "MedicalTherapy",
+          "@type": ["MedicalTherapy", "Service"],
           name: "OPD Naturopathy & Holistic Lifestyle Care",
           description:
             "Complementary non-surgical OPD care combining hydrotherapy, mud therapy, herbal steam, acupressure, Sujok, therapeutic yoga, and Satvik dietary planning.",

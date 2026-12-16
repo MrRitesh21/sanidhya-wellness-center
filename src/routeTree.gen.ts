@@ -29,6 +29,7 @@ import { Route as HealthGuidesIndexRouteImport } from './routes/health-guides/in
 import { Route as HealthGuidesAcupressureBenefitsLimitationsPrecautionsRouteImport } from './routes/health-guides/acupressure-benefits-limitations-precautions'
 import { Route as HealthGuidesCompleteGuideToNaturopathyInLucknowRouteImport } from './routes/health-guides/complete-guide-to-naturopathy-in-lucknow'
 import { Route as HealthGuidesNaturopathyVsAyurvedaRouteImport } from './routes/health-guides/naturopathy-vs-ayurveda'
+import { Route as HealthGuidesUsuiReikiHealingGuideLucknowRouteImport } from './routes/health-guides/usui-reiki-healing-guide-lucknow'
 import { Route as HealthGuidesVisitingSanidhyaJankipuramGuideRouteImport } from './routes/health-guides/visiting-sanidhya-jankipuram-guide'
 import { Route as HealthGuidesWhatToExpectNaturopathyConsultationRouteImport } from './routes/health-guides/what-to-expect-naturopathy-consultation'
 import { Route as TreatmentsAcupressureSujokLucknowRouteImport } from './routes/treatments/acupressure-sujok-lucknow'
@@ -36,6 +37,7 @@ import { Route as TreatmentsDietNutritionRouteImport } from './routes/treatments
 import { Route as TreatmentsGutMetabolicCareRouteImport } from './routes/treatments/gut-metabolic-care'
 import { Route as TreatmentsHydrotherapyMudTherapyRouteImport } from './routes/treatments/hydrotherapy-mud-therapy'
 import { Route as TreatmentsNaturopathyRouteImport } from './routes/treatments/naturopathy'
+import { Route as TreatmentsReikiHealingLucknowRouteImport } from './routes/treatments/reiki-healing-lucknow'
 import { Route as TreatmentsSpineBackPainRouteImport } from './routes/treatments/spine-back-pain'
 import { Route as TreatmentsYogaReikiLucknowRouteImport } from './routes/treatments/yoga-reiki-lucknow'
 
@@ -142,6 +144,12 @@ const HealthGuidesNaturopathyVsAyurvedaRoute =
     path: '/health-guides/naturopathy-vs-ayurveda',
     getParentRoute: () => rootRouteImport,
   } as any)
+const HealthGuidesUsuiReikiHealingGuideLucknowRoute =
+  HealthGuidesUsuiReikiHealingGuideLucknowRouteImport.update({
+    id: '/health-guides/usui-reiki-healing-guide-lucknow',
+    path: '/health-guides/usui-reiki-healing-guide-lucknow',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HealthGuidesVisitingSanidhyaJankipuramGuideRoute =
   HealthGuidesVisitingSanidhyaJankipuramGuideRouteImport.update({
     id: '/health-guides/visiting-sanidhya-jankipuram-guide',
@@ -182,6 +190,12 @@ const TreatmentsNaturopathyRoute = TreatmentsNaturopathyRouteImport.update({
   path: '/treatments/naturopathy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TreatmentsReikiHealingLucknowRoute =
+  TreatmentsReikiHealingLucknowRouteImport.update({
+    id: '/treatments/reiki-healing-lucknow',
+    path: '/treatments/reiki-healing-lucknow',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TreatmentsSpineBackPainRoute = TreatmentsSpineBackPainRouteImport.update({
   id: '/treatments/spine-back-pain',
   path: '/treatments/spine-back-pain',
@@ -214,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/health-guides/acupressure-benefits-limitations-precautions': typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
   '/health-guides/complete-guide-to-naturopathy-in-lucknow': typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
   '/health-guides/naturopathy-vs-ayurveda': typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  '/health-guides/usui-reiki-healing-guide-lucknow': typeof HealthGuidesUsuiReikiHealingGuideLucknowRoute
   '/health-guides/visiting-sanidhya-jankipuram-guide': typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
   '/health-guides/what-to-expect-naturopathy-consultation': typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
@@ -221,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
   '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
   '/treatments/naturopathy': typeof TreatmentsNaturopathyRoute
+  '/treatments/reiki-healing-lucknow': typeof TreatmentsReikiHealingLucknowRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
   '/health-guides/': typeof HealthGuidesIndexRoute
@@ -245,6 +261,7 @@ export interface FileRoutesByTo {
   '/health-guides/acupressure-benefits-limitations-precautions': typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
   '/health-guides/complete-guide-to-naturopathy-in-lucknow': typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
   '/health-guides/naturopathy-vs-ayurveda': typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  '/health-guides/usui-reiki-healing-guide-lucknow': typeof HealthGuidesUsuiReikiHealingGuideLucknowRoute
   '/health-guides/visiting-sanidhya-jankipuram-guide': typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
   '/health-guides/what-to-expect-naturopathy-consultation': typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
@@ -252,6 +269,7 @@ export interface FileRoutesByTo {
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
   '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
   '/treatments/naturopathy': typeof TreatmentsNaturopathyRoute
+  '/treatments/reiki-healing-lucknow': typeof TreatmentsReikiHealingLucknowRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
   '/health-guides': typeof HealthGuidesIndexRoute
@@ -277,6 +295,7 @@ export interface FileRoutesById {
   '/health-guides/acupressure-benefits-limitations-precautions': typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
   '/health-guides/complete-guide-to-naturopathy-in-lucknow': typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
   '/health-guides/naturopathy-vs-ayurveda': typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  '/health-guides/usui-reiki-healing-guide-lucknow': typeof HealthGuidesUsuiReikiHealingGuideLucknowRoute
   '/health-guides/visiting-sanidhya-jankipuram-guide': typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
   '/health-guides/what-to-expect-naturopathy-consultation': typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   '/treatments/acupressure-sujok-lucknow': typeof TreatmentsAcupressureSujokLucknowRoute
@@ -284,6 +303,7 @@ export interface FileRoutesById {
   '/treatments/gut-metabolic-care': typeof TreatmentsGutMetabolicCareRoute
   '/treatments/hydrotherapy-mud-therapy': typeof TreatmentsHydrotherapyMudTherapyRoute
   '/treatments/naturopathy': typeof TreatmentsNaturopathyRoute
+  '/treatments/reiki-healing-lucknow': typeof TreatmentsReikiHealingLucknowRoute
   '/treatments/spine-back-pain': typeof TreatmentsSpineBackPainRoute
   '/treatments/yoga-reiki-lucknow': typeof TreatmentsYogaReikiLucknowRoute
   '/health-guides/': typeof HealthGuidesIndexRoute
@@ -310,6 +330,7 @@ export interface FileRouteTypes {
     | '/health-guides/acupressure-benefits-limitations-precautions'
     | '/health-guides/complete-guide-to-naturopathy-in-lucknow'
     | '/health-guides/naturopathy-vs-ayurveda'
+    | '/health-guides/usui-reiki-healing-guide-lucknow'
     | '/health-guides/visiting-sanidhya-jankipuram-guide'
     | '/health-guides/what-to-expect-naturopathy-consultation'
     | '/treatments/acupressure-sujok-lucknow'
@@ -317,6 +338,7 @@ export interface FileRouteTypes {
     | '/treatments/gut-metabolic-care'
     | '/treatments/hydrotherapy-mud-therapy'
     | '/treatments/naturopathy'
+    | '/treatments/reiki-healing-lucknow'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
     | '/health-guides/'
@@ -341,6 +363,7 @@ export interface FileRouteTypes {
     | '/health-guides/acupressure-benefits-limitations-precautions'
     | '/health-guides/complete-guide-to-naturopathy-in-lucknow'
     | '/health-guides/naturopathy-vs-ayurveda'
+    | '/health-guides/usui-reiki-healing-guide-lucknow'
     | '/health-guides/visiting-sanidhya-jankipuram-guide'
     | '/health-guides/what-to-expect-naturopathy-consultation'
     | '/treatments/acupressure-sujok-lucknow'
@@ -348,6 +371,7 @@ export interface FileRouteTypes {
     | '/treatments/gut-metabolic-care'
     | '/treatments/hydrotherapy-mud-therapy'
     | '/treatments/naturopathy'
+    | '/treatments/reiki-healing-lucknow'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
     | '/health-guides'
@@ -372,6 +396,7 @@ export interface FileRouteTypes {
     | '/health-guides/acupressure-benefits-limitations-precautions'
     | '/health-guides/complete-guide-to-naturopathy-in-lucknow'
     | '/health-guides/naturopathy-vs-ayurveda'
+    | '/health-guides/usui-reiki-healing-guide-lucknow'
     | '/health-guides/visiting-sanidhya-jankipuram-guide'
     | '/health-guides/what-to-expect-naturopathy-consultation'
     | '/treatments/acupressure-sujok-lucknow'
@@ -379,6 +404,7 @@ export interface FileRouteTypes {
     | '/treatments/gut-metabolic-care'
     | '/treatments/hydrotherapy-mud-therapy'
     | '/treatments/naturopathy'
+    | '/treatments/reiki-healing-lucknow'
     | '/treatments/spine-back-pain'
     | '/treatments/yoga-reiki-lucknow'
     | '/health-guides/'
@@ -404,6 +430,7 @@ export interface RootRouteChildren {
   HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute: typeof HealthGuidesAcupressureBenefitsLimitationsPrecautionsRoute
   HealthGuidesCompleteGuideToNaturopathyInLucknowRoute: typeof HealthGuidesCompleteGuideToNaturopathyInLucknowRoute
   HealthGuidesNaturopathyVsAyurvedaRoute: typeof HealthGuidesNaturopathyVsAyurvedaRoute
+  HealthGuidesUsuiReikiHealingGuideLucknowRoute: typeof HealthGuidesUsuiReikiHealingGuideLucknowRoute
   HealthGuidesVisitingSanidhyaJankipuramGuideRoute: typeof HealthGuidesVisitingSanidhyaJankipuramGuideRoute
   HealthGuidesWhatToExpectNaturopathyConsultationRoute: typeof HealthGuidesWhatToExpectNaturopathyConsultationRoute
   TreatmentsAcupressureSujokLucknowRoute: typeof TreatmentsAcupressureSujokLucknowRoute
@@ -411,6 +438,7 @@ export interface RootRouteChildren {
   TreatmentsGutMetabolicCareRoute: typeof TreatmentsGutMetabolicCareRoute
   TreatmentsHydrotherapyMudTherapyRoute: typeof TreatmentsHydrotherapyMudTherapyRoute
   TreatmentsNaturopathyRoute: typeof TreatmentsNaturopathyRoute
+  TreatmentsReikiHealingLucknowRoute: typeof TreatmentsReikiHealingLucknowRoute
   TreatmentsSpineBackPainRoute: typeof TreatmentsSpineBackPainRoute
   TreatmentsYogaReikiLucknowRoute: typeof TreatmentsYogaReikiLucknowRoute
   HealthGuidesIndexRoute: typeof HealthGuidesIndexRoute
@@ -558,6 +586,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HealthGuidesNaturopathyVsAyurvedaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/health-guides/usui-reiki-healing-guide-lucknow': {
+      id: '/health-guides/usui-reiki-healing-guide-lucknow'
+      path: '/health-guides/usui-reiki-healing-guide-lucknow'
+      fullPath: '/health-guides/usui-reiki-healing-guide-lucknow'
+      preLoaderRoute: typeof HealthGuidesUsuiReikiHealingGuideLucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/health-guides/visiting-sanidhya-jankipuram-guide': {
       id: '/health-guides/visiting-sanidhya-jankipuram-guide'
       path: '/health-guides/visiting-sanidhya-jankipuram-guide'
@@ -607,6 +642,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TreatmentsNaturopathyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/treatments/reiki-healing-lucknow': {
+      id: '/treatments/reiki-healing-lucknow'
+      path: '/treatments/reiki-healing-lucknow'
+      fullPath: '/treatments/reiki-healing-lucknow'
+      preLoaderRoute: typeof TreatmentsReikiHealingLucknowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/treatments/spine-back-pain': {
       id: '/treatments/spine-back-pain'
       path: '/treatments/spine-back-pain'
@@ -647,6 +689,8 @@ const rootRouteChildren: RootRouteChildren = {
     HealthGuidesCompleteGuideToNaturopathyInLucknowRoute,
   HealthGuidesNaturopathyVsAyurvedaRoute:
     HealthGuidesNaturopathyVsAyurvedaRoute,
+  HealthGuidesUsuiReikiHealingGuideLucknowRoute:
+    HealthGuidesUsuiReikiHealingGuideLucknowRoute,
   HealthGuidesVisitingSanidhyaJankipuramGuideRoute:
     HealthGuidesVisitingSanidhyaJankipuramGuideRoute,
   HealthGuidesWhatToExpectNaturopathyConsultationRoute:
@@ -657,6 +701,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreatmentsGutMetabolicCareRoute: TreatmentsGutMetabolicCareRoute,
   TreatmentsHydrotherapyMudTherapyRoute: TreatmentsHydrotherapyMudTherapyRoute,
   TreatmentsNaturopathyRoute: TreatmentsNaturopathyRoute,
+  TreatmentsReikiHealingLucknowRoute: TreatmentsReikiHealingLucknowRoute,
   TreatmentsSpineBackPainRoute: TreatmentsSpineBackPainRoute,
   TreatmentsYogaReikiLucknowRoute: TreatmentsYogaReikiLucknowRoute,
   HealthGuidesIndexRoute: HealthGuidesIndexRoute,

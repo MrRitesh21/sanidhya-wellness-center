@@ -170,8 +170,22 @@ const ROUTE_COVERAGE: RouteCoverageItem[] = [
     indexPolicy: "index, follow",
   },
   {
+    path: "/treatments/reiki-healing-lucknow",
+    role: "Dedicated Usui Reiki healing & Level I–II courses",
+    clickDepth: "2",
+    schemas: "MedicalWebPage, Service, Course, FAQPage, BreadcrumbList",
+    indexPolicy: "index, follow",
+  },
+  {
     path: "/health-guides/visiting-sanidhya-jankipuram-guide",
     role: "First-visit Jankipuram patient guide",
+    clickDepth: "2",
+    schemas: "MedicalWebPage, Article, BreadcrumbList",
+    indexPolicy: "index, follow",
+  },
+  {
+    path: "/health-guides/usui-reiki-healing-guide-lucknow",
+    role: "Usui Reiki sessions, training & safety guide",
     clickDepth: "2",
     schemas: "MedicalWebPage, Article, BreadcrumbList",
     indexPolicy: "index, follow",
@@ -369,6 +383,14 @@ const DEFAULT_PROMPTS: PromptCheckItem[] = [
     status: "pending",
     lastChecked: "",
     notes: "Check Hindi slip disc / back pain summary extraction.",
+  },
+  {
+    id: "P11",
+    query: "reiki master near me Jankipuram Lucknow",
+    language: "EN",
+    status: "pending",
+    lastChecked: "",
+    notes: "Check /treatments/reiki-healing-lucknow and GBP Reiki visibility.",
   },
 ];
 

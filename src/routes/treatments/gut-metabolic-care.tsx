@@ -214,11 +214,14 @@ function GutMetabolicPage() {
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" aria-hidden="true" />
               <div className="text-xs leading-relaxed text-charcoal sm:text-sm">
                 <strong className="font-semibold text-forest">
-                  Important Medication &amp; Physician Guidance:{" "}
+                  Important Medication &amp; Outpatient Scope Guidance:{" "}
                 </strong>
-                Dietary changes, fasting intervals, and naturopathy routines complement—and never
-                replace—prescribed diabetes or blood-pressure drugs. Always bring recent lab reports
-                and adjust prescribed medicines only with your endocrinologist or primary physician.
+                Dietary changes, fasting intervals, abdominal mud packs, and hip baths complement
+                digestive regularity and metabolic care—and never replace prescribed diabetes or
+                blood-pressure drugs. Note: Sanidhya provides non-invasive outpatient hip baths, mud
+                therapy, and Satvik fiber guidance rather than mechanical colon-irrigation
+                equipment. Always bring recent lab reports and adjust prescribed medicines only with
+                your endocrinologist or primary physician.
               </div>
             </div>
           </Reveal>

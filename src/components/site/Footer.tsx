@@ -32,6 +32,11 @@ const FOOTER_THERAPIES = [
     to: "/treatments/acupressure-sujok-lucknow" as const,
   },
   {
+    en: "Usui Reiki Healing & Courses",
+    hi: "उसुई रेकी हीलिंग व कोर्स",
+    to: "/treatments/reiki-healing-lucknow" as const,
+  },
+  {
     en: "Satvik Diet & Nutrition",
     hi: "सात्विक आहार व पोषण",
     to: "/treatments/diet-nutrition" as const,

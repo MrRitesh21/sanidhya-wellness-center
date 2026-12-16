@@ -727,8 +727,13 @@ const SPECIALIZED_GUIDES = [
   },
   {
     to: "/treatments/yoga-reiki-lucknow" as const,
-    en: "Yoga, Nidra & Usui Reiki",
-    hi: "योग, योग निद्रा व रेकी",
+    en: "Yoga, Nidra & Pranayama",
+    hi: "योग, योग निद्रा व प्राणायाम",
+  },
+  {
+    to: "/treatments/reiki-healing-lucknow" as const,
+    en: "Usui Reiki Healing & Level I–II",
+    hi: "उसुई रेकी हीलिंग व लेवल I–II",
   },
 ];
 

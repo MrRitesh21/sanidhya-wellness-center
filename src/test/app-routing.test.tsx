@@ -24,6 +24,7 @@ const EXPECTED_ROUTES = [
   "/treatments/spine-back-pain",
   "/treatments/gut-metabolic-care",
   "/treatments/yoga-reiki-lucknow",
+  "/treatments/reiki-healing-lucknow",
   "/treatments/hydrotherapy-mud-therapy",
   "/treatments/acupressure-sujok-lucknow",
   "/health-guides",
@@ -32,6 +33,7 @@ const EXPECTED_ROUTES = [
   "/health-guides/naturopathy-vs-ayurveda",
   "/health-guides/acupressure-benefits-limitations-precautions",
   "/health-guides/visiting-sanidhya-jankipuram-guide",
+  "/health-guides/usui-reiki-healing-guide-lucknow",
 ] as const;
 
 // Match routes without running loaders or rendering: loaders may need a server or

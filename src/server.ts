@@ -22,6 +22,11 @@ const PERMANENT_PATH_REDIRECTS: Record<string, string> = {
   "/treatments/hydrotherapy": "/treatments/hydrotherapy-mud-therapy",
   "/treatments/mud-therapy": "/treatments/hydrotherapy-mud-therapy",
   "/treatments/yoga-therapy": "/treatments/yoga-reiki-lucknow",
+  "/treatments/reiki": "/treatments/reiki-healing-lucknow",
+  "/treatments/reiki-master": "/treatments/reiki-healing-lucknow",
+  "/reiki": "/treatments/reiki-healing-lucknow",
+  "/reiki-lucknow": "/treatments/reiki-healing-lucknow",
+  "/reiki-master-lucknow": "/treatments/reiki-healing-lucknow",
   "/wellness-programmes": "/treatments/naturopathy",
 };
 

@@ -234,7 +234,7 @@ function YogaReikiPage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="mt-6 pt-3">
+                  <div className="mt-6 flex flex-wrap items-center gap-4 pt-3">
                     <Link
                       to="/booking"
                       search={{ reason: prog.title }}
@@ -243,6 +243,14 @@ function YogaReikiPage() {
                       <span>Book evaluation or batch slot</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
+                    {prog.badge === "Certified Workshops" && (
+                      <Link
+                        to="/treatments/reiki-healing-lucknow"
+                        className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-gold-deep underline underline-offset-4 hover:text-forest"
+                      >
+                        <span>Full Usui Reiki guide &amp; FAQs →</span>
+                      </Link>
+                    )}
                   </div>
                 </article>
               );
@@ -304,6 +312,12 @@ function YogaReikiPage() {
               className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
             >
               Gut &amp; Metabolic Care
+            </Link>
+            <Link
+              to="/treatments/reiki-healing-lucknow"
+              className="rounded-full border border-forest/25 bg-white px-4 py-2 hover:bg-cream"
+            >
+              Usui Reiki Healing &amp; Courses
             </Link>
             <Link
               to="/treatments/acupressure-sujok-lucknow"

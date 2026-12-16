@@ -19,10 +19,10 @@ const LocationHours = lazy(() =>
   import("@/components/site/LocationHours").then((m) => ({ default: m.LocationHours })),
 );
 
-const HOMEPAGE_TITLE = "Naturopathy Centre in Lucknow | Sanidhya Jankipuram";
+const HOMEPAGE_TITLE = "Sanidhya Naturopathy Center | Naturopathy Centre in Lucknow";
 
 const HOMEPAGE_DESCRIPTION =
-  "Explore naturopathy and wellness services at Sanidhya Naturopathy Center in Jankipuram, Lucknow. ₹600 OPD consultations with Dr. Kamal Kishore, hydrotherapy, mud therapy, acupressure, yoga & Reiki.";
+  "4.7★ (48 Google Reviews) · Sanidhya Naturopathy Center in Jankipuram, Lucknow. ₹600 OPD with Dr. Kamal Kishore: hydrotherapy, mud therapy, acupressure, yoga & Usui Reiki classes. Open Mon–Sat till 9:30 PM.";
 
 export const Route = createFileRoute("/")({
   loader: () => ({ origin: getRequestOrigin() }),

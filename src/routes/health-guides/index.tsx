@@ -82,6 +82,18 @@ const GUIDES = [
     summaryHi:
       "सेक्टर I जानकीपुरम का सटीक पता, लखनऊ के विभिन्न क्षेत्रों से यात्रा समय, मेट्रो/ऑटो विकल्प, व्हीलचेयर सुविधा व OPD समय।",
   },
+  {
+    to: "/health-guides/usui-reiki-healing-guide-lucknow" as const,
+    categoryEn: "Reiki & Relaxation",
+    categoryHi: "रेकी व विश्राम",
+    readTime: "5 min read",
+    titleEn: "Usui Reiki Healing & Level I–II Courses in Lucknow: What to Know",
+    titleHi: "लखनऊ में उसुई रेकी हीलिंग व लेवल I–II प्रशिक्षण: संपूर्ण जानकारी",
+    summaryEn:
+      "Clear guide to one-on-one Usui Reiki healing sessions, Level I vs Level II attunement workshops, practitioner selection standards, and evidence boundaries.",
+    summaryHi:
+      "व्यक्तिगत उसुई रेकी सत्र, लेवल I व II प्रशिक्षण कार्यशाला, केंद्र चयन के मानक और वैज्ञानिक साक्ष्य की सीमाओं पर स्पष्ट मार्गदर्शिका।",
+  },
 ];
 
 const REFERENCES = [

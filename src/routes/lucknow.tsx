@@ -402,6 +402,30 @@ function LucknowAreasPage() {
             </Link>
 
             <Link
+              to="/treatments/reiki-healing-lucknow"
+              className="group flex flex-col justify-between rounded-2xl border border-beige bg-white p-6 transition-colors hover:border-forest/40"
+            >
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-deep">
+                  Usui Reiki &amp; Energy Care
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-forest group-hover:text-gold-deep">
+                  Usui Reiki Healing &amp; Level I–II Courses
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Private clothed Reiki sessions and traditional attunement workshops in Jankipuram.
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
+                <span>Read Reiki guide</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+
+            <Link
               to="/treatments/diet-nutrition"
               className="group flex flex-col justify-between rounded-2xl border border-beige bg-white p-6 transition-colors hover:border-forest/40"
             >
